@@ -321,6 +321,7 @@ h3 { font-size: 21px; font-weight: 600; }
   text-decoration: none;
 }
 .project-link:hover { color: var(--copper); }
+.project-link + .project-link { margin-left: 18px; }
 
 .chips {
   list-style: none;
