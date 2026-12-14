@@ -1,28 +1,37 @@
 // Pequenos toques: revelação ao rolar, ano atual e copiar e-mail.
 (function () {
-  var ano = document.getElementById("ano");
-  if (ano) ano.textContent = new Date().getFullYear();
+  document.documentElement.classList.add("js");
 
-  var alvos = document.querySelectorAll(".secao-cabeca, .cargo, .projeto, .pilares li, .formacao-lista li");
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var obs = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add("visivel");
-          obs.unobserve(e.target);
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  var targets = document.querySelectorAll(".reveal");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
-    alvos.forEach(function (el) { el.classList.add("revelar"); obs.observe(el); });
+    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+    targets.forEach(function (el) { observer.observe(el); });
+    // Rede de segurança: nada fica invisível se algo falhar.
+    setTimeout(function () {
+      targets.forEach(function (el) { el.classList.add("visible"); });
+    }, 2500);
+  } else {
+    targets.forEach(function (el) { el.classList.add("visible"); });
   }
 
-  var botao = document.getElementById("copiar-email");
-  if (botao && navigator.clipboard) {
-    botao.addEventListener("click", function () {
+  var button = document.getElementById("copy-email");
+  if (button && navigator.clipboard) {
+    button.addEventListener("click", function () {
       navigator.clipboard.writeText("valdandaconceicao@gmail.com").then(function () {
-        var original = botao.textContent;
-        botao.textContent = "Copiado ✓";
-        setTimeout(function () { botao.textContent = original; }, 2200);
+        var original = button.textContent;
+        button.textContent = "Copiado ✓";
+        setTimeout(function () { button.textContent = original; }, 2200);
       });
     });
   }

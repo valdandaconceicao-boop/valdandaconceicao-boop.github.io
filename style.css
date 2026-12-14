@@ -419,13 +419,13 @@ h3 { font-size: 21px; font-weight: 600; }
 }
 .footer p { margin: 0; }
 
-/* ---------- Revelação ao rolar ---------- */
-.reveal {
+/* ---------- Revelação ao rolar (só com JS ativo) ---------- */
+.js .reveal {
   opacity: 0;
   transform: translateY(22px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
-.reveal.visible {
+.js .reveal.visible {
   opacity: 1;
   transform: none;
 }
@@ -454,12 +454,12 @@ h3 { font-size: 21px; font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
   .btn, .pillar, .project, .t-card { transition: none; }
 }
 
 @media print {
   .topbar, .hero-actions, .contact-actions, .skip-link { display: none; }
   body { background: #fff; }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
 }
