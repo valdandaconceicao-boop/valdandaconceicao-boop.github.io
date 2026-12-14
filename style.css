@@ -296,7 +296,7 @@ h3 { font-size: 21px; font-weight: 600; }
 /* ---------- Projetos ---------- */
 .projects {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 22px;
 }
 .project {
@@ -309,8 +309,6 @@ h3 { font-size: 21px; font-weight: 600; }
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .project:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
-.project:last-child { grid-column: span 2; }
-.project:last-child p { max-width: 760px; }
 .project h3 { margin-bottom: 10px; }
 .project p { margin: 0 0 18px; color: var(--ink-soft); font-size: 15.5px; flex: 1; }
 .project-link {
