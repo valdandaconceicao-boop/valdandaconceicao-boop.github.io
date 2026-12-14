@@ -337,29 +337,73 @@ h3 { font-size: 21px; font-weight: 600; }
   padding: 5px 13px;
 }
 
-/* ---------- Formação ---------- */
-.formation {
+/* ---------- Formação: diplomas ---------- */
+.diplomas {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
   max-width: 980px;
   margin: 0 auto;
 }
-.formation-col > h3 { margin-bottom: 22px; }
-.formation-col > h3.spaced { margin-top: 38px; }
-.plain-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.diploma {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 36px 34px 30px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.plain-list li {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
+.diploma:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+.diploma-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(29, 74, 82, 0.08);
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
 }
-.plain-list li:first-child { padding-top: 0; }
-.plain-list strong { display: block; font-weight: 600; font-size: 16.5px; }
-.plain-list span { display: block; color: var(--ink-faint); font-size: 14.5px; margin-top: 2px; }
-.skill-group { margin-bottom: 26px; }
+.diploma-badge svg { width: 30px; height: 30px; }
+.diploma h3 { font-size: 22px; margin-bottom: 6px; }
+.diploma-org {
+  color: var(--teal);
+  font-weight: 600;
+  font-size: 15.5px;
+  margin: 0 0 10px;
+}
+.diploma p:not(.diploma-org) {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  flex: 1;
+}
+.diploma-meta {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+/* ---------- Competências ---------- */
+.skills {
+  max-width: 980px;
+  margin: 64px auto 0;
+  text-align: center;
+}
+.skills-title { font-size: 24px; margin-bottom: 30px; }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.skills .chips { justify-content: center; }
+.skill-group { margin-bottom: 0; }
 .skill-group h4 {
   margin: 0 0 12px;
   font-size: 13px;
@@ -494,6 +538,8 @@ h3 { font-size: 21px; font-weight: 600; }
   .pillars { grid-template-columns: 1fr; }
   .projects { grid-template-columns: 1fr; }
   .formation { grid-template-columns: 1fr; gap: 44px; }
+  .diplomas { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
   .certs-grid { grid-template-columns: repeat(2, 1fr); }
   .cert:last-child { grid-column: span 2; }
   .nav { gap: 18px; }
@@ -516,7 +562,7 @@ h3 { font-size: 21px; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .btn, .pillar, .project, .t-card, .cert { transition: none; }
+  .btn, .pillar, .project, .t-card, .cert, .diploma { transition: none; }
 }
 
 @media print {
