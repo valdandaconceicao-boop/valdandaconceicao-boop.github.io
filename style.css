@@ -102,7 +102,7 @@ img, video { max-width: 100%; }
   border-radius: 999px;
   transition: background 0.2s ease, transform 0.2s ease;
 }
-.nav .nav-cta:hover { background: var(--teal-deep); transform: translateY(-1px); }
+.nav .nav-cta:hover { background: var(--teal-deep); color: #fff; transform: translateY(-1px); }
 
 /* ---------- Shared ---------- */
 .eyebrow {
