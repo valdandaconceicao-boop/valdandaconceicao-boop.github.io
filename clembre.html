@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C-Lembre — lembretes de medicação 100% offline | Valdan Conceição França</title>
+  <meta name="description" content="C-Lembre: projeto pessoal de Valdan Conceição França — aplicativo Android de lembretes de medicação, vitaminas, hidratação e hábitos, 100% offline. Nada vai para servidor: fica tudo no telefone. Em breve na Google Play.">
+  <meta property="og:title" content="C-Lembre — lembretes de medicação 100% offline">
+  <meta property="og:description" content="Aplicativo Android em Kotlin e Jetpack Compose, criado por Valdan sozinho, que lembra a hora do remédio sem enviar nenhum dado para servidor. Em breve na Google Play.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://valdandaconceicao-boop.github.io/clembre.html">
+  <meta property="og:image" content="https://valdandaconceicao-boop.github.io/assets/poster-clembre.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=9">
+  <style>
+    .demo-wrap { max-width: 860px; margin: 0 auto; padding: 64px 24px 96px; }
+    .demo-back { display: inline-block; margin-bottom: 28px; font-weight: 600; color: var(--teal); text-decoration: none; }
+    .demo-back:hover { text-decoration: underline; }
+    .demo-wrap h1 { font-size: clamp(1.9rem, 4.5vw, 2.6rem); letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 12px; }
+    .demo-lead { color: var(--ink-soft); font-size: 1.08rem; max-width: 680px; margin: 0 0 40px; }
+    .demo-video { margin-bottom: 56px; }
+    .demo-video h2, .demo-sec h2 { font-size: 1.35rem; letter-spacing: -0.01em; margin: 0 0 6px; }
+    .demo-video p, .demo-sec p { color: var(--ink-soft); margin: 0 0 16px; max-width: 680px; }
+    .demo-video video { width: 100%; max-width: 420px; margin: 0 auto; aspect-ratio: 9/16; object-fit: cover; border-radius: 18px; background: #000; box-shadow: var(--shadow-soft); display: block; }
+    .demo-meta { font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--ink-soft); margin-top: 10px; text-align: center; }
+    .demo-note { text-align: center; font-size: .92rem; color: var(--ink-soft); max-width: 560px; margin: 8px auto 0; }
+    .demo-sec { margin-bottom: 48px; }
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 20px; }
+    .feat { border: 1px solid rgba(0,0,0,.08); border-radius: 16px; padding: 20px; background: #fff; }
+    .feat h3 { margin: 0 0 8px; font-size: 1.02rem; }
+    .feat p { margin: 0; font-size: .95rem; }
+    .stack { font-family: "IBM Plex Mono", monospace; font-size: .85rem; color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+  <main class="demo-wrap">
+    <a class="demo-back" href="index.html#projetos">← Voltar ao portfólio</a>
+    <h1>C-Lembre — ninguém esquece a hora do remédio</h1>
+    <p class="demo-lead">O C-Lembre é um <strong>projeto pessoal, criado por mim sozinho</strong>: um aplicativo Android de lembretes de medicação, vitaminas, hidratação e hábitos, feito para ser simples para quem usa e rigoroso por dentro. Funciona <strong>100% offline</strong> — nenhuma informação vai para servidor; fica tudo no telefone da pessoa, sem contas, sem anúncios e sem rastreadores.</p>
+
+    <section class="demo-video">
+      <h2>Demonstração em vídeo</h2>
+      <p>Simulação fiel ao aplicativo real em um celular Android, com dados fictícios de exemplo: a aba Hoje com os próximos horários, o cadastro de um novo lembrete, o alarme exato às 08:00, o aviso genérico na tela bloqueada, a identificação da dose após o desbloqueio, a confirmação, o histórico com relatório em PDF e o backup criptografado.</p>
+      <video controls playsinline preload="metadata" poster="assets/poster-clembre.jpg" src="assets/clembre-demo-narrado.mp4"></video>
+      <p class="demo-meta">Simulação do aplicativo · dados fictícios · 1min18s · com narração</p>
+      <p class="demo-note">A simulação reproduz as telas, as cores, os textos e o fluxo do aplicativo real (tema escuro Teal-Slate, abas Hoje/Lembretes/Histórico/Ajustes). Nenhum dado real foi usado.</p>
+    </section>
+
+    <section class="demo-sec">
+      <h2>Privacidade por design</h2>
+      <p>Dados de saúde são os mais sensíveis que existem. O C-Lembre foi construído para que eles simplesmente não saiam do aparelho:</p>
+      <div class="feat-grid">
+        <div class="feat"><h3>Sem permissão de internet</h3><p>O aplicativo não pede acesso à internet. Os dados clínicos ficam apenas no aparelho, em banco local (Room/SQLite).</p></div>
+        <div class="feat"><h3>Backup protegido por senha</h3><p>A exportação de backup é criptografada com AES-256-GCM e PBKDF2, com a senha do próprio usuário.</p></div>
+        <div class="feat"><h3>Tela bloqueada discreta</h3><p>Com o celular bloqueado, o lembrete é genérico: não mostra nome de medicamento nem dosagem para quem estiver olhando.</p></div>
+        <div class="feat"><h3>Sem cópia automática</h3><p>O backup automático do Android fica desativado para os dados do app, e o diário de falhas só sai do aparelho se o usuário exportar.</p></div>
+        <div class="feat"><h3>Leve por 90 dias, sempre</h3><p>Registros com mais de 90 dias são apagados automaticamente para o aplicativo continuar leve e não ocupar espaço no celular. Antes de apagar, o app avisa — e quem quiser guarda o histórico exportando o relatório em PDF.</p></div>
+      </div>
+    </section>
+
+    <section class="demo-sec">
+      <h2>Por dentro</h2>
+      <p>Alarmes precisos para não atrasar a dose, armazenamento local estruturado e uma interface pensada para uso rápido, inclusive por quem tem pouca intimidade com celular. É um aplicativo versátil: serve para remédios, vitaminas, hidratação e hábitos do dia a dia.</p>
+      <p><strong>Em breve na Google Play:</strong> o C-Lembre está sendo preparado para lançamento na loja oficial do Android.</p>
+      <p class="stack">Kotlin · Jetpack Compose · Room · AlarmManager</p>
+      <p>Política de privacidade pública: <a href="https://sites.google.com/view/clembre-privacidade" target="_blank" rel="noopener">sites.google.com/view/clembre-privacidade</a></p>
+    </section>
+
+    <a class="demo-back" href="index.html#projetos">← Voltar ao portfólio</a>
+  </main>
+</body>
+</html>
