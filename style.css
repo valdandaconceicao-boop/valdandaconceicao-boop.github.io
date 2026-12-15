@@ -212,10 +212,11 @@ h3 { font-size: 21px; font-weight: 600; }
 .hero-actions {
   margin-top: 40px;
   display: flex;
-  gap: 14px;
+  gap: 10px;
   justify-content: center;
   flex-wrap: wrap;
 }
+.hero-actions .btn { padding: 12px 22px; font-size: 15px; white-space: nowrap; }
 
 /* ---------- Pilares ---------- */
 .pillars {
