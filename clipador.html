@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clipador ao Vivo — cortes automáticos com prova na tela | Valdan Conceição França</title>
-  <meta name="description" content="Clipador ao Vivo: sistema criado por Valdan Conceição França que transforma lives longas em cortes verticais prontos — transcrição palavra por palavra, detecção automática de momentos, zoom que segue quem fala, checagem de fatos com fonte na tela e controle de qualidade automático.">
+  <meta name="description" content="Clipador ao Vivo: sistema que eu construí para transformar live longa em corte curto — transcreve tudo, encontra os momentos fortes, edita em vertical com legenda karaokê e mostra a prova dos fatos na tela, com fonte.">
   <meta property="og:title" content="Clipador ao Vivo — da live longa ao corte pronto">
   <meta property="og:description" content="Sistema de cortes automáticos com IA aplicada: transcreve a live inteira, fareja os momentos fortes, edita em vertical com legenda karaokê e mostra a prova dos fatos citados, com fonte na tela.">
   <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
   <main class="demo-wrap">
     <a class="demo-back" href="index.html#projetos">← Voltar ao portfólio</a>
     <h1>Clipador ao Vivo — da live longa ao corte pronto</h1>
-    <p class="demo-lead">O Clipador ao Vivo é um <strong>sistema que eu construí</strong> para transformar lives longas em cortes verticais prontos para publicar. Ele transcreve a live inteira, fareja os momentos fortes, edita com zoom que segue quem fala e legenda karaokê — e, quando alguém cita um dado, <strong>mostra a prova na tela, com a fonte</strong>. Nada é postado sozinho: cada corte passa por um controle de qualidade automático e chega para a minha revisão.</p>
+    <p class="demo-lead">O Clipador ao Vivo é um <strong>sistema que eu construí</strong> para transformar live longa em corte vertical pronto para publicar. Ele transcreve a live inteira, fareja os momentos fortes, edita com zoom que segue quem está falando e legenda karaokê — e, quando alguém cita um dado, <strong>mostra a prova na tela, com a fonte</strong>. Nada é postado sozinho: cada corte passa por uma conferência automática e chega para a minha revisão.</p>
 
     <section class="demo-video">
       <h2>Demonstração em vídeo</h2>
@@ -35,21 +35,21 @@
 
     <section class="demo-sec">
       <h2>Como funciona</h2>
-      <p>Um pipeline só, do link da live até o corte revisado:</p>
+      <p>É um caminho só, do link da live até o corte revisado:</p>
       <div class="feat-grid">
-        <div class="feat"><h3>1 · Coleta enxuta</h3><p>Baixa só o áudio da live para analisar e, depois da detecção, apenas os trechos dos cortes. Nada de baixar horas de vídeo à toa.</p></div>
+        <div class="feat"><h3>1 · Coleta enxuta</h3><p>Baixa só o áudio da live para analisar e, depois de encontrar os momentos, baixa apenas os trechos dos cortes. Nada de baixar horas de vídeo à toa.</p></div>
         <div class="feat"><h3>2 · Transcrição palavra por palavra</h3><p>A fala inteira vira texto com o instante de cada palavra. Na live desta demonstração foram 39.555 palavras em 6.252 trechos de fala.</p></div>
-        <div class="feat"><h3>3 · Farejador de momentos</h3><p>Pico de voz, frase de impacto e fala contínua viram uma nota de 0 a 100, com o motivo registrado. Os cinco cortes desta live ficaram entre 72,3 e 77,1.</p></div>
-        <div class="feat"><h3>4 · Edição que segue quem fala</h3><p>Vertical 1080×1920 com o rosto de quem fala em destaque, câmera suavizada, corte seco na troca de pessoa e legenda karaokê sincronizada palavra por palavra.</p></div>
-        <div class="feat"><h3>5 · Fato com prova na tela</h3><p>Dado confirmado citado na conversa vira cartão com o fato em destaque, citação, trecho da matéria e fonte com data. Sem confirmação, o corte avisa que é opinião — nada é inventado.</p></div>
-        <div class="feat"><h3>6 · QC automático</h3><p>Cada corte é conferido em duração, imagem, legenda, som nivelado a −14 LUFS e legibilidade em tamanho de celular antes de ir para revisão.</p></div>
+        <div class="feat"><h3>3 · Farejador de momentos</h3><p>Pico de voz, frase de impacto e fala contínua viram uma nota de 0 a 100, sempre com o motivo registrado. Os cinco cortes desta live ficaram entre 72,3 e 77,1.</p></div>
+        <div class="feat"><h3>4 · Edição que segue quem fala</h3><p>Vídeo vertical 1080×1920 com o rosto de quem fala em destaque, câmera suavizada, corte seco quando troca a pessoa e legenda karaokê sincronizada palavra por palavra.</p></div>
+        <div class="feat"><h3>5 · Fato com prova na tela</h3><p>Dado confirmado citado na conversa vira um cartão com o fato em destaque, a citação, o trecho da matéria e a fonte com data. Sem confirmação, o corte avisa que é opinião. Nada é inventado.</p></div>
+        <div class="feat"><h3>6 · QC automático</h3><p>Cada corte é conferido em duração, imagem, legenda, som nivelado a −14 LUFS e leitura em tamanho de celular antes de vir para a minha revisão.</p></div>
       </div>
     </section>
 
     <section class="demo-sec">
       <h2>O que a demonstração mostra</h2>
       <p>Os cartões de fato que aparecem no vídeo são os dos cortes reais: “R$ 500 mil para cada jogadora da Copa de 1995” (Agência Câmara), “Estádio não foi de graça: dívida de ~R$ 640 mi com a Caixa” (Meu Timão) e “Pílula aprovada nos EUA em 1960; no Brasil, em 1962” (SciELO). Quando a página da fonte bloqueia a captura da tela, a prova é a citação literal com fonte e data — nunca um print inventado.</p>
-      <p>Limites honestos: a detecção hoje usa áudio e fala (o chat ao vivo ainda não entra na nota), a legenda passa por revisão antes de publicar e o monitoramento em tempo real, cortando enquanto a live acontece, é a próxima etapa.</p>
+      <p>Limites honestos: hoje a detecção usa áudio e fala (o chat ao vivo ainda não entra na nota), a legenda passa por revisão antes de publicar e cortar em tempo real, enquanto a live acontece, é a próxima etapa.</p>
       <p class="stack">Python · faster-whisper · yt-dlp · OpenCV (YuNet) · FFmpeg</p>
       <p>Crédito dos trechos: RedCast — Resenha: Polêmicas de Fim de Ano. Fontes dos cartões: Agência Câmara, Meu Timão e Ciência &amp; Saúde Coletiva (SciELO), citadas na tela de cada corte.</p>
     </section>
