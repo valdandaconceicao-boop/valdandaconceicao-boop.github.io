@@ -1,6 +1,32 @@
 <!DOCTYPE html>
+<!--
+  ============================================================
+  apphotel.html — Página de demonstração do AppHotel
+  ============================================================
+  O que este arquivo faz:
+    Mostra o vídeo de demonstração do AppHotel e explica as regras que o aplicativo confere antes de confirmar uma reserva.
+
+  Como testar:
+    Abrir a página pelo site (seção Projetos) e dar play no
+    vídeo. Conferir se o vídeo carrega, se o texto está legível
+    no celular e se o link "Voltar ao portfólio" funciona.
+
+  Mapa das seções:
+    1. Cabeçalho da página (metadados para busca e compartilhamento)
+    2. Apresentação (título e resumo do projeto)
+    3. Vídeo de demonstração (com selo honesto do que é simulação)
+    4. Explicação em linguagem simples (regras, limites e bastidores)
+
+  Arquivos que trabalham junto: style.css (visual) e assets/
+  (vídeos e imagens de capa). Comentários em português simples,
+  explicando o porquê (skill codigo-comentado-valdan).
+  ============================================================
+-->
 <html lang="pt-BR">
 <head>
+  <!-- === 1. CABEÇALHO DA PÁGINA ===
+       Título da aba, descrição para o Google e cartão de
+       compartilhamento (og = Open Graph). -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AppHotel — simulador de reservas em C# e .NET MAUI | Valdan Conceição França</title>
@@ -15,15 +41,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <link rel="canonical" href="https://valdandaconceicao-boop.github.io/apphotel.html">
 </head>
 <body>
   <main class="demo-wrap">
+    <!-- === 2. APRESENTAÇÃO ===
+         Link de volta, título e resumo curto do projeto. -->
     <a class="demo-back" href="index.html#projetos">← Voltar ao portfólio</a>
     <h1>AppHotel — a reserva calculada sem erro</h1>
     <p class="demo-lead">O AppHotel é um <strong>simulador de reserva de hospedagem</strong> que eu construí em <strong>C# com .NET MAUI</strong>. A pessoa escolhe as datas, a suíte e quantos hóspedes vão ficar. O aplicativo confere tudo, calcula as diárias e mostra o total — com desconto automático em estadia longa. Um código só, rodando no celular e no computador.</p>
 
+    <!-- === 3. VÍDEO DE DEMONSTRAÇÃO ===
+         O vídeo só carrega de verdade quando a pessoa aperta o
+         play (preload="metadata" = carrega só as informações
+         básicas antes). O selo abaixo do vídeo diz com honestidade
+         o que é simulação e o que é material real. -->
     <section class="demo-video">
       <h2>Demonstração em vídeo</h2>
       <p>Simulação fiel ao aplicativo de verdade, num celular, com dados fictícios de exemplo: a escolha das datas de entrada e saída, a suíte Luxo, a conferência que barra hóspedes acima da capacidade, o resumo com o desconto de 10% e a confirmação da reserva.</p>
@@ -33,6 +66,9 @@
       </div>
     </section>
 
+    <!-- === 4. EXPLICAÇÃO EM LINGUAGEM SIMPLES ===
+         Regras, limites honestos e bastidores do projeto, sem
+         jargão desnecessário. -->
     <section class="demo-sec">
       <h2>O que o aplicativo confere por você</h2>
       <p>Reservar parece simples, mas tem armadilha: data invertida, quarto pequeno demais para o grupo, conta errada. O AppHotel cuida de cada uma:</p>
