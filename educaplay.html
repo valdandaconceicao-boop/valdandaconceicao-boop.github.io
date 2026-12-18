@@ -1,6 +1,32 @@
 <!DOCTYPE html>
+<!--
+  ============================================================
+  educaplay.html — Página de demonstração do EducaPlay
+  ============================================================
+  O que este arquivo faz:
+    Mostra os vídeos de teste do EducaPlay (TCC em equipe): o destaque de 45 segundos e os três vídeos completos.
+
+  Como testar:
+    Abrir a página pelo site (seção Projetos) e dar play no
+    vídeo. Conferir se o vídeo carrega, se o texto está legível
+    no celular e se o link "Voltar ao portfólio" funciona.
+
+  Mapa das seções:
+    1. Cabeçalho da página (metadados para busca e compartilhamento)
+    2. Apresentação (título e resumo do projeto)
+    3. Vídeo de demonstração (com selo honesto do que é simulação)
+    4. Explicação em linguagem simples (regras, limites e bastidores)
+
+  Arquivos que trabalham junto: style.css (visual) e assets/
+  (vídeos e imagens de capa). Comentários em português simples,
+  explicando o porquê (skill codigo-comentado-valdan).
+  ============================================================
+-->
 <html lang="pt-BR">
 <head>
+  <!-- === 1. CABEÇALHO DA PÁGINA ===
+       Título da aba, descrição para o Google e cartão de
+       compartilhamento (og = Open Graph). -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EducaPlay — demonstração em vídeo | Valdan Conceição França</title>
@@ -15,15 +41,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <link rel="canonical" href="https://valdandaconceicao-boop.github.io/educaplay.html">
 </head>
 <body>
   <main class="demo-wrap">
+    <!-- === 2. APRESENTAÇÃO ===
+         Link de volta, título e resumo curto do projeto. -->
     <a class="demo-back" href="index.html#projetos">← Voltar ao portfólio</a>
     <h1>EducaPlay — demonstração em vídeo</h1>
     <p class="demo-lead">Plataforma de matemática para criança de 5 a 12 anos, feita em equipe como TCC do curso técnico em Desenvolvimento de Sistemas (ETEC Getúlio Vargas). A criança entra com o código da família e um PIN, joga as fases de matemática e o responsável acompanha o progresso na hora. Os vídeos abaixo são gravações de teste do aplicativo, com dados fictícios.</p>
 
+    <!-- === 3. VÍDEO DE DEMONSTRAÇÃO ===
+         O vídeo só carrega de verdade quando a pessoa aperta o
+         play (preload="metadata" = carrega só as informações
+         básicas antes). O selo abaixo do vídeo diz com honestidade
+         o que é simulação e o que é material real. -->
     <section class="demo-video">
       <h2>Destaque · comece por aqui</h2>
       <p>O principal em 45 segundos: a criança joga as fases e o responsável acompanha o progresso. Os três vídeos completos estão logo abaixo.</p>
@@ -32,6 +65,7 @@
       </div>
     </section>
 
+    <!-- Vídeo seguinte da sequência (mesma estrutura da seção 3). -->
     <section class="demo-video">
       <h2>1 · O responsável</h2>
       <p>Criar a conta da família, cadastrar a criança (com autorização dos dados), acompanhar o painel de progresso e gerenciar a família — inclusive o código que a criança usa para entrar.</p>
@@ -40,6 +74,7 @@
       </div>
     </section>
 
+    <!-- Vídeo seguinte da sequência (mesma estrutura da seção 3). -->
     <section class="demo-video">
       <h2>2 · A criança joga, o responsável acompanha</h2>
       <p>As cinco fases de matemática na visão da criança e o relatório que o responsável recebe: acertos, sequência, XP e fases concluídas.</p>
@@ -48,6 +83,7 @@
       </div>
     </section>
 
+    <!-- Vídeo seguinte da sequência (mesma estrutura da seção 3). -->
     <section class="demo-video">
       <h2>3 · Percurso completo</h2>
       <p>Do cadastro ao uso: o caminho inteiro, do primeiro acesso do responsável até a criança jogando.</p>
