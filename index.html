@@ -1,6 +1,43 @@
 <!DOCTYPE html>
+<!--
+  ============================================================
+  index.html — Página inicial do site pessoal do Valdan
+  ============================================================
+  O que este arquivo faz:
+    É a página principal do portfólio. Mostra quem é o Valdan,
+    a experiência dele, os projetos, a formação e o contato.
+
+  Como testar:
+    Abrir https://valdandaconceicao-boop.github.io/ no navegador
+    (ou abrir este arquivo direto). Conferir no celular e no
+    computador: o layout muda sozinho conforme a largura da tela.
+
+  Mapa das seções (na ordem em que aparecem):
+    1. Cabeçalho da página (metadados para busca e compartilhamento)
+    2. Barra do topo (nome + menu)
+    3. Abertura (título grande, foto e botões)
+    4. Sobre (as três frentes de trabalho)
+    5. Experiência (linha do tempo dos empregos)
+    6. Projetos (cartões com link para as demonstrações)
+    7. Formação, competências e certificações
+    8. Contato
+    9. Rodapé
+
+  Arquivos que trabalham junto com este:
+    style.css  -> todo o visual (cores, tamanhos, espaçamentos)
+    script.js  -> os movimentos pequenos (revelar ao rolar, copiar e-mail)
+    assets/    -> foto, vídeos das demonstrações e o currículo em PDF
+
+  Regra da casa: comentário em português simples, explicando o
+  porquê de cada parte (skill codigo-comentado-valdan).
+  ============================================================
+-->
 <html lang="pt-BR">
 <head>
+  <!-- === 1. CABEÇALHO DA PÁGINA ===
+       Metadados: título da aba, descrição para o Google e cartão
+       de compartilhamento (og = Open Graph, o cartão que aparece
+       quando alguém manda o link no WhatsApp ou no LinkedIn). -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Valdan Conceição França — Hardware + Software</title>
@@ -15,7 +52,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <link rel="canonical" href="https://valdandaconceicao-boop.github.io/">
   <script type="application/ld+json">
   {
@@ -34,6 +71,10 @@
   </script>
 </head>
 <body>
+  <!-- === 2. BARRA DO TOPO ===
+       Nome à esquerda e menu à direita. Fica fixa no topo para a
+       pessoa pular direto para a seção que interessa. O link
+       "Pular para o conteúdo" ajuda quem navega só pelo teclado. -->
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="topbar">
@@ -50,7 +91,9 @@
   </header>
 
   <main id="conteudo">
-    <!-- Hero -->
+    <!-- === 3. ABERTURA ===
+         Primeira impressão: frase principal, resumo de quem ele é,
+         foto e os quatro botões de ação. -->
     <section class="hero" id="inicio">
       <p class="eyebrow reveal">São Paulo, SP · Hardware + Software</p>
       <h1 class="reveal">Do circuito<br>ao código.</h1>
@@ -69,7 +112,10 @@
       </div>
     </section>
 
-    <!-- Sobre -->
+    <!-- === 4. SOBRE ===
+         As três frentes de trabalho (eletrônica, software e
+         processos) em cartões curtos, para a pessoa entender o
+         perfil em poucos segundos. -->
     <section class="section" id="sobre">
       <div class="section-head reveal">
         <p class="eyebrow">Sobre</p>
@@ -93,7 +139,10 @@
       </div>
     </section>
 
-    <!-- Experiência -->
+    <!-- === 5. EXPERIÊNCIA ===
+         Linha do tempo dos empregos, do mais recente para o mais
+         antigo. Mostra a evolução: atendimento -> expedição ->
+         suporte técnico -> radiocomunicação. -->
     <section class="section section-alt" id="experiencia">
       <div class="section-head reveal">
         <p class="eyebrow">Experiência</p>
@@ -130,7 +179,10 @@
       </div>
     </section>
 
-    <!-- Projetos -->
+    <!-- === 6. PROJETOS ===
+         Um cartão por projeto. Cada cartão tem um resumo curto,
+         as tecnologias usadas e os links (vídeo de demonstração
+         e código no GitHub). -->
     <section class="section" id="projetos">
       <div class="section-head reveal">
         <p class="eyebrow">Projetos</p>
@@ -210,7 +262,10 @@
       </div>
     </section>
 
-    <!-- Formação -->
+    <!-- === 7. FORMAÇÃO, COMPETÊNCIAS E CERTIFICAÇÕES ===
+         Diplomas primeiro (o que ele estudou), depois as
+         competências agrupadas por área e por fim as
+         certificações de segurança (NRs). -->
     <section class="section section-alt" id="formacao">
       <div class="section-head reveal">
         <p class="eyebrow">Formação</p>
@@ -315,7 +370,9 @@
       </div>
     </section>
 
-    <!-- Contato -->
+    <!-- === 8. CONTATO ===
+         Convite direto para conversar: e-mail, currículo em PDF
+         e links para LinkedIn e GitHub. -->
     <section class="contact" id="contato">
       <div class="contact-inner reveal">
         <p class="eyebrow eyebrow-light">Contato</p>
@@ -336,11 +393,14 @@
     </section>
   </main>
 
+  <!-- === 9. RODAPÉ ===
+       Assinatura do site e o crédito honesto da parceria com IA:
+       o Valdan dirige e confere, a IA ajuda. -->
   <footer class="footer">
     <p>© <span id="year">2026</span> Valdan Conceição França · São Paulo, SP</p>
     <p>Este site foi feito por mim, com ajuda de IA sob a minha direção. Eu oriento, confiro e assino embaixo — parceria, não piloto automático.</p>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
