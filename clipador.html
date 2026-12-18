@@ -1,6 +1,32 @@
 <!DOCTYPE html>
+<!--
+  ============================================================
+  clipador.html — Página de demonstração do Clipador ao Vivo
+  ============================================================
+  O que este arquivo faz:
+    Mostra o antes/depois com material real e explica, passo a passo, como o sistema transforma uma live longa em cortes prontos.
+
+  Como testar:
+    Abrir a página pelo site (seção Projetos) e dar play no
+    vídeo. Conferir se o vídeo carrega, se o texto está legível
+    no celular e se o link "Voltar ao portfólio" funciona.
+
+  Mapa das seções:
+    1. Cabeçalho da página (metadados para busca e compartilhamento)
+    2. Apresentação (título e resumo do projeto)
+    3. Vídeo de demonstração (com selo honesto do que é simulação)
+    4. Explicação em linguagem simples (regras, limites e bastidores)
+
+  Arquivos que trabalham junto: style.css (visual) e assets/
+  (vídeos e imagens de capa). Comentários em português simples,
+  explicando o porquê (skill codigo-comentado-valdan).
+  ============================================================
+-->
 <html lang="pt-BR">
 <head>
+  <!-- === 1. CABEÇALHO DA PÁGINA ===
+       Título da aba, descrição para o Google e cartão de
+       compartilhamento (og = Open Graph). -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clipador ao Vivo — cortes automáticos com prova na tela | Valdan Conceição França</title>
@@ -15,15 +41,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <link rel="canonical" href="https://valdandaconceicao-boop.github.io/clipador.html">
 </head>
 <body>
   <main class="demo-wrap">
+    <!-- === 2. APRESENTAÇÃO ===
+         Link de volta, título e resumo curto do projeto. -->
     <a class="demo-back" href="index.html#projetos">← Voltar ao portfólio</a>
     <h1>Clipador ao Vivo — da live longa ao corte pronto</h1>
     <p class="demo-lead">O Clipador ao Vivo é um <strong>sistema que eu construí</strong> para transformar live longa em corte vertical pronto para publicar. Ele transcreve a live inteira, fareja os momentos fortes, edita com zoom que segue quem está falando e legenda karaokê — e, quando alguém cita um dado, <strong>mostra a prova na tela, com a fonte</strong>. Nada é postado sozinho: cada corte passa por uma conferência automática e chega para a minha revisão.</p>
 
+    <!-- === 3. VÍDEO DE DEMONSTRAÇÃO ===
+         O vídeo só carrega de verdade quando a pessoa aperta o
+         play (preload="metadata" = carrega só as informações
+         básicas antes). O selo abaixo do vídeo diz com honestidade
+         o que é simulação e o que é material real. -->
     <section class="demo-video">
       <h2>Demonstração em vídeo</h2>
       <p>Antes e depois com material real: a live do RedCast de 3h21, o sistema trabalhando (transcrição, farejador e edição) e trechos dos cortes reais que ele gerou — zoom no rosto, legenda karaokê, cartões de fato com fonte e o selo de opinião.</p>
@@ -33,6 +66,9 @@
       </div>
     </section>
 
+    <!-- === 4. EXPLICAÇÃO EM LINGUAGEM SIMPLES ===
+         Regras, limites honestos e bastidores do projeto, sem
+         jargão desnecessário. -->
     <section class="demo-sec">
       <h2>Como funciona</h2>
       <p>É um caminho só, do link da live até o corte revisado:</p>
