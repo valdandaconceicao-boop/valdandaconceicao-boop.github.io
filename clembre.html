@@ -1,6 +1,32 @@
 <!DOCTYPE html>
+<!--
+  ============================================================
+  clembre.html — Página de demonstração do C-Lembre
+  ============================================================
+  O que este arquivo faz:
+    Mostra o vídeo de demonstração do aplicativo C-Lembre e explica, em linguagem simples, como ele protege os dados de saúde de quem usa.
+
+  Como testar:
+    Abrir a página pelo site (seção Projetos) e dar play no
+    vídeo. Conferir se o vídeo carrega, se o texto está legível
+    no celular e se o link "Voltar ao portfólio" funciona.
+
+  Mapa das seções:
+    1. Cabeçalho da página (metadados para busca e compartilhamento)
+    2. Apresentação (título e resumo do projeto)
+    3. Vídeo de demonstração (com selo honesto do que é simulação)
+    4. Explicação em linguagem simples (regras, limites e bastidores)
+
+  Arquivos que trabalham junto: style.css (visual) e assets/
+  (vídeos e imagens de capa). Comentários em português simples,
+  explicando o porquê (skill codigo-comentado-valdan).
+  ============================================================
+-->
 <html lang="pt-BR">
 <head>
+  <!-- === 1. CABEÇALHO DA PÁGINA ===
+       Título da aba, descrição para o Google e cartão de
+       compartilhamento (og = Open Graph). -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>C-Lembre — lembretes de medicação 100% offline | Valdan Conceição França</title>
@@ -15,15 +41,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <link rel="canonical" href="https://valdandaconceicao-boop.github.io/clembre.html">
 </head>
 <body>
   <main class="demo-wrap">
+    <!-- === 2. APRESENTAÇÃO ===
+         Link de volta, título e resumo curto do projeto. -->
     <a class="demo-back" href="index.html#projetos">← Voltar ao portfólio</a>
     <h1>C-Lembre — ninguém esquece a hora do remédio</h1>
     <p class="demo-lead">O C-Lembre é um <strong>projeto meu, que eu criei sozinho</strong>: um aplicativo Android de lembrete de remédio, vitamina, água e hábito. Fiz para ser simples para quem usa — inclusive quem tem pouca intimidade com celular — e bem feito por dentro. Ele funciona <strong>100% offline</strong>: nenhuma informação vai para servidor. Fica tudo no telefone da pessoa, sem conta, sem anúncio e sem rastreador.</p>
 
+    <!-- === 3. VÍDEO DE DEMONSTRAÇÃO ===
+         O vídeo só carrega de verdade quando a pessoa aperta o
+         play (preload="metadata" = carrega só as informações
+         básicas antes). O selo abaixo do vídeo diz com honestidade
+         o que é simulação e o que é material real. -->
     <section class="demo-video">
       <h2>Demonstração em vídeo</h2>
       <p>Simulação fiel ao aplicativo de verdade, rodando num celular Android, com dados fictícios de exemplo: a aba Hoje com os próximos horários, o cadastro de um novo lembrete, o alarme exato às 08:00, o aviso genérico na tela bloqueada, a identificação da dose depois do desbloqueio, a confirmação, o histórico com relatório em PDF e o backup criptografado.</p>
@@ -33,6 +66,9 @@
       </div>
     </section>
 
+    <!-- === 4. EXPLICAÇÃO EM LINGUAGEM SIMPLES ===
+         Regras, limites honestos e bastidores do projeto, sem
+         jargão desnecessário. -->
     <section class="demo-sec">
       <h2>Seus dados não saem do celular</h2>
       <p>Dado de saúde é o mais sensível que existe. Por isso construí o C-Lembre para que ele simplesmente não saia do aparelho:</p>
