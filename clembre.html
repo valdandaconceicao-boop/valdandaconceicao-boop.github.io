@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>C-Lembre — lembretes de medicação 100% offline | Valdan Conceição França</title>
-  <meta name="description" content="C-Lembre: projeto pessoal de Valdan Conceição França — aplicativo Android de lembretes de medicação, vitaminas, hidratação e hábitos, 100% offline. Nada vai para servidor: fica tudo no telefone. Em breve na Google Play.">
+  <meta name="description" content="C-Lembre: aplicativo Android que eu criei sozinho para lembrar remédio, vitamina, água e hábito. Funciona 100% offline — nada sai do celular. Em breve na Google Play.">
   <meta property="og:title" content="C-Lembre — lembretes de medicação 100% offline">
   <meta property="og:description" content="Aplicativo Android em Kotlin e Jetpack Compose, criado por Valdan sozinho, que lembra a hora do remédio sem enviar nenhum dado para servidor. Em breve na Google Play.">
   <meta property="og:type" content="website">
@@ -22,11 +22,11 @@
   <main class="demo-wrap">
     <a class="demo-back" href="index.html#projetos">← Voltar ao portfólio</a>
     <h1>C-Lembre — ninguém esquece a hora do remédio</h1>
-    <p class="demo-lead">O C-Lembre é um <strong>projeto pessoal, criado por mim sozinho</strong>: um aplicativo Android de lembretes de medicação, vitaminas, hidratação e hábitos, feito para ser simples para quem usa e rigoroso por dentro. Funciona <strong>100% offline</strong> — nenhuma informação vai para servidor; fica tudo no telefone da pessoa, sem contas, sem anúncios e sem rastreadores.</p>
+    <p class="demo-lead">O C-Lembre é um <strong>projeto meu, que eu criei sozinho</strong>: um aplicativo Android de lembrete de remédio, vitamina, água e hábito. Fiz para ser simples para quem usa — inclusive quem tem pouca intimidade com celular — e bem feito por dentro. Ele funciona <strong>100% offline</strong>: nenhuma informação vai para servidor. Fica tudo no telefone da pessoa, sem conta, sem anúncio e sem rastreador.</p>
 
     <section class="demo-video">
       <h2>Demonstração em vídeo</h2>
-      <p>Simulação fiel ao aplicativo real em um celular Android, com dados fictícios de exemplo: a aba Hoje com os próximos horários, o cadastro de um novo lembrete, o alarme exato às 08:00, o aviso genérico na tela bloqueada, a identificação da dose após o desbloqueio, a confirmação, o histórico com relatório em PDF e o backup criptografado.</p>
+      <p>Simulação fiel ao aplicativo de verdade, rodando num celular Android, com dados fictícios de exemplo: a aba Hoje com os próximos horários, o cadastro de um novo lembrete, o alarme exato às 08:00, o aviso genérico na tela bloqueada, a identificação da dose depois do desbloqueio, a confirmação, o histórico com relatório em PDF e o backup criptografado.</p>
       <div class="video-block"><video controls playsinline preload="metadata" poster="assets/poster-clembre.jpg" src="assets/clembre-demo-narrado.mp4"></video>
         <p class="demo-meta">Simulação do aplicativo · dados fictícios · 1min18s · com narração</p>
         <p class="demo-note">A simulação reproduz as telas, as cores, os textos e o fluxo do aplicativo real (tema escuro Teal-Slate, abas Hoje/Lembretes/Histórico/Ajustes). Nenhum dado real foi usado.</p>
@@ -34,20 +34,20 @@
     </section>
 
     <section class="demo-sec">
-      <h2>Privacidade por design</h2>
-      <p>Dados de saúde são os mais sensíveis que existem. O C-Lembre foi construído para que eles simplesmente não saiam do aparelho:</p>
+      <h2>Seus dados não saem do celular</h2>
+      <p>Dado de saúde é o mais sensível que existe. Por isso construí o C-Lembre para que ele simplesmente não saia do aparelho:</p>
       <div class="feat-grid">
-        <div class="feat"><h3>Sem permissão de internet</h3><p>O aplicativo não pede acesso à internet. Os dados clínicos ficam apenas no aparelho, em banco local (Room/SQLite).</p></div>
-        <div class="feat"><h3>Backup protegido por senha</h3><p>A exportação de backup é criptografada com AES-256-GCM e PBKDF2, com a senha do próprio usuário.</p></div>
-        <div class="feat"><h3>Tela bloqueada discreta</h3><p>Com o celular bloqueado, o lembrete é genérico: não mostra nome de medicamento nem dosagem para quem estiver olhando.</p></div>
-        <div class="feat"><h3>Sem cópia automática</h3><p>O backup automático do Android fica desativado para os dados do app, e o diário de falhas só sai do aparelho se o usuário exportar.</p></div>
-        <div class="feat"><h3>Leve por 90 dias, sempre</h3><p>Registros com mais de 90 dias são apagados automaticamente para o aplicativo continuar leve e não ocupar espaço no celular. Antes de apagar, o app avisa — e quem quiser guarda o histórico exportando o relatório em PDF.</p></div>
+        <div class="feat"><h3>Sem permissão de internet</h3><p>O aplicativo nem pede acesso à internet. Os dados ficam só no aparelho, em banco local (Room/SQLite).</p></div>
+        <div class="feat"><h3>Backup protegido por senha</h3><p>Quando a pessoa exporta o backup, ele vai criptografado (AES-256-GCM com PBKDF2) com a senha dela. Sem a senha, ninguém lê.</p></div>
+        <div class="feat"><h3>Tela bloqueada discreta</h3><p>Com o celular bloqueado, o aviso é genérico: não mostra nome de remédio nem dosagem para quem estiver olhando.</p></div>
+        <div class="feat"><h3>Sem cópia automática</h3><p>O backup automático do Android fica desligado para os dados do app. E o registro de falhas só sai do aparelho se a pessoa mandar exportar.</p></div>
+        <div class="feat"><h3>Leve por 90 dias, sempre</h3><p>Registro com mais de 90 dias é apagado sozinho, para o app continuar leve e não encher o celular. Antes de apagar, ele avisa — e quem quiser guardar o histórico exporta o relatório em PDF.</p></div>
       </div>
     </section>
 
     <section class="demo-sec">
       <h2>Por dentro</h2>
-      <p>Alarmes precisos para não atrasar a dose, armazenamento local estruturado e uma interface pensada para uso rápido, inclusive por quem tem pouca intimidade com celular. É um aplicativo versátil: serve para remédios, vitaminas, hidratação e hábitos do dia a dia.</p>
+      <p>Alarme preciso para não atrasar a dose, dados organizados no aparelho e uma tela pensada para usar rápido. Serve para remédio, vitamina, água e qualquer hábito do dia a dia.</p>
       <p><strong>Em breve na Google Play:</strong> o C-Lembre está sendo preparado para lançamento na loja oficial do Android.</p>
       <p class="stack">Kotlin · Jetpack Compose · Room · AlarmManager</p>
       <p>Política de privacidade pública: <a href="https://sites.google.com/view/clembre-privacidade" target="_blank" rel="noopener">sites.google.com/view/clembre-privacidade</a></p>
