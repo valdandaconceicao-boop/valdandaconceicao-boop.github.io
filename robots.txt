@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://valdandaconceicao-boop.github.io/sitemap.xml
