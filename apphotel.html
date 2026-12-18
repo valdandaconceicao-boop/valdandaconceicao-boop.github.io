@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AppHotel — simulador de reservas em C# e .NET MAUI | Valdan Conceição França</title>
-  <meta name="description" content="AppHotel: simulador de reservas de hospedagem em C# com .NET MAUI, criado por Valdan Conceição França. Validações de datas e capacidade, cálculo de diárias e desconto automático para estadias longas — um código só para celular e computador.">
+  <meta name="description" content="AppHotel: simulador de reserva de hotel em C# com .NET MAUI, feito por mim. Ele confere datas e capacidade, calcula as diárias e aplica desconto em estadia longa — um código só para celular e computador.">
   <meta property="og:title" content="AppHotel — simulador de reservas em C# e .NET MAUI">
   <meta property="og:description" content="Aplicativo multiplataforma que simula uma reserva de hospedagem: valida datas, suíte e hóspedes, calcula o total e aplica desconto de 10% em estadias de 10 diárias ou mais.">
   <meta property="og:type" content="website">
@@ -22,11 +22,11 @@
   <main class="demo-wrap">
     <a class="demo-back" href="index.html#projetos">← Voltar ao portfólio</a>
     <h1>AppHotel — a reserva calculada sem erro</h1>
-    <p class="demo-lead">O AppHotel é um <strong>simulador de reservas de hospedagem</strong> que eu construí em <strong>C# com .NET MAUI</strong>: a pessoa escolhe as datas, a suíte e a quantidade de hóspedes, e o aplicativo valida tudo, calcula as diárias e mostra o total — com desconto automático para estadia longa. Um código só, rodando no celular e no computador.</p>
+    <p class="demo-lead">O AppHotel é um <strong>simulador de reserva de hospedagem</strong> que eu construí em <strong>C# com .NET MAUI</strong>. A pessoa escolhe as datas, a suíte e quantos hóspedes vão ficar. O aplicativo confere tudo, calcula as diárias e mostra o total — com desconto automático em estadia longa. Um código só, rodando no celular e no computador.</p>
 
     <section class="demo-video">
       <h2>Demonstração em vídeo</h2>
-      <p>Simulação fiel ao aplicativo real em um celular, com dados fictícios de exemplo: a escolha das datas de entrada e saída, a suíte Luxo, a validação que barra hóspedes acima da capacidade, o resumo com o desconto de 10% e a confirmação da reserva.</p>
+      <p>Simulação fiel ao aplicativo de verdade, num celular, com dados fictícios de exemplo: a escolha das datas de entrada e saída, a suíte Luxo, a conferência que barra hóspedes acima da capacidade, o resumo com o desconto de 10% e a confirmação da reserva.</p>
       <div class="video-block"><video controls playsinline preload="metadata" poster="assets/poster-apphotel.jpg" src="assets/apphotel-demo-narrado.mp4"></video>
         <p class="demo-meta">Simulação do aplicativo · dados fictícios · 1min16s · com narração</p>
         <p class="demo-note">A simulação reproduz as telas, as cores, os textos e as regras do aplicativo real (tema escuro, formulário "Dados da Hospedagem" e cartão "Resumo da Reserva"). Nenhum dado real foi usado.</p>
@@ -34,20 +34,20 @@
     </section>
 
     <section class="demo-sec">
-      <h2>Regras que o aplicativo garante</h2>
-      <p>Reservar parece simples, mas é cheio de armadilhas: data invertida, quarto pequeno demais, conta errada. O AppHotel trata cada uma delas:</p>
+      <h2>O que o aplicativo confere por você</h2>
+      <p>Reservar parece simples, mas tem armadilha: data invertida, quarto pequeno demais para o grupo, conta errada. O AppHotel cuida de cada uma:</p>
       <div class="feat-grid">
-        <div class="feat"><h3>Datas sempre válidas</h3><p>Não dá para escolher data no passado. Ao mudar a entrada, a saída mínima avança sozinha para o dia seguinte — e a saída precisa ser depois da entrada.</p></div>
-        <div class="feat"><h3>Capacidade por suíte</h3><p>Standard comporta 2 pessoas, Luxo 4 e Premium 6. Se a quantidade de hóspedes passar do limite, o aplicativo avisa na hora, com a mensagem exata do problema.</p></div>
-        <div class="feat"><h3>Desconto automático</h3><p>Estadias de 10 diárias ou mais ganham 10% de desconto sobre o total, aplicado direto no cálculo — sem a pessoa precisar pedir.</p></div>
-        <div class="feat"><h3>Resumo claro</h3><p>Antes de confirmar, o aplicativo mostra suíte, capacidade, período, número de diárias, hóspedes e o valor total formatado em reais.</p></div>
+        <div class="feat"><h3>Datas sempre válidas</h3><p>Não dá para escolher data no passado. Se a pessoa muda a entrada, a saída mínima avança sozinha para o dia seguinte — e a saída sempre precisa ser depois da entrada.</p></div>
+        <div class="feat"><h3>Capacidade por suíte</h3><p>Standard comporta 2 pessoas, Luxo 4 e Premium 6. Se o número de hóspedes passar do limite, o aplicativo avisa na hora e diz exatamente qual é o problema.</p></div>
+        <div class="feat"><h3>Desconto automático</h3><p>Estadia de 10 diárias ou mais ganha 10% de desconto no total, aplicado direto no cálculo — a pessoa não precisa pedir.</p></div>
+        <div class="feat"><h3>Resumo claro</h3><p>Antes de confirmar, o aplicativo mostra a suíte, a capacidade, o período, quantas diárias são, os hóspedes e o valor total em reais.</p></div>
       </div>
     </section>
 
     <section class="demo-sec">
       <h2>Por dentro</h2>
       <p>O projeto é organizado em orientação a objetos: <strong>Suíte</strong>, <strong>Hóspede</strong> e <strong>Reserva</strong> são classes separadas, e é a Reserva que sabe contar as noites e calcular o total com o desconto. A navegação entre a simulação e a confirmação usa as rotas do MAUI Shell, e a interface se adapta: lado a lado no computador, empilhada e com rolagem no celular.</p>
-      <p>Com honestidade: nesta versão, o AppHotel é um simulador — ele calcula e confirma na tela, mas ainda não grava as reservas em banco de dados. Os próximos passos já estão mapeados no repositório: persistência local, preços vindos de uma fonte de dados e a migração da lógica para o padrão MVVM.</p>
+      <p>Sendo honesto: nesta versão, o AppHotel é um simulador. Ele calcula e confirma na tela, mas ainda não grava as reservas em banco de dados. Os próximos passos já estão mapeados no repositório: guardar os dados no aparelho, buscar os preços de uma fonte de dados e organizar o código no padrão MVVM.</p>
       <p class="stack">C# · .NET MAUI · .NET 9 · MAUI Shell</p>
       <p>Código-fonte: <a href="https://github.com/valdandaconceicao-boop/Agenda14_AppHotel" target="_blank" rel="noopener">github.com/valdandaconceicao-boop/Agenda14_AppHotel</a></p>
     </section>
