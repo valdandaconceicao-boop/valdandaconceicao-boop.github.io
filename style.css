@@ -1,6 +1,42 @@
-/* Valdan Conceição França — site pessoal
-   Design: claro, fino e elegante. Papel quente, tipografia precisa,
-   muito respiro, linha do tempo e cartões suaves. */
+/* ============================================================
+   style.css — O visual inteiro do site pessoal do Valdan
+   ============================================================
+   O que este arquivo faz:
+     Guarda todas as cores, tamanhos, espaçamentos e movimentos
+     do site. As páginas (index.html e as demonstrações) só dizem
+     O QUE aparece; este arquivo diz COMO aparece.
+
+   Como testar:
+     Abrir o site e olhar. Mudou uma cor aqui, mudou no site
+     inteiro — porque as cores moram nas variáveis da seção 1.
+
+   Mapa das seções:
+     1. Variáveis e base (cores, fontes, regras gerais)
+     2. Barra do topo (nome + menu)
+     3. Peças compartilhadas (títulos, botões, seções)
+     4. Abertura (título grande e foto)
+     5. Pilares (as três frentes do "Sobre")
+     6. Linha do tempo (experiência)
+     7. Projetos (cartões)
+     8. Formação (diplomas)
+     9. Competências
+    10. Certificações
+    11. Contato
+    12. Rodapé
+    13. Revelação ao rolar (movimento suave, só com JS ativo)
+    14. Páginas de demonstração (vídeos dos projetos)
+    15. Responsivo (tablet e celular)
+
+   Regra da casa: comentário em português simples, explicando
+   o porquê (skill codigo-comentado-valdan).
+   ============================================================ */
+
+/* === 1. VARIÁVEIS E BASE ===
+   As cores e medidas principais ficam guardadas em variáveis
+   (--paper, --ink, --teal...). Assim, para mudar o tom do site
+   inteiro, basta mexer aqui em cima — nada de caçar cor por cor
+   no arquivo. */
+
 
 :root {
   --paper: #faf7f1;
@@ -55,7 +91,10 @@ img, video { max-width: 100%; }
 }
 .skip-link:focus { left: 0; }
 
-/* ---------- Topbar ---------- */
+/* === 2. BARRA DO TOPO ===
+   Nome à esquerda, menu à direita, fixa no topo. O fundo meio
+   transparente com desfoque (backdrop-filter = desfoque do que
+   passa atrás) deixa a barra legível sem esconder o conteúdo. */
 .topbar {
   position: sticky;
   top: 0;
@@ -104,7 +143,10 @@ img, video { max-width: 100%; }
 }
 .nav .nav-cta:hover { background: var(--teal-deep); color: #fff; transform: translateY(-1px); }
 
-/* ---------- Shared ---------- */
+/* === 3. PEÇAS COMPARTILHADAS ===
+   Títulos, textos de apoio, botões e o respiro padrão das
+   seções. Tudo que se repete no site inteiro mora aqui, para
+   não duplicar regra em cada seção. */
 .eyebrow {
   font-family: var(--mono);
   font-size: 12.5px;
@@ -171,7 +213,9 @@ h3 { font-size: 21px; font-weight: 600; }
 .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,0.45); }
 .btn-outline-light:hover { border-color: #fff; }
 
-/* ---------- Hero ---------- */
+/* === 4. ABERTURA ===
+   Título grande, foto e botões. É a primeira tela que a pessoa
+   vê, então tudo aqui é maior e com mais respiro. */
 .hero {
   max-width: 860px;
   margin: 0 auto;
@@ -218,7 +262,9 @@ h3 { font-size: 21px; font-weight: 600; }
 }
 .hero-actions .btn { padding: 12px 22px; font-size: 15px; white-space: nowrap; }
 
-/* ---------- Pilares ---------- */
+/* === 5. PILARES ===
+   Os três cartões do "Sobre". Ao passar o mouse, o cartão sobe
+   um pouquinho (transform) para dar vida sem exagerar. */
 .pillars {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -236,7 +282,10 @@ h3 { font-size: 21px; font-weight: 600; }
 .pillar h3 { margin-bottom: 12px; }
 .pillar p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
 
-/* ---------- Linha do tempo ---------- */
+/* === 6. LINHA DO TEMPO ===
+   Os empregos em ordem, ligados por uma linha com bolinhas.
+   Em telas largas alterna os lados; no celular vira coluna
+   única (ver seção 15). */
 .timeline {
   position: relative;
   max-width: 920px;
@@ -298,7 +347,9 @@ h3 { font-size: 21px; font-weight: 600; }
 }
 .t-card p:last-child { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
 
-/* ---------- Projetos ---------- */
+/* === 7. PROJETOS ===
+   Grade de cartões. Cada cartão tem título, resumo, selos de
+   tecnologia (chips = etiquetinhas) e links. */
 .projects {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -350,7 +401,9 @@ h3 { font-size: 21px; font-weight: 600; }
   padding: 5px 13px;
 }
 
-/* ---------- Formação: diplomas ---------- */
+/* === 8. FORMAÇÃO: DIPLOMAS ===
+   Cartões dos cursos com o selo de capelo desenhado em SVG
+   (desenho vetorial: não perde qualidade em nenhum tamanho). */
 .diplomas {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -403,7 +456,8 @@ h3 { font-size: 21px; font-weight: 600; }
   color: var(--copper);
 }
 
-/* ---------- Competências ---------- */
+/* === 9. COMPETÊNCIAS ===
+   Quatro grupos de habilidades em etiquetinhas (chips). */
 .skills {
   max-width: 980px;
   margin: 64px auto 0;
@@ -426,7 +480,8 @@ h3 { font-size: 21px; font-weight: 600; }
   color: var(--ink-faint);
 }
 
-/* ---------- Certificações ---------- */
+/* === 10. CERTIFICAÇÕES ===
+   Cartões das NRs e do Microsoft Office, com selo de medalha. */
 .certs {
   max-width: 980px;
   margin: 64px auto 0;
@@ -485,7 +540,9 @@ h3 { font-size: 21px; font-weight: 600; }
   color: var(--teal);
 }
 
-/* ---------- Contato ---------- */
+/* === 11. CONTATO ===
+   Faixa escura de fechamento: convite para conversar, e-mail,
+   botão do currículo e links sociais. */
 .contact {
   background: var(--teal-deep);
   color: #f5f1e8;
@@ -527,7 +584,8 @@ h3 { font-size: 21px; font-weight: 600; }
 }
 .contact-links a:hover { color: #fff; border-color: #fff; }
 
-/* ---------- Rodapé ---------- */
+/* === 12. RODAPÉ ===
+   Assinatura do site e o crédito da parceria com IA. */
 .footer {
   text-align: center;
   padding: 34px 24px 44px;
@@ -536,7 +594,10 @@ h3 { font-size: 21px; font-weight: 600; }
 }
 .footer p { margin: 0; }
 
-/* ---------- Revelação ao rolar (só com JS ativo) ---------- */
+/* === 13. REVELAÇÃO AO ROLAR ===
+   As seções aparecem suavemente conforme a pessoa rola a
+   página. Só funciona com JavaScript ativo (classe .js): sem
+   JS, tudo aparece direto — ninguém fica sem ver o conteúdo. */
 .js .reveal {
   opacity: 0;
   transform: translateY(22px);
@@ -547,7 +608,10 @@ h3 { font-size: 21px; font-weight: 600; }
   transform: none;
 }
 
-/* ---------- Páginas de demonstração ---------- */
+/* === 14. PÁGINAS DE DEMONSTRAÇÃO ===
+   Visual das páginas de vídeo (C-Lembre, EducaPlay, AppHotel
+   e Clipador): largura de leitura confortável, vídeo em
+   destaque e grade de explicações. */
 .demo-wrap { max-width: 860px; margin: 0 auto; padding: 64px 24px 96px; }
 .demo-back {
   display: inline-block;
@@ -610,7 +674,11 @@ h3 { font-size: 21px; font-weight: 600; }
 .feat p { margin: 0; font-size: 0.95rem; color: var(--ink-soft); }
 .stack { font-family: var(--mono); font-size: 0.85rem; color: var(--ink-soft); }
 
-/* ---------- Responsivo ---------- */
+/* === 15. RESPONSIVO ===
+   Ajustes por tamanho de tela (media query = regra que só vale
+   dentro de certa largura). Tablet ganha grade de 2 colunas;
+   celular empilha tudo e trava a rolagem lateral, para nada
+   ficar cortado. */
 /* Tablet e telas médias */
 @media (max-width: 1024px) {
   .nav { gap: 18px; }
