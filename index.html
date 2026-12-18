@@ -17,11 +17,12 @@
     2. Barra do topo (nome + menu)
     3. Abertura (título grande, foto e botões)
     4. Sobre (as três frentes de trabalho)
-    5. Experiência (linha do tempo dos empregos)
-    6. Projetos (cartões com link para as demonstrações)
-    7. Formação, competências e certificações
-    8. Contato
-    9. Rodapé
+    5. Como eu trabalho (o método: entender, testar, resolver, documentar)
+    6. Experiência (linha do tempo dos empregos)
+    7. Projetos (cartões com link para as demonstrações + um caso de bancada)
+    8. Formação, competências e certificações
+    9. Contato
+   10. Rodapé (frase-assinatura + assinatura)
 
   Arquivos que trabalham junto com este:
     style.css  -> todo o visual (cores, tamanhos, espaçamentos)
@@ -58,7 +59,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
   <link rel="canonical" href="https://valdandaconceicao-boop.github.io/">
   <script type="application/ld+json">
   {
@@ -145,7 +146,25 @@
       </div>
     </section>
 
-    <!-- === 5. EXPERIÊNCIA ===
+    <!-- === 5. COMO EU TRABALHO ===
+         O método de trabalho em texto curto, logo depois das
+         três frentes: mostra o jeito de pensar antes de mostrar
+         os empregos e os projetos. Fecha com a frase que resume
+         o método (a mesma da frase-assinatura do rodapé). -->
+    <section class="section method" id="metodo">
+      <div class="section-head reveal">
+        <p class="eyebrow">Método</p>
+        <h2>Como eu trabalho</h2>
+      </div>
+
+      <div class="method-text reveal">
+        <p>Eu começo entendendo o problema de verdade, não o sintoma. Testo uma hipótese de cada vez, meço o resultado e só troco peça ou código quando a medição prova onde está o defeito. Se eu não tenho certeza, eu digo que não tenho — e vou atrás da prova antes de entregar.</p>
+        <p>No fim, eu documento o que foi feito, pra próxima pessoa (ou eu mesmo, daqui a seis meses) entender sem precisar adivinhar.</p>
+        <p class="method-close"><strong>Entender, testar, resolver e documentar.</strong></p>
+      </div>
+    </section>
+
+    <!-- === 6. EXPERIÊNCIA ===
          Linha do tempo dos empregos, do mais recente para o mais
          antigo. Mostra a evolução: atendimento -> expedição ->
          suporte técnico -> radiocomunicação. -->
@@ -185,10 +204,11 @@
       </div>
     </section>
 
-    <!-- === 6. PROJETOS ===
+    <!-- === 7. PROJETOS ===
          Um cartão por projeto. Cada cartão tem um resumo curto,
          as tecnologias usadas e os links (vídeo de demonstração
-         e código no GitHub). -->
+         e código no GitHub). Depois da grade, um caso real de
+         bancada mostra o método da seção 5 acontecendo. -->
     <section class="section" id="projetos">
       <div class="section-head reveal">
         <p class="eyebrow">Projetos</p>
@@ -266,9 +286,19 @@
           </div>
         </article>
       </div>
+
+      <!-- Caso de bancada: um diagnóstico real contado em poucas
+           linhas (problema, teste, causa e solução), sem dado de
+           cliente ou de empresa. Serve de prova prática do método
+           da seção 5 para quem lê os projetos. -->
+      <article class="bench-case reveal">
+        <h3>Um caso de bancada: o rádio que lia, mas não gravava</h3>
+        <p>Um rádio profissional lia a programação no computador, mas falhava na hora de gravar. Em vez de trocar cabo e reinstalar programa no escuro, eu isolei por partes: testei com outra frente do mesmo modelo e a gravação passou na hora. A causa estava na frente original do aparelho, não no cabo nem no software. Marquei a frente defeituosa, separei o diagnóstico dela e o restante do equipamento voltou a programar normal.</p>
+        <p class="bench-close"><strong>É assim que eu trabalho: uma hipótese por vez, com prova.</strong></p>
+      </article>
     </section>
 
-    <!-- === 7. FORMAÇÃO, COMPETÊNCIAS E CERTIFICAÇÕES ===
+    <!-- === 8. FORMAÇÃO, COMPETÊNCIAS E CERTIFICAÇÕES ===
          Diplomas primeiro (o que ele estudou), depois as
          competências agrupadas por área e por fim as
          certificações de segurança (NRs). -->
@@ -376,7 +406,7 @@
       </div>
     </section>
 
-    <!-- === 8. CONTATO ===
+    <!-- === 9. CONTATO ===
          Convite direto para conversar: e-mail, currículo em PDF
          e links para LinkedIn e GitHub. -->
     <section class="contact" id="contato">
@@ -399,11 +429,13 @@
     </section>
   </main>
 
-  <!-- === 9. RODAPÉ ===
-       Assinatura do site: nome, ano e cidade. O crédito da
-       parceria com IA fica só no comentário do cabeçalho
-       deste arquivo — não aparece para o visitante. -->
+  <!-- === 10. RODAPÉ ===
+       Frase-assinatura (a mesma do README do GitHub, para amarrar
+       os dois) e, abaixo, a assinatura do site: nome, ano e
+       cidade. O crédito da parceria com IA fica só no comentário
+       do cabeçalho deste arquivo — não aparece para o visitante. -->
   <footer class="footer">
+    <p class="footer-signature">Tecnologia com método: entender, testar, resolver e documentar.</p>
     <p>© <span id="year">2026</span> Valdan Conceição França · São Paulo, SP</p>
   </footer>
 
