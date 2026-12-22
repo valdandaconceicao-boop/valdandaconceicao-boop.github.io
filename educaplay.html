@@ -29,6 +29,12 @@
        compartilhamento (og = Open Graph). -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Segurança: CSP diz ao navegador de onde cada arquivo pode
+       vir (só do próprio site e das fontes do Google). Dificulta
+       injeção de script. Referrer evita vazar o endereço completo
+       da página para outros sites. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>EducaPlay — demonstração em vídeo | Valdan Conceição França</title>
   <meta name="description" content="Vídeos do EducaPlay funcionando: plataforma de matemática para crianças que fizemos em equipe como TCC de Desenvolvimento de Sistemas.">
   <meta property="og:title" content="EducaPlay — demonstração em vídeo">
@@ -41,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
   <link rel="canonical" href="https://valdandaconceicao-boop.github.io/educaplay.html">
 </head>
 <body>
@@ -49,6 +55,7 @@
     <!-- === 2. APRESENTAÇÃO ===
          Link de volta, título e resumo curto do projeto. -->
     <a class="demo-back" href="index.html#projetos">← Voltar ao portfólio</a>
+    <a class="demo-back demo-back-servicos" href="servicos.html">Serviços →</a>
     <h1>EducaPlay — demonstração em vídeo</h1>
     <p class="demo-lead">Plataforma de matemática para criança de 5 a 12 anos, feita em equipe como TCC do curso técnico em Desenvolvimento de Sistemas (ETEC Getúlio Vargas). A criança entra com o código da família e um PIN, joga as fases de matemática e o responsável acompanha o progresso na hora. Os vídeos abaixo são gravações de teste do aplicativo, com dados fictícios.</p>
 

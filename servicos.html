@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  servicos.html — Página de serviços (vitrine) do Valdan
+  ============================================================
+  O que este arquivo faz:
+    Apresenta os serviços que o Valdan presta para pequenos
+    negócios e criadores: sites, automação e planilhas,
+    aplicativos Android e cortes de vídeo. É a página que o
+    cliente acha no Google quando procura o serviço + a região.
+
+  Como testar:
+    Abrir https://valdandaconceicao-boop.github.io/servicos.html
+    no navegador, no celular e no computador.
+
+  Mapa das seções:
+    1. Cabeçalho (busca, compartilhamento, segurança, dados estruturados)
+    2. Barra do topo (nome + menu)
+    3. Abertura (o que eu faço por você)
+    4. Os quatro serviços (problema, entrega, prova)
+    5. Como funciona (conversa, orçamento, entrega)
+    6. Perguntas frequentes (prazo, preço, pagamento, suporte)
+    7. Contato
+    8. Rodapé
+
+  Arquivos que trabalham junto:
+    style.css -> o visual, o mesmo do resto do site
+    script.js -> movimentos pequenos (revelar ao rolar)
+
+  Regra da casa: comentário em português simples
+  (skill codigo-comentado-valdan). Preço só aparece onde já
+  foi definido pelo Valdan (cortes de vídeo); site e automação
+  são orçamento sem compromisso, sem número inventado.
+  ============================================================
+-->
+<html lang="pt-BR">
+<head>
+  <!-- === 1. CABEÇALHO DA PÁGINA === -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Segurança: CSP (Content-Security-Policy = política de
+       segurança de conteúdo) diz ao navegador de onde cada tipo
+       de arquivo pode vir. Aqui: tudo do próprio site, fontes do
+       Google Fonts, nada de formulário e nada de objeto externo.
+       Isso dificulta ataque de injeção de script. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <!-- Não mandar o endereço completo da página para outros sites. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Verificação do Google Search Console: quando o Valdan criar
+       a propriedade e passar o código, descomentar a linha abaixo
+       e trocar COLE_O_CODIGO_AQUI pelo código dele. -->
+  <!-- <meta name="google-site-verification" content="COLE_O_CODIGO_AQUI"> -->
+
+  <title>Criação de sites, automação e aplicativos na Zona Sul de SP | Valdan França</title>
+  <meta name="description" content="Sites para pequenos negócios, automação de planilhas e relatórios, aplicativos Android e cortes de vídeo. Atendimento na Zona Sul de São Paulo e online para todo o Brasil. Orçamento sem compromisso.">
+  <meta property="og:title" content="Serviços — Valdan Conceição França">
+  <meta property="og:description" content="Site, automação, aplicativo e cortes de vídeo para o seu negócio. Zona Sul de SP e online para todo o Brasil.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://valdandaconceicao-boop.github.io/assets/valdan.jpg">
+  <meta property="og:url" content="https://valdandaconceicao-boop.github.io/servicos.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="canonical" href="https://valdandaconceicao-boop.github.io/servicos.html">
+
+  <!-- Dados estruturados: dizem ao Google, em formato de máquina,
+       quem presta o serviço e onde atende. Área de atendimento,
+       sem endereço residencial. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Valdan Conceição França — sites, automação e aplicativos",
+    "url": "https://valdandaconceicao-boop.github.io/servicos.html",
+    "image": "https://valdandaconceicao-boop.github.io/assets/valdan.jpg",
+    "description": "Criação de sites para pequenos negócios, automação de planilhas e relatórios, aplicativos Android e cortes de vídeo verticais.",
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Zona Sul de São Paulo, SP" },
+      { "@type": "Country", "name": "Brasil (atendimento online)" }
+    ],
+    "address": { "@type": "PostalAddress", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR" },
+    "founder": { "@type": "Person", "name": "Valdan Conceição França" },
+    "sameAs": [
+      "https://www.linkedin.com/in/valdan-conceicao-franca/",
+      "https://github.com/valdandaconceicao-boop"
+    ],
+    "makesOffer": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Criação de sites para pequenos negócios" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automação de planilhas e relatórios" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aplicativos Android" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cortes de vídeo verticais para podcasts e criadores" } }
+    ]
+  }
+  </script>
+
+  <!-- Perguntas frequentes em formato de máquina (FAQPage):
+       o Google pode mostrar as respostas direto na busca. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Quanto custa um site ou uma automação?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Depende do tamanho do trabalho. Você me conta o que precisa, eu estudo e passo um orçamento fechado, sem compromisso e sem surpresa depois. Cortes de vídeo têm pacote fechado: mês de teste com 4 cortes por R$ 290 e pacotes mensais de R$ 490, R$ 850 e R$ 1.490." }
+      },
+      {
+        "@type": "Question",
+        "name": "Como é o pagamento?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Pix, metade na entrada para começar e metade na entrega. Emito recibo de cada pagamento. Para empresas, o pagamento pode ser feito via RPA, do jeito que a contabilidade costuma pedir." }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual é o prazo de entrega?",
+        "acceptedAnswer": { "@type": "Answer", "text": "O prazo entra no orçamento, combinado antes de começar. Site simples e automação de planilha costumam levar de uma a três semanas, conforme o tamanho. Você acompanha o andamento e aprova antes da entrega final." }
+      },
+      {
+        "@type": "Question",
+        "name": "Você atende fora da Zona Sul de São Paulo?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sim. Presencial na Zona Sul de São Paulo e online para todo o Brasil, por chamada de vídeo e mensagens." }
+      },
+      {
+        "@type": "Question",
+        "name": "E depois da entrega, tem suporte?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Tem. O trabalho é entregue funcionando e explicado, e ajustes do que foi combinado entram no período de suporte do orçamento. Se precisar de evolução depois, a gente combina um novo escopo." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- === 2. BARRA DO TOPO === -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Valdan <span>França</span></a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#projetos">Projetos</a>
+        <a href="servicos.html" aria-current="page">Serviços</a>
+        <a class="nav-cta" href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- === 3. ABERTURA === -->
+    <section class="hero servicos-hero">
+      <p class="eyebrow">Serviços</p>
+      <h1>Tecnologia que resolve o problema do seu negócio</h1>
+      <p>Sou técnico em Desenvolvimento de Sistemas e Eletroeletrônica. Faço site, automação, aplicativo e corte de vídeo com o mesmo método da bancada: entender o problema, testar, resolver e documentar. Atendo na Zona Sul de São Paulo e online para todo o Brasil.</p>
+      <p class="hero-actions"><a class="btn btn-primary" href="#contato">Pedir orçamento sem compromisso</a></p>
+    </section>
+
+    <!-- === 4. OS QUATRO SERVIÇOS === -->
+    <section class="section servicos-lista" aria-labelledby="titulo-servicos">
+      <div class="section-head"><h2 id="titulo-servicos">O que eu faço por você</h2></div>
+      <div class="servicos-grid">
+
+      <article class="servico">
+        <h3>Site para o seu negócio</h3>
+        <p><strong>O problema:</strong> cliente procura no Google, não te acha, e compra do concorrente que aparece.</p>
+        <p><strong>O que eu entrego:</strong> site rápido, bonito no celular e no computador, com seus serviços, prova do seu trabalho e botão de contato direto. Sem mensalidade de plataforma: o site é seu.</p>
+        <p><strong>Prova:</strong> este site que você está lendo — e as demonstrações de <a href="educaplay.html">EducaPlay</a> e <a href="apphotel.html">AppHotel</a>.</p>
+      </article>
+
+      <article class="servico">
+        <h3>Automação de planilha e relatório</h3>
+        <p><strong>O problema:</strong> alguém da equipe perde horas toda semana copiando dado de um sistema para uma planilha, na mão, com erro no caminho.</p>
+        <p><strong>O que eu entrego:</strong> programa que busca, organiza e exporta em Excel e CSV sozinho, com conferência antes de exportar. O que levava horas vira minutos.</p>
+        <p><strong>Prova:</strong> automação de pesquisa e exportação de ordens de serviço e extrator de relatórios com prévia antes da exportação, usados em rotina real de empresa.</p>
+      </article>
+
+      <article class="servico">
+        <h3>Aplicativo Android</h3>
+        <p><strong>O problema:</strong> seu cliente ou sua equipe precisa de uma ferramenta no celular, e as prontas não fazem do seu jeito.</p>
+        <p><strong>O que eu entrego:</strong> aplicativo sob medida, testado, com os dados protegidos no aparelho quando o assunto pede privacidade.</p>
+        <p><strong>Prova:</strong> o <a href="clembre.html">C-Lembre</a>, aplicativo de lembretes de medicação 100% offline, que não guarda nada em servidor.</p>
+      </article>
+
+      <article class="servico">
+        <h3>Cortes de vídeo para podcast e criador</h3>
+        <p><strong>O problema:</strong> seu episódio tem momentos bons que ninguém vê, porque vídeo longo não circula sozinho.</p>
+        <p><strong>O que eu entrego:</strong> cortes verticais com enquadramento em quem está falando, legenda palavra a palavra fora da área dos botões e crédito da fonte. Você só aprova; o garimpo dos melhores momentos é comigo.</p>
+        <p><strong>Preço fechado:</strong> mês de teste com 4 cortes por R$ 290; pacotes mensais de R$ 490 (8 cortes), R$ 850 (15 cortes) e R$ 1.490 (20 cortes). Antes de qualquer compromisso, mando uma amostra gratuita do seu episódio.</p>
+        <p><strong>Prova:</strong> canal próprio de cortes rodando nesse padrão, com corte acima de 30 mil visualizações — e a demonstração do <a href="clipador.html">Clipador ao Vivo</a>.</p>
+      </article>
+      </div>
+    </section>
+
+    <!-- === 5. COMO FUNCIONA === -->
+    <section class="section section-alt servicos-passos" aria-labelledby="titulo-como">
+      <h2 id="titulo-como">Como funciona</h2>
+      <ol>
+        <li><strong>Conversa:</strong> você me conta o problema, do seu jeito. Se eu não for a pessoa certa, falo na hora.</li>
+        <li><strong>Orçamento fechado:</strong> escopo, prazo e preço por escrito, sem compromisso. Pagamento Pix, metade na entrada e metade na entrega, com recibo.</li>
+        <li><strong>Entrega com prova:</strong> você vê funcionando, aprova, e recebe tudo explicado — inclusive como pedir ajuste depois.</li>
+      </ol>
+    </section>
+
+    <!-- === 6. PERGUNTAS FREQUENTES === -->
+    <section class="section servicos-faq" aria-labelledby="titulo-faq">
+      <h2 id="titulo-faq">Perguntas frequentes</h2>
+
+      <h3>Quanto custa um site ou uma automação?</h3>
+      <p>Depende do tamanho do trabalho. Você me conta o que precisa, eu estudo e passo um orçamento fechado, sem compromisso e sem surpresa depois. Cortes de vídeo têm pacote fechado, com os preços ali em cima.</p>
+
+      <h3>Como é o pagamento?</h3>
+      <p>Pix, metade na entrada para começar e metade na entrega. Emito recibo de cada pagamento. Para empresas, o pagamento pode ser feito via RPA, do jeito que a contabilidade costuma pedir.</p>
+
+      <h3>Qual é o prazo de entrega?</h3>
+      <p>O prazo entra no orçamento, combinado antes de começar. Site simples e automação de planilha costumam levar de uma a três semanas, conforme o tamanho. Você acompanha o andamento e aprova antes da entrega final.</p>
+
+      <h3>Você atende fora da Zona Sul de São Paulo?</h3>
+      <p>Sim. Presencial na Zona Sul de São Paulo e online para todo o Brasil, por chamada de vídeo e mensagens.</p>
+
+      <h3>E depois da entrega, tem suporte?</h3>
+      <p>Tem. O trabalho é entregue funcionando e explicado, e ajustes do que foi combinado entram no período de suporte do orçamento. Se precisar de evolução depois, a gente combina um novo escopo.</p>
+    </section>
+
+    <!-- === 7. CONTATO ===
+         Botão pronto para WhatsApp: quando o Valdan passar o
+         número comercial, trocar o href abaixo por
+         https://wa.me/55NUMERO?text=... (uma linha só).
+         Por enquanto aponta para o contato da página inicial. -->
+    <section class="contact" id="contato" aria-labelledby="titulo-contato">
+      <div class="contact-inner">
+        <p class="eyebrow eyebrow-light">Contato</p>
+        <h2 id="titulo-contato">Vamos conversar?</h2>
+        <p class="contact-sub">Me conta o que você precisa. Resposta direta, orçamento sem compromisso.</p>
+        <div class="contact-actions">
+          <a class="btn btn-light" href="index.html#contato">Falar comigo</a>
+        </div>
+        <ul class="contact-links">
+          <li><a href="https://www.linkedin.com/in/valdan-conceicao-franca/" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- === 8. RODAPÉ === -->
+  <footer class="footer">
+    <p class="footer-signature">Tecnologia com método: entender, testar, resolver e documentar.</p>
+    <p>© <span id="year">2026</span> Valdan Conceição França · São Paulo, SP</p>
+  </footer>
+
+  <script src="script.js?v=4" defer></script>
+</body>
+</html>

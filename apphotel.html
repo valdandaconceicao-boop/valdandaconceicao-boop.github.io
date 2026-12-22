@@ -29,6 +29,12 @@
        compartilhamento (og = Open Graph). -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Segurança: CSP diz ao navegador de onde cada arquivo pode
+       vir (só do próprio site e das fontes do Google). Dificulta
+       injeção de script. Referrer evita vazar o endereço completo
+       da página para outros sites. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>AppHotel — simulador de reservas em C# e .NET MAUI | Valdan Conceição França</title>
   <meta name="description" content="AppHotel: simulador de reserva de hotel em C# com .NET MAUI, feito por mim. Ele confere datas e capacidade, calcula as diárias e aplica desconto em estadia longa — um código só para celular e computador.">
   <meta property="og:title" content="AppHotel — simulador de reservas em C# e .NET MAUI">
@@ -41,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
   <link rel="canonical" href="https://valdandaconceicao-boop.github.io/apphotel.html">
 </head>
 <body>
@@ -49,6 +55,7 @@
     <!-- === 2. APRESENTAÇÃO ===
          Link de volta, título e resumo curto do projeto. -->
     <a class="demo-back" href="index.html#projetos">← Voltar ao portfólio</a>
+    <a class="demo-back demo-back-servicos" href="servicos.html">Serviços →</a>
     <h1>AppHotel — a reserva calculada sem erro</h1>
     <p class="demo-lead">O AppHotel é um <strong>simulador de reserva de hospedagem</strong> que eu construí em <strong>C# com .NET MAUI</strong>. A pessoa escolhe as datas, a suíte e quantos hóspedes vão ficar. O aplicativo confere tudo, calcula as diárias e mostra o total — com desconto automático em estadia longa. Um código só, rodando no celular e no computador.</p>
 

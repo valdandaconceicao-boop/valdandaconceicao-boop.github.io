@@ -47,6 +47,12 @@
        quando alguém manda o link no WhatsApp ou no LinkedIn). -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Segurança: CSP diz ao navegador de onde cada arquivo pode
+       vir (só do próprio site e das fontes do Google). Dificulta
+       injeção de script. Referrer evita vazar o endereço completo
+       da página para outros sites. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Valdan Conceição França — Hardware + Software</title>
   <meta name="description" content="Sou Valdan Conceição França, técnico em Desenvolvimento de Sistemas, Eletroeletrônica e Administração e tecnólogo em Marketing. Trabalho com radiocomunicação, automação e software — do circuito ao código.">
   <meta property="og:title" content="Valdan Conceição França — Hardware + Software">
@@ -59,7 +65,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
   <link rel="canonical" href="https://valdandaconceicao-boop.github.io/">
   <script type="application/ld+json">
   {
@@ -92,6 +98,7 @@
         <a href="#experiencia">Experiência</a>
         <a href="#projetos">Projetos</a>
         <a href="#formacao">Formação</a>
+        <a href="servicos.html">Serviços</a>
         <a class="nav-cta" href="#contato">Contato</a>
       </nav>
     </div>
@@ -403,6 +410,18 @@
             <span class="cert-meta">CIEE Educação</span>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- === 8B. SERVIÇOS (vitrine) ===
+         Chamada discreta para a página de serviços: quem chega
+         pelo portfólio e quer contratar acha a porta sem caçar. -->
+    <section class="section servicos-chamada" aria-labelledby="titulo-servicos-home">
+      <div class="section-head">
+        <p class="eyebrow">Serviços</p>
+        <h2 id="titulo-servicos-home">Precisa de site, automação ou aplicativo?</h2>
+        <p class="lead">Também trabalho para pequenos negócios e criadores: site que aparece no Google, planilha que se preenche sozinha, aplicativo Android e cortes de vídeo. Orçamento sem compromisso.</p>
+        <p class="hero-actions"><a class="btn btn-primary" href="servicos.html">Ver serviços</a></p>
       </div>
     </section>
 

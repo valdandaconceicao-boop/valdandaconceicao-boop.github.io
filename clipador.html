@@ -29,6 +29,12 @@
        compartilhamento (og = Open Graph). -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Segurança: CSP diz ao navegador de onde cada arquivo pode
+       vir (só do próprio site e das fontes do Google). Dificulta
+       injeção de script. Referrer evita vazar o endereço completo
+       da página para outros sites. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Clipador ao Vivo — cortes automáticos com prova na tela | Valdan Conceição França</title>
   <meta name="description" content="Clipador ao Vivo: sistema que eu construí para transformar live longa em corte curto — transcreve tudo, encontra os momentos fortes, edita em vertical com legenda karaokê e mostra a prova dos fatos na tela, com fonte.">
   <meta property="og:title" content="Clipador ao Vivo — da live longa ao corte pronto">
@@ -41,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
   <link rel="canonical" href="https://valdandaconceicao-boop.github.io/clipador.html">
 </head>
 <body>
@@ -49,6 +55,7 @@
     <!-- === 2. APRESENTAÇÃO ===
          Link de volta, título e resumo curto do projeto. -->
     <a class="demo-back" href="index.html#projetos">← Voltar ao portfólio</a>
+    <a class="demo-back demo-back-servicos" href="servicos.html">Serviços →</a>
     <h1>Clipador ao Vivo — da live longa ao corte pronto</h1>
     <p class="demo-lead">O Clipador ao Vivo é um <strong>sistema que eu construí</strong> para transformar live longa em corte vertical pronto para publicar. Ele transcreve a live inteira, fareja os momentos fortes, edita com zoom que segue quem está falando e legenda karaokê — e, quando alguém cita um dado, <strong>mostra a prova na tela, com a fonte</strong>. Nada é postado sozinho: cada corte passa por uma conferência automática e chega para a minha revisão.</p>
 
