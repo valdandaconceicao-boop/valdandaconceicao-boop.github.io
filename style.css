@@ -1219,3 +1219,26 @@ h3 { font-size: 21px; font-weight: 600; }
   .diplomas.trilho > article { flex-basis: min(62cqw, 560px); }
 }
 .trilho { justify-content: flex-start !important; }
+
+/* Pedido do Valdan 23/12: setas nas laterais, no meio da
+   altura dos cartões; controles de baixo ocultos. */
+.trilho-controles, .trilho-progresso { display: none !important; }
+.trilho-seta-lateral {
+  position: absolute; top: 42%; transform: translateY(-50%);
+  z-index: 5; width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--card);
+  color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(26,10,10,.14);
+  transition: border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.trilho-seta-lateral:hover, .trilho-seta-lateral:focus-visible {
+  border-color: var(--copper); color: var(--copper);
+  transform: translateY(-50%) scale(1.08);
+}
+.trilho-seta-lateral.esquerda { left: -6px; }
+.trilho-seta-lateral.direita { right: -6px; }
+@media (max-width: 600px) {
+  .trilho-seta-lateral { width: 40px; height: 40px; font-size: 20px; }
+  .trilho-seta-lateral.esquerda { left: 0; }
+  .trilho-seta-lateral.direita { right: 0; }
+}

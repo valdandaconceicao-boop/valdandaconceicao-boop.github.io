@@ -218,6 +218,16 @@
     controles.querySelectorAll(".trilho-seta").forEach(function (s) {
       s.addEventListener("click", function () { ir(atual + Number(s.dataset.dir), true); });
     });
+    /* Setas laterais, no meio da altura dos cartões. */
+    [-1, 1].forEach(function (dir) {
+      var s = document.createElement("button");
+      s.type = "button";
+      s.className = "trilho-seta-lateral " + (dir < 0 ? "esquerda" : "direita");
+      s.textContent = dir < 0 ? "‹" : "›";
+      s.setAttribute("aria-label", dir < 0 ? "Anterior" : "Próximo");
+      s.addEventListener("click", function () { ir(atual + dir, true); });
+      wrap.appendChild(s);
+    });
     ["mouseenter", "touchstart", "focusin"].forEach(function (ev) {
       wrap.addEventListener(ev, function () { pausado = true; }, { passive: true });
     });
