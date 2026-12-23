@@ -224,6 +224,11 @@ h3 { font-size: 21px; font-weight: 600; }
 .btn-light { background: #fff; color: var(--teal-deep); }
 .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,0.45); }
 .btn-outline-light:hover { border-color: #fff; }
+/* Botão de WhatsApp: verde reconhecível, sem exagero,
+   no mesmo formato dos outros botões do site. */
+.btn-whatsapp { background: #128c4b; color: #fff; box-shadow: 0 10px 26px rgba(18, 140, 75, 0.28); }
+.btn-whatsapp:hover { background: #0e733d; }
+.btn-icone { vertical-align: -3px; margin-right: 8px; }
 
 /* === 4. ABERTURA ===
    Título grande, foto e botões. É a primeira tela que a pessoa
