@@ -919,3 +919,72 @@ h3 { font-size: 21px; font-weight: 600; }
   body { background: #fff; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ============================================================
+   Carrossel de vídeos dos aplicativos
+   Uma tela de celular no centro, um vídeo de cada vez, legenda
+   embaixo nomeando o app. Setas e pontos discretos, na
+   identidade do site (cobre/teal, sem enfeite).
+   ============================================================ */
+.carrossel { max-width: 340px; margin: 36px auto 0; text-align: center; }
+.carrossel-tela {
+  position: relative;
+  margin: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lift);
+  background: #111;
+  aspect-ratio: 9 / 16;
+}
+.carrossel-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+.carrossel-video.ativo { opacity: 1; }
+.carrossel-legenda {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 26px 16px 14px;
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  background: linear-gradient(transparent, rgba(0,0,0,0.72));
+}
+.carrossel-controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.carrossel-seta {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line, #ddd);
+  background: var(--paper, #fff);
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.carrossel-seta:hover, .carrossel-seta:focus-visible { border-color: var(--copper); color: var(--copper); }
+.carrossel-ponto {
+  width: 10px; height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: var(--ink-faint);
+  opacity: 0.4;
+  cursor: pointer;
+}
+.carrossel-ponto.ativo { background: var(--copper); opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .carrossel-video { transition: none; }
+}

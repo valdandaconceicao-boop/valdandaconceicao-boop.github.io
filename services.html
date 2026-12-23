@@ -174,6 +174,35 @@
     </section>
 
     <!-- === 4. OS QUATRO SERVIÇOS === -->
+    <!-- Carrossel de vídeos: clipes curtos dos aplicativos
+         funcionando, mudos e em loop, um de cada vez. O vídeo
+         só baixa quando a seção chega perto da tela (lazy load
+         = carregamento preguiçoso) e pausa fora da tela. -->
+    <section class="section carrossel-secao" aria-labelledby="titulo-carrossel-en">
+      <div class="section-head">
+        <p class="eyebrow">See it working</p>
+        <h2 id="titulo-carrossel-en">Real apps, running</h2>
+        <p class="lead">No long presentation: this is the app working, exactly as the user sees it.</p>
+      </div>
+      <div class="carrossel" data-carrossel>
+        <figure class="carrossel-tela">
+        <video class="carrossel-video" data-src="assets/clipes/clembre.mp4" poster="assets/clipes/clembre.jpg" muted playsinline preload="none" data-legenda="C-Lembre — medicine reminder working 100% offline" aria-label="C-Lembre — medicine reminder working 100% offline"></video>
+        <video class="carrossel-video" data-src="assets/clipes/educaplay.mp4" poster="assets/clipes/educaplay.jpg" muted playsinline preload="none" data-legenda="EducaPlay — gamified math for kids, highest grade in the course" aria-label="EducaPlay — gamified math for kids, highest grade in the course"></video>
+        <video class="carrossel-video" data-src="assets/clipes/apphotel.mp4" poster="assets/clipes/apphotel.jpg" muted playsinline preload="none" data-legenda="AppHotel — booking calculated with automatic discount" aria-label="AppHotel — booking calculated with automatic discount"></video>
+        <video class="carrossel-video" data-src="assets/clipes/clipador.mp4" poster="assets/clipes/clipador.jpg" muted playsinline preload="none" data-legenda="Clipador ao Vivo — a long live stream becoming a captioned short" aria-label="Clipador ao Vivo — a long live stream becoming a captioned short"></video>
+          <figcaption class="carrossel-legenda" aria-live="polite"></figcaption>
+        </figure>
+        <div class="carrossel-controles">
+          <button type="button" class="carrossel-seta" data-anterior aria-label="Previous video">‹</button>
+        <button type="button" class="carrossel-ponto" data-ir="0" aria-label="C-Lembre — medicine reminder working 100% offline"></button>
+        <button type="button" class="carrossel-ponto" data-ir="1" aria-label="EducaPlay — gamified math for kids, highest grade in the course"></button>
+        <button type="button" class="carrossel-ponto" data-ir="2" aria-label="AppHotel — booking calculated with automatic discount"></button>
+        <button type="button" class="carrossel-ponto" data-ir="3" aria-label="Clipador ao Vivo — a long live stream becoming a captioned short"></button>
+          <button type="button" class="carrossel-seta" data-proximo aria-label="Next video">›</button>
+        </div>
+      </div>
+    </section>
+
     <section class="section servicos-lista" aria-labelledby="titulo-servicos">
       <div class="section-head"><h2 id="titulo-servicos">What I can do for you</h2></div>
       <div class="servicos-grid">
@@ -277,6 +306,6 @@
     <p>© <span id="year">2026</span> Valdan Conceição França · São Paulo, Brazil · <a href="services.html">Services</a></p>
   </footer>
 
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>

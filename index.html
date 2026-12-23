@@ -130,6 +130,35 @@
 
     </section>
 
+    <!-- Carrossel de vídeos: clipes curtos dos aplicativos
+         funcionando, mudos e em loop, um de cada vez. O vídeo
+         só baixa quando a seção chega perto da tela (lazy load
+         = carregamento preguiçoso) e pausa fora da tela. -->
+    <section class="section carrossel-secao" aria-labelledby="titulo-carrossel-pt">
+      <div class="section-head">
+        <p class="eyebrow">Veja funcionando</p>
+        <h2 id="titulo-carrossel-pt">Aplicativos de verdade, rodando</h2>
+        <p class="lead">Sem apresentação longa: é o aplicativo funcionando, do jeito que o usuário vê.</p>
+      </div>
+      <div class="carrossel" data-carrossel>
+        <figure class="carrossel-tela">
+        <video class="carrossel-video" data-src="assets/clipes/clembre.mp4" poster="assets/clipes/clembre.jpg" muted playsinline preload="none" data-legenda="C-Lembre — lembrete de remédio funcionando 100% offline" aria-label="C-Lembre — lembrete de remédio funcionando 100% offline"></video>
+        <video class="carrossel-video" data-src="assets/clipes/educaplay.mp4" poster="assets/clipes/educaplay.jpg" muted playsinline preload="none" data-legenda="EducaPlay — matemática gamificada para crianças, nota máxima do curso" aria-label="EducaPlay — matemática gamificada para crianças, nota máxima do curso"></video>
+        <video class="carrossel-video" data-src="assets/clipes/apphotel.mp4" poster="assets/clipes/apphotel.jpg" muted playsinline preload="none" data-legenda="AppHotel — reserva calculada com desconto automático" aria-label="AppHotel — reserva calculada com desconto automático"></video>
+        <video class="carrossel-video" data-src="assets/clipes/clipador.mp4" poster="assets/clipes/clipador.jpg" muted playsinline preload="none" data-legenda="Clipador ao Vivo — live longa virando corte com legenda palavra por palavra" aria-label="Clipador ao Vivo — live longa virando corte com legenda palavra por palavra"></video>
+          <figcaption class="carrossel-legenda" aria-live="polite"></figcaption>
+        </figure>
+        <div class="carrossel-controles">
+          <button type="button" class="carrossel-seta" data-anterior aria-label="Vídeo anterior">‹</button>
+        <button type="button" class="carrossel-ponto" data-ir="0" aria-label="C-Lembre — lembrete de remédio funcionando 100% offline"></button>
+        <button type="button" class="carrossel-ponto" data-ir="1" aria-label="EducaPlay — matemática gamificada para crianças, nota máxima do curso"></button>
+        <button type="button" class="carrossel-ponto" data-ir="2" aria-label="AppHotel — reserva calculada com desconto automático"></button>
+        <button type="button" class="carrossel-ponto" data-ir="3" aria-label="Clipador ao Vivo — live longa virando corte com legenda palavra por palavra"></button>
+          <button type="button" class="carrossel-seta" data-proximo aria-label="Próximo vídeo">›</button>
+        </div>
+      </div>
+    </section>
+
     <!-- === 4. SOBRE ===
          As três frentes de trabalho (eletrônica, software e
          processos) em cartões curtos, para a pessoa entender o
@@ -462,6 +491,6 @@
     <p>© <span id="year">2026</span> Valdan Conceição França · São Paulo, SP · <a href="servicos.html">Serviços</a></p>
   </footer>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

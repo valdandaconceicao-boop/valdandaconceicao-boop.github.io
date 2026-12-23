@@ -81,4 +81,61 @@
       });
     });
   }
+
+  // === 5. CARROSSEL DE VÍDEOS DOS APLICATIVOS ===
+  // Um vídeo de cada vez, mudo e em loop, trocando sozinho
+  // quando o clipe termina (ou nas setas/pontos). Cuidados:
+  // - o arquivo só baixa quando a seção chega perto da tela
+  //   (data-src vira src na hora certa: página leve);
+  // - fora da tela, o vídeo pausa (não gasta bateria/dados);
+  // - quem ligou "reduzir movimento" vê só o pôster e troca
+  //   manualmente pelas setas, sem tocar sozinho.
+  document.querySelectorAll("[data-carrossel]").forEach(function (raiz) {
+    var videos = Array.prototype.slice.call(raiz.querySelectorAll(".carrossel-video"));
+    var legenda = raiz.querySelector(".carrossel-legenda");
+    var pontos = Array.prototype.slice.call(raiz.querySelectorAll(".carrossel-ponto"));
+    if (!videos.length) return;
+    var atual = 0, naTela = false;
+
+    function preparar(video) {
+      if (!video.src && video.dataset.src) video.src = video.dataset.src;
+    }
+    function mostrar(indice, tocar) {
+      atual = (indice + videos.length) % videos.length;
+      videos.forEach(function (v, i) {
+        v.classList.toggle("ativo", i === atual);
+        if (i !== atual) v.pause();
+      });
+      pontos.forEach(function (p, i) { p.classList.toggle("ativo", i === atual); });
+      if (legenda) legenda.textContent = videos[atual].dataset.legenda || "";
+      preparar(videos[atual]);
+      preparar(videos[(atual + 1) % videos.length]); // próximo já fica pronto
+      if (tocar && naTela && !reduceMotion) {
+        videos[atual].play().catch(function () { /* navegador barrou: fica o pôster */ });
+      }
+    }
+    videos.forEach(function (v, i) {
+      v.addEventListener("ended", function () { mostrar(i + 1, true); });
+    });
+    raiz.querySelector("[data-anterior]").addEventListener("click", function () { mostrar(atual - 1, true); });
+    raiz.querySelector("[data-proximo]").addEventListener("click", function () { mostrar(atual + 1, true); });
+    pontos.forEach(function (p, i) {
+      p.addEventListener("click", function () { mostrar(i, true); });
+    });
+
+    mostrar(0, false);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          naTela = entry.isIntersecting;
+          if (naTela && !reduceMotion) {
+            preparar(videos[atual]);
+            videos[atual].play().catch(function () {});
+          } else {
+            videos[atual].pause();
+          }
+        });
+      }, { threshold: 0.35 }).observe(raiz);
+    }
+  });
 })();
