@@ -850,6 +850,32 @@ h3 { font-size: 21px; font-weight: 600; }
   .servico { padding: 28px 22px 24px; }
 }
 
+
+/* Linha de confiança do contato (página de serviços): texto
+   curto dizendo que nenhum dado do visitante fica guardado.
+   Acolhe sem prometer o que não existe. */
+.contact-confianca {
+  margin: 18px auto 0;
+  max-width: 520px;
+  font-size: 15px;
+  color: rgba(245, 241, 232, 0.75);
+}
+
+/* Chamada de serviço no fim das demonstrações: faixa simples,
+   centrada, ligando a prova (o projeto) à oferta (serviços). */
+.demo-servico {
+  text-align: center;
+  border-top: 1px solid var(--line);
+  margin-top: 64px;
+  padding-top: 56px;
+}
+.demo-servico p {
+  max-width: 560px;
+  margin: 16px auto 0;
+  color: var(--ink-soft);
+}
+.demo-servico .btn { margin-top: 26px; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
