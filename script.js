@@ -139,3 +139,101 @@
     }
   });
 })();
+
+/* === CARROSSEL AUTOMÁTICO DE CARTÕES ===
+   Transforma as grades de projetos e de formação em trilhos
+   que passam sozinhos a cada 4 segundos, com setas, pontinhos
+   e barra de progresso. Pausa quando o mouse está em cima,
+   quando a pessoa toca/arrasta, quando sai da tela e para
+   quem prefere menos movimento (acessibilidade). */
+(function () {
+  "use strict";
+  var reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".projects, .diplomas").forEach(function (trilho) {
+    var cartoes = Array.prototype.slice.call(trilho.children);
+    if (cartoes.length < 2) return;
+    trilho.classList.add("trilho");
+    var wrap = document.createElement("div");
+    wrap.className = "trilho-wrap";
+    trilho.parentNode.insertBefore(wrap, trilho);
+    wrap.appendChild(trilho);
+
+    var controles = document.createElement("div");
+    controles.className = "trilho-controles";
+    controles.innerHTML =
+      '<button type="button" class="trilho-seta" data-dir="-1" aria-label="Anterior">‹</button>' +
+      '<div class="trilho-pontos"></div>' +
+      '<button type="button" class="trilho-seta" data-dir="1" aria-label="Próximo">›</button>';
+    wrap.appendChild(controles);
+    var progresso = document.createElement("div");
+    progresso.className = "trilho-progresso";
+    progresso.innerHTML = '<div class="trilho-progresso-barra"></div>';
+    wrap.appendChild(progresso);
+    var barra = progresso.firstChild;
+    var caixaPontos = controles.querySelector(".trilho-pontos");
+    var pontos = cartoes.map(function (_, i) {
+      var p = document.createElement("button");
+      p.type = "button"; p.className = "trilho-ponto";
+      p.setAttribute("aria-label", "Ir para o item " + (i + 1));
+      p.addEventListener("click", function () { ir(i, true); });
+      caixaPontos.appendChild(p);
+      return p;
+    });
+
+    var atual = 0, timer = null, inicio = 0, pausado = false, naTela = false;
+    var DURACAO = 4000;
+
+    function centro(i) {
+      var c = cartoes[i];
+      return c.offsetLeft - (trilho.clientWidth - c.clientWidth) / 2;
+    }
+    function pintar() {
+      cartoes.forEach(function (c, i) { c.classList.toggle("ativo", i === atual); });
+      pontos.forEach(function (p, i) { p.classList.toggle("ativo", i === atual); });
+    }
+    function ir(i, manual) {
+      atual = (i + cartoes.length) % cartoes.length;
+      trilho.scrollTo({ left: centro(atual), behavior: reduzMovimento ? "auto" : "smooth" });
+      pintar();
+      if (manual) reiniciar();
+    }
+    function passo(agora) {
+      if (!pausado && naTela && !reduzMovimento) {
+        var pct = Math.min(100, ((agora - inicio) / DURACAO) * 100);
+        barra.style.width = pct + "%";
+        if (pct >= 100) { ir(atual + 1, false); inicio = agora; }
+      }
+      timer = requestAnimationFrame(passo);
+    }
+    function reiniciar() { inicio = performance.now(); barra.style.width = "0"; }
+    controles.querySelectorAll(".trilho-seta").forEach(function (s) {
+      s.addEventListener("click", function () { ir(atual + Number(s.dataset.dir), true); });
+    });
+    ["mouseenter", "touchstart", "focusin"].forEach(function (ev) {
+      wrap.addEventListener(ev, function () { pausado = true; }, { passive: true });
+    });
+    ["mouseleave", "touchend", "focusout"].forEach(function (ev) {
+      wrap.addEventListener(ev, function () { pausado = false; reiniciar(); }, { passive: true });
+    });
+    var rolando = null;
+    trilho.addEventListener("scroll", function () {
+      clearTimeout(rolando);
+      rolando = setTimeout(function () {
+        var meio = trilho.scrollLeft + trilho.clientWidth / 2, melhor = 0, dist = 1e9;
+        cartoes.forEach(function (c, i) {
+          var d = Math.abs(c.offsetLeft + c.clientWidth / 2 - meio);
+          if (d < dist) { dist = d; melhor = i; }
+        });
+        if (melhor !== atual) { atual = melhor; pintar(); reiniciar(); }
+      }, 90);
+    }, { passive: true });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        naTela = es[0].isIntersecting;
+        if (naTela) reiniciar();
+      }, { threshold: 0.3 }).observe(wrap);
+    } else { naTela = true; }
+    pintar(); reiniciar();
+    timer = requestAnimationFrame(passo);
+  });
+})();
