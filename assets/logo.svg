@@ -1,0 +1,34 @@
+<!--
+  ============================================================
+  logo.svg — Logomarca do Valdan França (variação 1, 22/12/2026)
+  ============================================================
+  O desenho: um "V" geométrico de dois traços — o esquerdo em
+  verde-petróleo (Valdan) e o direito em cobre, com um traço
+  curto atravessando o braço direito: é o "F" de França
+  sugerido sem desenhar a letra inteira. Ao lado, o nome.
+
+  Cores (as mesmas do site, seção 1 do style.css):
+    verde-petróleo #1d4a52 · cobre #bc6526 · tinta #1d1d1f
+
+  Onde ela mora no site: no topo de todas as páginas, desenhada
+  direto no HTML (SVG embutido, classe .brand-mark) para ficar
+  nítida em qualquer tela sem baixar arquivo. Este arquivo é a
+  versão solta da marca, para reusar onde precisar (documento,
+  proposta, rede social). O ícone da aba (favicon.svg) é o
+  mesmo desenho sobre fundo verde-escuro.
+
+  Alternativas desenhadas e guardadas para o Valdan escolher:
+  VF dentro de quadrado e V em círculo com ponto (print em
+  proactivity/site-vitrine-22-12/prints-logo/).
+  ============================================================
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" role="img" aria-label="Valdan França">
+  <!-- Símbolo: V de dois traços + traço do F -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M12 12 L32 52" stroke="#1d4a52" stroke-width="9"/>
+    <path d="M32 52 L52 12" stroke="#bc6526" stroke-width="9"/>
+    <path d="M45.5 26 L56 26" stroke="#bc6526" stroke-width="6.5"/>
+  </g>
+  <!-- Nome ao lado do símbolo -->
+  <text x="72" y="42" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="-0.5" fill="#1d1d1f">Valdan <tspan fill="#bc6526">França</tspan></text>
+</svg>

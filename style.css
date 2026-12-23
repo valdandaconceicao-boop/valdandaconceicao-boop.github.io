@@ -125,14 +125,26 @@ img, video { max-width: 100%; }
   justify-content: space-between;
   gap: 16px;
 }
+/* Logomarca no topo (22/12/2026): símbolo desenhado em SVG
+   direto no HTML (classe .brand-mark) + nome ao lado. O símbolo
+   é o "V" de Valdan com o traço do "F" de França, nas cores do
+   site. Arquivo solto da marca: assets/logo.svg. */
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-weight: 600;
   font-size: 17px;
   letter-spacing: -0.01em;
   color: var(--ink);
   text-decoration: none;
+  white-space: nowrap;
 }
-.brand span { color: var(--copper); }
+.brand-mark { flex: none; display: block; }
+.brand-nome span { color: var(--copper); }
+/* Nas páginas de demonstração não há barra do topo: a marca
+   entra discreta, acima do link de voltar. */
+.demo-brand { margin-bottom: 28px; }
 .nav {
   display: flex;
   align-items: center;
