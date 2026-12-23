@@ -882,6 +882,14 @@ h3 { font-size: 21px; font-weight: 600; }
 .footer a { color: var(--teal); font-weight: 600; }
 .contact .contact-links a { color: rgba(245, 241, 232, 0.85); }
 
+
+/* Seletor de idioma da página de serviços (PT · EN · ES):
+   discreto, na mesma fonte do menu. O idioma atual fica em
+   destaque e sem link. */
+.nav .idiomas { font-size: 13.5px; color: var(--ink-faint); white-space: nowrap; }
+.nav .idiomas strong { color: var(--copper); }
+.nav .idiomas a { font-size: 13.5px; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }

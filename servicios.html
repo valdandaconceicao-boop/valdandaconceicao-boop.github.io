@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  servicos.html — Página de serviços (vitrine) do Valdan
+  ============================================================
+  O que este arquivo faz:
+    Apresenta os serviços que o Valdan presta para pequenos
+    negócios e criadores: sites, automação e planilhas,
+    aplicativos Android e cortes de vídeo. É a página que o
+    cliente acha no Google quando procura o serviço + a região.
+
+  Como testar:
+    Abrir https://valdandaconceicao-boop.github.io/servicios.html
+    no navegador, no celular e no computador.
+
+  Mapa das seções:
+    1. Cabeçalho (busca, compartilhamento, segurança, dados estruturados)
+    2. Barra do topo (nome + menu)
+    3. Abertura (o que eu faço por você)
+    4. Os quatro serviços (problema, entrega, prova)
+    5. Cómo funciona (conversa, orçamento, entrega)
+    6. Preguntas frecuentes (prazo, preço, pagamento, suporte)
+    7. Contato
+    8. Rodapé
+
+  Arquivos que trabalham junto:
+    style.css -> o visual, o mesmo do resto do site
+    script.js -> movimentos pequenos (revelar ao rolar)
+
+  Regra da casa: comentário em português simples
+  (skill codigo-comentado-valdan). Preço só aparece onde já
+  foi definido pelo Valdan (cortes de vídeo); site e automação
+  são orçamento sem compromisso, sem número inventado.
+  ============================================================
+-->
+<html lang="es">
+<head>
+  <!-- === 1. CABEÇALHO DA PÁGINA === -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Segurança: CSP (Content-Security-Policy = política de
+       segurança de conteúdo) diz ao navegador de onde cada tipo
+       de arquivo pode vir. Aqui: tudo do próprio site, fontes do
+       Google Fonts, nada de formulário e nada de objeto externo.
+       Isso dificulta ataque de injeção de script. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <!-- Não mandar o endereço completo da página para outros sites. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Verificação do Google Search Console: quando o Valdan criar
+       a propriedade e passar o código, descomentar a linha abaixo
+       e trocar COLE_O_CODIGO_AQUI pelo código dele. -->
+  <!-- <meta name="google-site-verification" content="COLE_O_CODIGO_AQUI"> -->
+
+  <title>Páginas web, automatización y aplicaciones Android | Valdan França</title>
+  <meta name="description" content="Páginas web para pequeños negocios, automatización de hojas de cálculo e informes, aplicaciones Android y cortes de vídeo. Desde São Paulo, Brasil, trabajando en línea para España, Portugal y más países. Presupuesto sin compromiso.">
+  <meta property="og:title" content="Servicios — Valdan Conceição França">
+  <meta property="og:description" content="Página web, automatización, aplicación y cortes de vídeo para tu negocio. En línea, estés donde estés.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://valdandaconceicao-boop.github.io/assets/valdan.jpg">
+  <meta property="og:url" content="https://valdandaconceicao-boop.github.io/servicios.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="canonical" href="https://valdandaconceicao-boop.github.io/servicios.html">
+  <!-- Versões em outros idiomas: o hreflang avisa ao Google qual
+       página mostrar para cada país/idioma (PT Brasil, EN, ES). -->
+  <link rel="alternate" hreflang="pt-BR" href="https://valdandaconceicao-boop.github.io/servicos.html">
+  <link rel="alternate" hreflang="en" href="https://valdandaconceicao-boop.github.io/services.html">
+  <link rel="alternate" hreflang="es" href="https://valdandaconceicao-boop.github.io/servicios.html">
+  <link rel="alternate" hreflang="x-default" href="https://valdandaconceicao-boop.github.io/servicos.html">
+
+  <!-- Dados estruturados: dizem ao Google, em formato de máquina,
+       quem presta o serviço e onde atende. Área de atendimento,
+       sem endereço residencial. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Valdan Conceição França — sites, automação e aplicativos",
+    "url": "https://valdandaconceicao-boop.github.io/servicios.html",
+    "image": "https://valdandaconceicao-boop.github.io/assets/valdan.jpg",
+    "description": "Criação de sites para pequenos negócios, automação de planilhas e relatórios, aplicativos Android e cortes de vídeo verticais.",
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Zona Sul de São Paulo, SP" },
+      { "@type": "Country", "name": "Brasil (atendimento online)" },
+      { "@type": "Country", "name": "Portugal (atendimento online)" },
+      { "@type": "Country", "name": "Espanha (atendimento online)" }
+    ],
+    "address": { "@type": "PostalAddress", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR" },
+    "founder": { "@type": "Person", "name": "Valdan Conceição França" },
+    "sameAs": [
+      "https://www.linkedin.com/in/valdan-conceicao-franca/",
+      "https://github.com/valdandaconceicao-boop"
+    ],
+    "makesOffer": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Criação de sites para pequenos negócios" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automação de planilhas e relatórios" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aplicativos Android" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cardápio online para restaurantes e lanchonetes" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cortes de vídeo verticais para podcasts e criadores" } }
+    ]
+  }
+  </script>
+
+  <!-- Preguntas frecuentes em formato de máquina (FAQPage):
+       o Google pode mostrar as respostas direto na busca. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cuánto cuesta una página web o una automatización?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Precio justo por el tamaño del trabajo, sin sorpresas: me cuentas lo que necesitas, estudio la complejidad y te paso un presupuesto cerrado antes de empezar, sin compromiso. Los cortes de vídeo tienen paquete cerrado: mes de prueba con 4 cortes por R$ 290 y paquetes mensuales de R$ 490, R$ 850 y R$ 1.490." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo es el pago?",
+        "acceptedAnswer": { "@type": "Answer", "text": "La forma de pago se acuerda en el presupuesto — normalmente mitad al empezar y mitad en la entrega — con recibo de cada pago." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuál es el plazo de entrega?",
+        "acceptedAnswer": { "@type": "Answer", "text": "El plazo entra en el presupuesto, acordado antes de empezar. Una página sencilla y una automatización de hoja de cálculo suelen llevar de una a tres semanas, según el tamaño. Sigues el avance y apruebas antes de la entrega final." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Trabajas con clientes fuera de Brasil?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Trabajo en línea con clientes de Brasil, Portugal, España y otros países, por videollamada y mensajes." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Mis datos están seguros?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Esta página no guarda datos del visitante: no hay registro, no hay formulario y no hay base de datos. La conversación es directa conmigo, y lo que me cuentes queda entre nosotros." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Y después de la entrega, hay soporte?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí. El trabajo se entrega funcionando y explicado, y los ajustes de lo acordado entran en el período de soporte del presupuesto. Si después necesitas que evolucione, acordamos un nuevo alcance." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- === 2. BARRA DO TOPO === -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Valdan <span>França</span></a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="index.html#sobre">Sobre mí</a>
+        <a href="index.html#projetos">Proyectos</a>
+        <a href="servicos.html" aria-current="page">Servicios</a>
+        <a class="nav-cta" href="#contato">Contacto</a>
+        <span class="idiomas" aria-label="Idioma"><a href="servicos.html">PT</a> · <a href="services.html">EN</a> · <strong>ES</strong></span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- === 3. ABERTURA === -->
+    <section class="hero servicos-hero">
+      <p class="eyebrow">Servicios</p>
+      <h1>Tecnología que resuelve el problema de tu negocio</h1>
+      <p>Soy técnico en Desarrollo de Sistemas y Electrónica, desde São Paulo, Brasil. Hago landing pages, páginas institucionales, cartas en línea, automatización, aplicaciones Android y cortes de vídeo — aplicaciones básicas e intermedias, con el mismo método del banco de trabajo: entender el problema, probar, resolver y documentar. Trabajo en línea con clientes de Brasil, Portugal, España y otros países.</p>
+      <p class="hero-actions"><a class="btn btn-primary" href="#contato">Pedir presupuesto sin compromiso</a></p>
+    </section>
+
+    <!-- === 4. OS QUATRO SERVIÇOS === -->
+    <section class="section servicos-lista" aria-labelledby="titulo-servicos">
+      <div class="section-head"><h2 id="titulo-servicos">Lo que puedo hacer por ti</h2></div>
+      <div class="servicos-grid">
+
+      <article class="servico">
+        <h3>Página web para tu negocio</h3>
+        <p><strong>El problema:</strong> el cliente busca en Google, no te encuentra y compra al competidor que sí aparece.</p>
+        <p><strong>Lo que entrego:</strong> una página rápida, bonita en el móvil y en el ordenador, con tus servicios, prueba de tu trabajo y botón de contacto directo. Sin mensualidad de plataforma: la página es tuya.</p>
+        <p><strong>Dos formatos, según tu momento:</strong> <strong>landing page</strong> (página única de oferta, para campaña, lanzamiento o captar solicitudes de presupuesto) y <strong>página institucional</strong> (la casa completa de la empresa en internet: quiénes somos, servicios, prueba y contacto, hecha para que el cliente te encuentre en Google).</p>
+        <p><strong>Prueba:</strong> esta misma página que estás leyendo — y las demostraciones de <a href="educaplay.html">EducaPlay</a> y <a href="apphotel.html">AppHotel</a>.</p>
+      </article>
+
+      <article class="servico">
+        <h3>Carta en línea para restaurantes y bares</h3>
+        <p><strong>El problema:</strong> el cliente quiere ver la carta y pedir, pero solo encuentra fotos borrosas en redes sociales — y desiste.</p>
+        <p><strong>Lo que entrego:</strong> una carta bonita y rápida en el móvil del cliente, con foto, descripción y precio organizados, y botón para que el pedido llegue directo a tu WhatsApp. Actualizas platos y precios sin depender de una plataforma que cobra comisión.</p>
+        <p><strong>Prueba:</strong> estudio de interfaz de restaurante japonés con carta y navegación completas, y esta página funcionando ligera en el móvil.</p>
+      </article>
+
+      <article class="servico">
+        <h3>Automatización de hojas de cálculo e informes</h3>
+        <p><strong>El problema:</strong> alguien del equipo pierde horas cada semana copiando datos de un sistema a una hoja de cálculo, a mano, con errores en el camino.</p>
+        <p><strong>Lo que entrego:</strong> un sistema de automatización integrado a tu forma de trabajar — busca, organiza y exporta a Excel y CSV solo, con revisión antes de exportar. Lo que llevaba horas se hace en minutos.</p>
+        <p><strong>Prueba:</strong> automatización de búsqueda y exportación de órdenes de servicio y extractor de informes con vista previa antes de exportar, usados en la rutina real de una empresa.</p>
+      </article>
+
+      <article class="servico">
+        <h3>Aplicación Android</h3>
+        <p><strong>El problema:</strong> tu cliente o tu equipo necesita una herramienta en el móvil, y las aplicaciones ya hechas no funcionan a tu manera.</p>
+        <p><strong>Lo que entrego:</strong> una aplicación Android a medida, del diseño a la entrega probada — en Kotlin, Flutter o .NET MAUI, según el proyecto — con los datos protegidos en el aparato cuando el tema pide privacidad.</p>
+        <p><strong>Prueba:</strong> <a href="clembre.html">C-Lembre</a>, aplicación de recordatorios de medicación 100% sin conexión, que no guarda nada en ningún servidor.</p>
+      </article>
+
+      <article class="servico">
+        <h3>Cortes de vídeo para podcasts y creadores</h3>
+        <p><strong>El problema:</strong> tu episodio tiene momentos buenos que nadie ve, porque el vídeo largo no circula solo.</p>
+        <p><strong>Lo que entrego:</strong> cortes verticales encuadrados en quien está hablando, subtítulos palabra a palabra fuera del área de los botones y crédito de la fuente. Tú solo apruebas; buscar los mejores momentos es cosa mía.</p>
+        <p><strong>Precio cerrado:</strong> mes de prueba con 4 cortes por R$ 290; paquetes mensuales de R$ 490 (8 cortes), R$ 850 (15 cortes) y R$ 1.490 (20 cortes). Antes de cualquier compromiso, te envío una muestra gratuita de tu episodio.</p>
+        <p><strong>Prueba:</strong> canal propio de cortes funcionando con este estándar, con un corte de más de 30 mil visualizaciones — y la demostración de <a href="clipador.html">Clipador ao Vivo</a>.</p>
+      </article>
+      </div>
+    </section>
+
+    <!-- === 5. COMO FUNCIONA === -->
+    <section class="section section-alt servicos-passos" aria-labelledby="titulo-como">
+      <h2 id="titulo-como">Cómo funciona</h2>
+      <ol>
+        <li><strong>Conversación:</strong> me cuentas el problema, a tu manera. Si no soy la persona indicada, te lo digo en el momento.</li>
+        <li><strong>Presupuesto cerrado:</strong> alcance, plazo y precio por escrito, sin compromiso. Forma de pago acordada en el presupuesto, con recibo de cada pago.</li>
+        <li><strong>Entrega con prueba:</strong> lo ves funcionando, lo apruebas y recibes todo explicado — incluido cómo pedir ajustes después.</li>
+      </ol>
+    </section>
+
+    <!-- === 6. PERGUNTAS FREQUENTES === -->
+    <section class="section servicos-faq" aria-labelledby="titulo-faq">
+      <h2 id="titulo-faq">Preguntas frecuentes</h2>
+
+      <h3>¿Cuánto cuesta una página web o una automatización?</h3>
+      <p>Precio justo por el tamaño del trabajo, sin sorpresas: me cuentas lo que necesitas, estudio la complejidad y te paso un presupuesto cerrado antes de empezar, sin compromiso. Los cortes de vídeo tienen paquete cerrado, con los precios de arriba.</p>
+
+      <h3>¿Cómo es el pago?</h3>
+      <p>La forma de pago se acuerda en el presupuesto — normalmente mitad al empezar y mitad en la entrega — con recibo de cada pago.</p>
+
+      <h3>¿Cuál es el plazo de entrega?</h3>
+      <p>El plazo entra en el presupuesto, acordado antes de empezar. Una página sencilla y una automatización de hoja de cálculo suelen llevar de una a tres semanas, según el tamaño. Sigues el avance y apruebas antes de la entrega final.</p>
+
+      <h3>¿Trabajas con clientes fuera de Brasil?</h3>
+      <p>Sí. Trabajo en línea con clientes de Brasil, Portugal, España y otros países, por videollamada y mensajes.</p>
+
+      <h3>¿Mis datos están seguros?</h3>
+      <p>Sí. Esta página no guarda datos del visitante: no hay registro, no hay formulario y no hay base de datos. La conversación es directa conmigo, y lo que me cuentes queda entre nosotros. En los trabajos que entrego vale la misma regla: datos del cliente protegidos, sin exposición innecesaria.</p>
+
+      <h3>¿Y después de la entrega, hay soporte?</h3>
+      <p>Sí. El trabajo se entrega funcionando y explicado, y los ajustes de lo acordado entran en el período de soporte del presupuesto. Si después necesitas que evolucione, acordamos un nuevo alcance.</p>
+    </section>
+
+    <!-- === 7. CONTATO ===
+         Botão pronto para WhatsApp: quando o Valdan passar o
+         número comercial, trocar o href abaixo por
+         https://wa.me/55NUMERO?text=... (uma linha só).
+         Por enquanto aponta para o contato da página inicial. -->
+    <section class="contact" id="contato" aria-labelledby="titulo-contato">
+      <div class="contact-inner">
+        <p class="eyebrow eyebrow-light">Contacto</p>
+        <h2 id="titulo-contato">¿Hablamos?</h2>
+        <p class="contact-sub">Cuéntame lo que necesitas. Respuesta directa, presupuesto sin compromiso.</p>
+        <p class="contact-confianca">Aquí no hay formulario guardando tus datos: hablas directo conmigo y nada tuyo queda almacenado en esta página.</p>
+        <div class="contact-actions">
+          <a class="btn btn-light" href="index.html#contato">Hablar conmigo</a>
+        </div>
+        <ul class="contact-links">
+          <li><a href="https://www.linkedin.com/in/valdan-conceicao-franca/" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- === 8. RODAPÉ === -->
+  <footer class="footer">
+    <p class="footer-signature">Tecnología con método: entender, probar, resolver y documentar.</p>
+    <p>© <span id="year">2026</span> Valdan Conceição França · São Paulo, Brasil · <a href="servicios.html">Servicios</a></p>
+  </footer>
+
+  <script src="script.js?v=4" defer></script>
+</body>
+</html>

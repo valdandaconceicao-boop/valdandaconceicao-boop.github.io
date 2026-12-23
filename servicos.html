@@ -67,6 +67,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=15">
   <link rel="canonical" href="https://valdandaconceicao-boop.github.io/servicos.html">
+  <!-- Versões em outros idiomas: o hreflang avisa ao Google qual
+       página mostrar para cada país/idioma (PT Brasil, EN, ES). -->
+  <link rel="alternate" hreflang="pt-BR" href="https://valdandaconceicao-boop.github.io/servicos.html">
+  <link rel="alternate" hreflang="en" href="https://valdandaconceicao-boop.github.io/services.html">
+  <link rel="alternate" hreflang="es" href="https://valdandaconceicao-boop.github.io/servicios.html">
+  <link rel="alternate" hreflang="x-default" href="https://valdandaconceicao-boop.github.io/servicos.html">
 
   <!-- Dados estruturados: dizem ao Google, em formato de máquina,
        quem presta o serviço e onde atende. Área de atendimento,
@@ -81,7 +87,9 @@
     "description": "Criação de sites para pequenos negócios, automação de planilhas e relatórios, aplicativos Android e cortes de vídeo verticais.",
     "areaServed": [
       { "@type": "AdministrativeArea", "name": "Zona Sul de São Paulo, SP" },
-      { "@type": "Country", "name": "Brasil (atendimento online)" }
+      { "@type": "Country", "name": "Brasil (atendimento online)" },
+      { "@type": "Country", "name": "Portugal (atendimento online)" },
+      { "@type": "Country", "name": "Espanha (atendimento online)" }
     ],
     "address": { "@type": "PostalAddress", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR" },
     "founder": { "@type": "Person", "name": "Valdan Conceição França" },
@@ -93,6 +101,7 @@
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Criação de sites para pequenos negócios" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automação de planilhas e relatórios" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aplicativos Android" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cardápio online para restaurantes e lanchonetes" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cortes de vídeo verticais para podcasts e criadores" } }
     ]
   }
@@ -108,7 +117,7 @@
       {
         "@type": "Question",
         "name": "Quanto custa um site ou uma automação?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Depende do tamanho do trabalho. Você me conta o que precisa, eu estudo e passo um orçamento fechado, sem compromisso e sem surpresa depois. Cortes de vídeo têm pacote fechado: mês de teste com 4 cortes por R$ 290 e pacotes mensais de R$ 490, R$ 850 e R$ 1.490." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Preço justo pelo tamanho do trabalho, sem explorar ninguém e sem surpresa: você me conta o que precisa, eu estudo a complexidade e passo um orçamento fechado antes de começar, sem compromisso. Cortes de vídeo têm pacote fechado: mês de teste com 4 cortes por R$ 290 e pacotes mensais de R$ 490, R$ 850 e R$ 1.490." }
       },
       {
         "@type": "Question",
@@ -150,6 +159,7 @@
         <a href="index.html#projetos">Projetos</a>
         <a href="servicos.html" aria-current="page">Serviços</a>
         <a class="nav-cta" href="#contato">Contato</a>
+        <span class="idiomas" aria-label="Idioma"><strong>PT</strong> · <a href="services.html">EN</a> · <a href="servicios.html">ES</a></span>
       </nav>
     </div>
   </header>
@@ -159,7 +169,7 @@
     <section class="hero servicos-hero">
       <p class="eyebrow">Serviços</p>
       <h1>Tecnologia que resolve o problema do seu negócio</h1>
-      <p>Sou técnico em Desenvolvimento de Sistemas e Eletroeletrônica. Faço site, automação, aplicativo e corte de vídeo com o mesmo método da bancada: entender o problema, testar, resolver e documentar. Atendo na Zona Sul de São Paulo e online para todo o Brasil.</p>
+      <p>Sou técnico em Desenvolvimento de Sistemas e Eletroeletrônica. Faço landing page, site institucional, cardápio online, automação, aplicativo Android e corte de vídeo — aplicações básicas e intermediárias, com o mesmo método da bancada: entender o problema, testar, resolver e documentar. Atendo na Zona Sul de São Paulo e online para todo o Brasil.</p>
       <p class="hero-actions"><a class="btn btn-primary" href="#contato">Pedir orçamento sem compromisso</a></p>
     </section>
 
@@ -177,16 +187,23 @@
       </article>
 
       <article class="servico">
+        <h3>Cardápio online para restaurante e lanchonete</h3>
+        <p><strong>O problema:</strong> cliente quer ver o cardápio e pedir, mas só acha foto borrada em rede social — e desiste.</p>
+        <p><strong>O que eu entrego:</strong> cardápio bonito e rápido no celular do cliente, com foto, descrição e preço organizados, e botão para o pedido chegar direto no seu WhatsApp. Você atualiza item e preço sem depender de plataforma que cobra comissão.</p>
+        <p><strong>Prova:</strong> estudo de interface de restaurante japonês com cardápio e navegação completos, e este site rodando leve no celular.</p>
+      </article>
+
+      <article class="servico">
         <h3>Automação de planilha e relatório</h3>
         <p><strong>O problema:</strong> alguém da equipe perde horas toda semana copiando dado de um sistema para uma planilha, na mão, com erro no caminho.</p>
-        <p><strong>O que eu entrego:</strong> programa que busca, organiza e exporta em Excel e CSV sozinho, com conferência antes de exportar. O que levava horas vira minutos.</p>
+        <p><strong>O que eu entrego:</strong> sistema de automação integrado ao seu jeito de trabalhar — busca, organiza e exporta em Excel e CSV sozinho, com conferência antes de exportar. O que levava horas vira minutos.</p>
         <p><strong>Prova:</strong> automação de pesquisa e exportação de ordens de serviço e extrator de relatórios com prévia antes da exportação, usados em rotina real de empresa.</p>
       </article>
 
       <article class="servico">
         <h3>Aplicativo Android</h3>
         <p><strong>O problema:</strong> seu cliente ou sua equipe precisa de uma ferramenta no celular, e as prontas não fazem do seu jeito.</p>
-        <p><strong>O que eu entrego:</strong> aplicativo sob medida, testado, com os dados protegidos no aparelho quando o assunto pede privacidade.</p>
+        <p><strong>O que eu entrego:</strong> aplicativo Android sob medida, do desenho à entrega testada — em Kotlin, Flutter ou .NET MAUI, conforme o projeto — com os dados protegidos no aparelho quando o assunto pede privacidade.</p>
         <p><strong>Prova:</strong> o <a href="clembre.html">C-Lembre</a>, aplicativo de lembretes de medicação 100% offline, que não guarda nada em servidor.</p>
       </article>
 
@@ -215,7 +232,7 @@
       <h2 id="titulo-faq">Perguntas frequentes</h2>
 
       <h3>Quanto custa um site ou uma automação?</h3>
-      <p>Depende do tamanho do trabalho. Você me conta o que precisa, eu estudo e passo um orçamento fechado, sem compromisso e sem surpresa depois. Cortes de vídeo têm pacote fechado, com os preços ali em cima.</p>
+      <p>Preço justo pelo tamanho do trabalho, sem explorar ninguém e sem surpresa: você me conta o que precisa, eu estudo a complexidade e passo um orçamento fechado antes de começar, sem compromisso. Cortes de vídeo têm pacote fechado, com os preços ali em cima.</p>
 
       <h3>Como é o pagamento?</h3>
       <p>Pix, metade na entrada para começar e metade na entrega. Emito recibo de cada pagamento. Para empresas, o pagamento pode ser feito via RPA, do jeito que a contabilidade costuma pedir.</p>

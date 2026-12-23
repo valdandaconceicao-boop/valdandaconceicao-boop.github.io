@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Mapa do site para o Google: lista as páginas públicas.
-     lastmod = data da última alteração de cada página. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+     lastmod = data da última alteração de cada página.
+     As três versões de serviços se apontam com xhtml:link
+     (hreflang), para o Google mostrar o idioma certo por país. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://valdandaconceicao-boop.github.io/</loc>
     <lastmod>2026-12-22</lastmod>
@@ -13,6 +16,27 @@
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://valdandaconceicao-boop.github.io/servicos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valdandaconceicao-boop.github.io/services.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://valdandaconceicao-boop.github.io/servicios.html"/>
+  </url>
+  <url>
+    <loc>https://valdandaconceicao-boop.github.io/services.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://valdandaconceicao-boop.github.io/servicos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valdandaconceicao-boop.github.io/services.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://valdandaconceicao-boop.github.io/servicios.html"/>
+  </url>
+  <url>
+    <loc>https://valdandaconceicao-boop.github.io/servicios.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://valdandaconceicao-boop.github.io/servicos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valdandaconceicao-boop.github.io/services.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://valdandaconceicao-boop.github.io/servicios.html"/>
   </url>
   <url>
     <loc>https://valdandaconceicao-boop.github.io/clembre.html</loc>
@@ -29,13 +53,11 @@
   <url>
     <loc>https://valdandaconceicao-boop.github.io/apphotel.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://valdandaconceicao-boop.github.io/clipador.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 </urlset>
