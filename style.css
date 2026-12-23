@@ -1242,3 +1242,36 @@ h3 { font-size: 21px; font-weight: 600; }
   .trilho-seta-lateral.esquerda { left: 0; }
   .trilho-seta-lateral.direita { right: 0; }
 }
+
+/* Pedido do Valdan 23/12 (2): nada de controles embaixo em
+   nenhum carrossel do site — nem nos vídeos. Setas elegantes
+   nas laterais e destaque maior no item da vez. */
+.carrossel { position: relative; }
+.carrossel-controles { display: contents; }
+.carrossel-ponto { display: none !important; }
+.carrossel-seta {
+  position: absolute; top: 38%; transform: translateY(-50%);
+  z-index: 5; width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--card);
+  color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(26,10,10,.14);
+  transition: border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.carrossel-seta[data-anterior] { left: -58px; }
+.carrossel-seta[data-proximo] { right: -58px; }
+.carrossel-seta:hover, .carrossel-seta:focus-visible {
+  border-color: var(--copper); color: var(--copper);
+  transform: translateY(-50%) scale(1.08);
+}
+@media (max-width: 600px) {
+  .carrossel-seta { width: 40px; height: 40px; font-size: 20px; }
+  .carrossel-seta[data-anterior] { left: -8px; }
+  .carrossel-seta[data-proximo] { right: -8px; }
+}
+/* Destaque maior no cartão da vez. */
+.trilho > article { opacity: .55; transform: scale(.94); }
+.trilho > article.ativo {
+  opacity: 1; transform: scale(1.02);
+  border-color: var(--copper);
+  box-shadow: 0 24px 54px rgba(26,10,10,.18);
+}
