@@ -180,12 +180,17 @@
       return p;
     });
 
-    var atual = 0, timer = null, inicio = 0, pausado = false, naTela = false;
+    var atual = 0, ultimo = 0, rolandoAuto = false, timer = null, inicio = 0, pausado = false, naTela = false;
     var DURACAO = 4000;
 
+    function posicao(c) {
+      /* Posição real do cartão dentro do trilho, medida na tela
+         (offsetLeft engana quando há seção com respiro). */
+      return c.getBoundingClientRect().left - trilho.getBoundingClientRect().left + trilho.scrollLeft;
+    }
     function centro(i) {
       var c = cartoes[i];
-      return c.offsetLeft - (trilho.clientWidth - c.clientWidth) / 2;
+      return posicao(c) - (trilho.clientWidth - c.clientWidth) / 2;
     }
     function pintar() {
       cartoes.forEach(function (c, i) { c.classList.toggle("ativo", i === atual); });
@@ -193,7 +198,11 @@
     }
     function ir(i, manual) {
       atual = (i + cartoes.length) % cartoes.length;
-      trilho.scrollTo({ left: centro(atual), behavior: reduzMovimento ? "auto" : "smooth" });
+      var voltaLoop = Math.abs(atual - ultimo) > 1;
+      rolandoAuto = true;
+      trilho.scrollTo({ left: centro(atual), behavior: (reduzMovimento || voltaLoop) ? "auto" : "smooth" });
+      ultimo = atual;
+      setTimeout(function () { rolandoAuto = false; pintar(); }, voltaLoop ? 60 : 650);
       pintar();
       if (manual) reiniciar();
     }
@@ -215,17 +224,16 @@
     ["mouseleave", "touchend", "focusout"].forEach(function (ev) {
       wrap.addEventListener(ev, function () { pausado = false; reiniciar(); }, { passive: true });
     });
-    var rolando = null;
+    /* O destaque acompanha o cartão que está no centro AGORA,
+       quadro a quadro — nunca fica um cartão apagado no meio. */
     trilho.addEventListener("scroll", function () {
-      clearTimeout(rolando);
-      rolando = setTimeout(function () {
-        var meio = trilho.scrollLeft + trilho.clientWidth / 2, melhor = 0, dist = 1e9;
-        cartoes.forEach(function (c, i) {
-          var d = Math.abs(c.offsetLeft + c.clientWidth / 2 - meio);
-          if (d < dist) { dist = d; melhor = i; }
-        });
-        if (melhor !== atual) { atual = melhor; pintar(); reiniciar(); }
-      }, 90);
+      if (rolandoAuto) return;
+      var meio = trilho.scrollLeft + trilho.clientWidth / 2, melhor = 0, dist = 1e9;
+      cartoes.forEach(function (c, i) {
+        var d = Math.abs(posicao(c) + c.clientWidth / 2 - meio);
+        if (d < dist) { dist = d; melhor = i; }
+      });
+      if (melhor !== atual) { atual = melhor; pintar(); }
     }, { passive: true });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es) {
@@ -234,6 +242,7 @@
       }, { threshold: 0.3 }).observe(wrap);
     } else { naTela = true; }
     pintar(); reiniciar();
+    requestAnimationFrame(function () { trilho.scrollLeft = centro(0); pintar(); });
     timer = requestAnimationFrame(passo);
   });
 })();

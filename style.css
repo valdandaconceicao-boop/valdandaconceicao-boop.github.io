@@ -1136,7 +1136,7 @@ h3 { font-size: 21px; font-weight: 600; }
   display: flex !important;
   grid-template-columns: none !important;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: x proximity;
   scroll-behavior: smooth;
   gap: 22px;
   padding: 10px 4px 18px;
@@ -1147,8 +1147,8 @@ h3 { font-size: 21px; font-weight: 600; }
 .trilho > article {
   flex: 0 0 min(86%, 520px);
   scroll-snap-align: center;
-  opacity: .45;
-  transform: scale(.96);
+  opacity: .72;
+  transform: scale(.98);
   transition: opacity .45s ease, transform .45s ease, box-shadow .45s ease;
 }
 .trilho > article.ativo {
@@ -1191,3 +1191,31 @@ h3 { font-size: 21px; font-weight: 600; }
   .trilho { scroll-behavior: auto; }
   .trilho > article { transition: none; opacity: 1; transform: none; }
 }
+
+/* Correção 23/12: respiro nas pontas do trilho para o primeiro
+   e o último cartão também centralizarem (antes o do meio
+   ficava no centro apagado). */
+.trilho { padding-left: 7%; padding-right: 7%; }
+@media (min-width: 900px) {
+  .projects.trilho { padding-left: 4px; padding-right: 4px; }
+  .diplomas.trilho { padding-left: 19%; padding-right: 19%; }
+}
+
+/* Correção 2: cartão com 78% e respiro de 11% nas pontas —
+   a conta fecha e cada cartão centraliza de verdade. */
+.trilho > article { flex-basis: min(78%, 520px); }
+.trilho { padding-left: 11%; padding-right: 11%; }
+@media (min-width: 900px) {
+  .projects.trilho { padding-left: 4px; padding-right: 4px; }
+  .projects.trilho > article { flex-basis: calc((100% - 44px) / 3); }
+  .diplomas.trilho { padding-left: 19%; padding-right: 19%; }
+  .diplomas.trilho > article { flex-basis: min(62%, 560px); }
+}
+.diplomas.trilho { max-width: none; margin: 0; }
+.trilho-wrap { container-type: inline-size; }
+.trilho > article { flex-basis: min(78cqw, 520px); }
+@media (min-width: 900px) {
+  .projects.trilho > article { flex-basis: calc((100cqw - 44px) / 3); }
+  .diplomas.trilho > article { flex-basis: min(62cqw, 560px); }
+}
+.trilho { justify-content: flex-start !important; }
