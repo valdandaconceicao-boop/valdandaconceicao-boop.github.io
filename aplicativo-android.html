@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  aplicativo-android.html — Página do serviço (referência: concorrentes
+  com uma página por serviço, para o cliente achar no Google
+  exatamente o que procurou). Mesmo visual e regras do site:
+  limpo, só desenvolvedor, preço justo por orçamento, nenhum
+  dado de visitante guardado, código comentado em pt-BR.
+  ============================================================
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Segurança: mesma política do resto do site (só arquivos do
+       próprio site e fontes do Google; sem formulário). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d4a52">
+  <title>Desenvolvimento de aplicativo Android sob medida | Valdan França</title>
+  <meta name="description" content="Aplicativo Android sob medida em Kotlin, Flutter ou .NET MAUI: do desenho à entrega testada, com dados protegidos no aparelho. Desenvolvedor em São Paulo, atendimento online.">
+  <meta property="og:title" content="Desenvolvimento de aplicativo Android sob medida | Valdan França">
+  <meta property="og:description" content="Aplicativo Android sob medida em Kotlin, Flutter ou .NET MAUI: do desenho à entrega testada, com dados protegidos no aparelho. Desenvolvedor em São Paulo, atendimento online.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://valdandaconceicao-boop.github.io/assets/valdan.jpg">
+  <meta property="og:url" content="https://valdandaconceicao-boop.github.io/aplicativo-android.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="canonical" href="https://valdandaconceicao-boop.github.io/aplicativo-android.html">
+  <!-- Dados estruturados: serviço + caminho da página + perguntas,
+       para o Google entender a página sem adivinhar. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Desenvolvimento de aplicativo Android sob medida",
+    "description": "Aplicativo Android sob medida em Kotlin, Flutter ou .NET MAUI: do desenho à entrega testada, com dados protegidos no aparelho. Desenvolvedor em São Paulo, atendimento online.",
+    "url": "https://valdandaconceicao-boop.github.io/aplicativo-android.html",
+    "areaServed": [{"@type": "AdministrativeArea", "name": "Zona Sul de São Paulo, SP"}, {"@type": "Country", "name": "Brasil (atendimento online)"}],
+    "provider": {"@type": "Person", "name": "Valdan Conceição França", "jobTitle": "Desenvolvedor", "url": "https://valdandaconceicao-boop.github.io/"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Início", "item": "https://valdandaconceicao-boop.github.io/"},
+      {"@type": "ListItem", "position": 2, "name": "Serviços", "item": "https://valdandaconceicao-boop.github.io/servicos.html"},
+      {"@type": "ListItem", "position": 3, "name": "Aplicativo Android", "item": "https://valdandaconceicao-boop.github.io/aplicativo-android.html"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {"@type": "Question", "name": "Você faz para iPhone também?", "acceptedAnswer": {"@type": "Answer", "text": "Meu foco é Android, que é onde está a maioria dos clientes no Brasil. Se o projeto pedir os dois, a gente conversa sobre o caminho certo antes de fechar."}},
+        {"@type": "Question", "name": "Preciso ter a ideia toda desenhada?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Você me conta o problema e eu ajudo a transformar em tela e função, mostrando o caminho antes de programar."}},
+        {"@type": "Question", "name": "O aplicativo fica meu?", "acceptedAnswer": {"@type": "Answer", "text": "Fica. Código, contas e acessos são entregues para você no fim do projeto, do jeito combinado no orçamento."}},
+        {"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "Depende das funções. Preço justo pela complexidade, em orçamento fechado antes de começar, sem compromisso."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Valdan <span>França</span></a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#projetos">Projetos</a>
+        <a href="servicos.html">Serviços</a>
+        <a class="nav-cta" href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- Abertura: o serviço nomeado do jeito que o cliente procura. -->
+    <section class="hero servicos-hero pagina-hero">
+      <p class="eyebrow">Serviço · Aplicativo Android · Valdan França, desenvolvedor</p>
+      <h1>Aplicativo Android<br>sob medida</h1>
+      <p>Ferramenta no celular do seu cliente ou da sua equipe, feita do seu jeito — porque aplicativo pronto quase nunca faz exatamente o que você precisa.</p>
+      <p class="hero-actions"><a class="btn btn-primary" href="mailto:valdandaconceicao@gmail.com?subject=Or%C3%A7amento%20sem%20compromisso&body=Ol%C3%A1%2C%20Valdan!%0A%0AO%20que%20eu%20preciso%3A%20%0AMeu%20neg%C3%B3cio%20e%20minha%20cidade%3A%20%0APrazo%20que%20tenho%20em%20mente%3A%20">Pedir orçamento sem compromisso</a></p>
+      <p class="contato-ajuda">O botão abre seu e-mail com a mensagem já começada: é só completar. Nada fica guardado neste site.</p>
+    </section>
+
+    <!-- Problema, entrega e prova: a ordem que o cliente lê. -->
+    <section class="section pagina-servico" aria-labelledby="titulo-problema">
+      <div class="section-head">
+        <p class="eyebrow">O problema</p>
+        <h2 id="titulo-problema">Por que isso trava o seu negócio</h2>
+        <p class="lead">A equipe se vira com planilha no celular, o cliente não tem um canal próprio com você, e as soluções prontas cobram mensalidade por função que você nem usa.</p>
+      </div>
+      <h2 class="incluso-titulo">O que está incluso</h2>
+      <ul class="incluso-lista">
+        <li>Desenho da tela pensando em quem vai usar de verdade, no celular</li>
+        <li>Desenvolvimento em Kotlin, Flutter ou .NET MAUI, conforme o projeto</li>
+        <li>Banco de dados e regras do seu negócio funcionando por trás da tela</li>
+        <li>Dados protegidos no aparelho quando o assunto pede privacidade</li>
+        <li>Entrega testada, com explicação de como usar e como pedir ajuste</li>
+        <li>Caminho para publicação combinado no orçamento, sem surpresa</li>
+      </ul>
+      <p class="prova-servico"><strong>Prova, não promessa:</strong> O C-Lembre, aplicativo de lembretes de medicação criado por mim: funciona 100% offline, o alarme toca na hora certa e nada sai do celular da pessoa.</p>
+    </section>
+
+    <!-- Como funciona: os mesmos 3 passos da página de serviços. -->
+    <section class="section section-alt servicos-passos" aria-labelledby="titulo-como">
+      <h2 id="titulo-como">Como funciona</h2>
+      <ol>
+        <li><strong>Conversa:</strong> você me conta o problema, do seu jeito. Se eu não for a pessoa certa, falo na hora.</li>
+        <li><strong>Orçamento fechado:</strong> escopo, prazo e preço por escrito, sem compromisso. Pagamento Pix, metade na entrada e metade na entrega, com recibo.</li>
+        <li><strong>Entrega com prova:</strong> você vê funcionando, aprova, e recebe tudo explicado — inclusive como pedir ajuste depois.</li>
+      </ol>
+    </section>
+
+    <section class="section servicos-faq" aria-labelledby="titulo-faq">
+      <h2 id="titulo-faq">Perguntas frequentes</h2>
+      <h3>Você faz para iPhone também?</h3>
+      <p>Meu foco é Android, que é onde está a maioria dos clientes no Brasil. Se o projeto pedir os dois, a gente conversa sobre o caminho certo antes de fechar.</p>
+      <h3>Preciso ter a ideia toda desenhada?</h3>
+      <p>Não. Você me conta o problema e eu ajudo a transformar em tela e função, mostrando o caminho antes de programar.</p>
+      <h3>O aplicativo fica meu?</h3>
+      <p>Fica. Código, contas e acessos são entregues para você no fim do projeto, do jeito combinado no orçamento.</p>
+      <h3>Quanto custa?</h3>
+      <p>Depende das funções. Preço justo pela complexidade, em orçamento fechado antes de começar, sem compromisso.</p>
+    </section>
+
+    <section class="contact" id="contato" aria-labelledby="titulo-contato">
+      <div class="contact-inner">
+        <p class="eyebrow eyebrow-light">Contato</p>
+        <h2 id="titulo-contato">Vamos conversar?</h2>
+        <p class="contact-sub">Me conta o que você precisa. Resposta direta, orçamento sem compromisso.</p>
+        <p class="contact-confianca">Aqui não tem formulário guardando seus dados: você fala direto comigo, e nada seu fica armazenado neste site.</p>
+        <div class="contact-actions">
+          <a class="btn btn-light" href="mailto:valdandaconceicao@gmail.com?subject=Or%C3%A7amento%20sem%20compromisso&body=Ol%C3%A1%2C%20Valdan!%0A%0AO%20que%20eu%20preciso%3A%20%0AMeu%20neg%C3%B3cio%20e%20minha%20cidade%3A%20%0APrazo%20que%20tenho%20em%20mente%3A%20">Pedir orçamento sem compromisso</a>
+          <a class="btn btn-outline-light" href="servicos.html">Ver todos os serviços</a>
+        </div>
+        <ul class="contact-links">
+          <li><a href="https://www.linkedin.com/in/valdan-conceicao-franca/" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-signature">Valdan França — desenvolvedor. Você precisa de uma solução? Eu tenho ela.</p>
+    <p>© <span id="year">2026</span> Valdan Conceição França · São Paulo, SP · <a href="servicos.html">Serviços</a></p>
+  </footer>
+
+  <script src="script.js?v=5" defer></script>
+</body>
+</html>
