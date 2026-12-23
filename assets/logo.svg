@@ -1,11 +1,13 @@
 <!--
   ============================================================
-  logo.svg — Logomarca do Valdan França (variação 1, 22/12/2026)
+  logo.svg — Logomarca do Valdan França (variação 1 refinada)
   ============================================================
-  O desenho: um "V" geométrico de dois traços — o esquerdo em
-  verde-petróleo (Valdan) e o direito em cobre, com um traço
-  curto atravessando o braço direito: é o "F" de França
-  sugerido sem desenhar a letra inteira. Ao lado, o nome.
+  Escolha do Valdan em 22/12/2026: ele gostou da variação 1
+  (V com traço do F) e pediu o VF mais elaborado e estiloso.
+  Refinamento aplicado: V de fita geométrica com cortes retos
+  — o braço esquerdo em verde-petróleo (Valdan) e o direito
+  em cobre, com as duas barrinhas do F (França) saindo do
+  braço direito. As letras dividem o mesmo desenho.
 
   Cores (as mesmas do site, seção 1 do style.css):
     verde-petróleo #1d4a52 · cobre #bc6526 · tinta #1d1d1f
@@ -17,17 +19,19 @@
   proposta, rede social). O ícone da aba (favicon.svg) é o
   mesmo desenho sobre fundo verde-escuro.
 
-  Alternativas desenhadas e guardadas para o Valdan escolher:
-  VF dentro de quadrado e V em círculo com ponto (print em
-  proactivity/site-vitrine-22-12/prints-logo/).
+  Outro refinamento desenhado (A: F inteiro de traços
+  arredondados no braço do V) ficou no print comparativo em
+  proactivity/site-vitrine-22-12/prints-logo/, caso o Valdan
+  prefira trocar depois.
   ============================================================
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" role="img" aria-label="Valdan França">
-  <!-- Símbolo: V de dois traços + traço do F -->
-  <g fill="none" stroke-linecap="round">
-    <path d="M12 12 L32 52" stroke="#1d4a52" stroke-width="9"/>
-    <path d="M32 52 L52 12" stroke="#bc6526" stroke-width="9"/>
-    <path d="M45.5 26 L56 26" stroke="#bc6526" stroke-width="6.5"/>
+  <!-- Símbolo: V de fita geométrica + barrinhas do F no braço direito -->
+  <g transform="translate(2,2) scale(1.25)">
+    <path d="M4 7 H13.5 L24 30 L31.5 7 H41 L27 41 H21 Z" fill="#1d4a52"/>
+    <path d="M24 30 L31.5 7 H41 L27 41 H24 Z" fill="#bc6526"/>
+    <rect x="36" y="7" width="10" height="6.5" fill="#bc6526"/>
+    <rect x="32.5" y="18.5" width="8.5" height="5.5" fill="#bc6526"/>
   </g>
   <!-- Nome ao lado do símbolo -->
   <text x="72" y="42" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="-0.5" fill="#1d1d1f">Valdan <tspan fill="#bc6526">França</tspan></text>
