@@ -231,11 +231,11 @@ h3 { font-size: 21px; font-weight: 600; }
 .hero {
   max-width: 860px;
   margin: 0 auto;
-  padding: 96px 24px 110px;
+  padding: 64px 24px 110px; /* topo menor: botão visível na 1ª tela */
   text-align: center;
 }
 .hero h1 {
-  font-size: clamp(52px, 9vw, 92px);
+  font-size: clamp(44px, 9vw, 92px);
   font-weight: 700;
   letter-spacing: -0.035em;
 }
@@ -246,6 +246,16 @@ h3 { font-size: 21px; font-weight: 600; }
   color: var(--ink-soft);
 }
 .hero-sub strong { color: var(--ink); font-weight: 600; }
+
+/* Linha de prova rápida: fatos reais logo abaixo da chamada,
+   para a competência aparecer sem promessa vazia. */
+.prova-rapida {
+  margin: 18px auto 0;
+  max-width: 640px;
+  font-size: 15px;
+  color: var(--ink-faint);
+}
+.prova-rapida strong { color: var(--copper); font-weight: 600; }
 
 .portrait {
   margin: 52px auto 0;
@@ -894,6 +904,14 @@ h3 { font-size: 21px; font-weight: 600; }
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .btn, .pillar, .project, .servico, .bench-case, .t-card, .cert, .diploma { transition: none; }
+}
+
+/* Celular: abertura compacta para chamada + prova + botão
+   caberem na primeira tela. */
+@media (max-width: 600px) {
+  .hero { padding-top: 40px; }
+  .hero-sub { font-size: 17px; margin-top: 20px; }
+  .prova-rapida { font-size: 14px; margin-top: 14px; }
 }
 
 @media print {
