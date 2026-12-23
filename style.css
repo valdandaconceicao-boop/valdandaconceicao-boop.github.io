@@ -1275,3 +1275,11 @@ h3 { font-size: 21px; font-weight: 600; }
   border-color: var(--copper);
   box-shadow: 0 24px 54px rgba(26,10,10,.18);
 }
+
+/* Correção do Valdan 23/12: ferramentas tudo centralizado —
+   o terceiro grupo (IA & Dados) ocupa a linha inteira e
+   fica no centro, igual aos outros. */
+.skills-grid { justify-items: center; }
+.skill-group { text-align: center; }
+.skill-group:last-child { grid-column: 1 / -1; }
+.skills .chips { justify-content: center; }
