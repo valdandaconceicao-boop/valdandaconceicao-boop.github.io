@@ -988,3 +988,66 @@ h3 { font-size: 21px; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   .carrossel-video { transition: none; }
 }
+
+/* ============================================================
+   17. REFINO ELEGANTE (22/12/2026)
+   Pedido do Valdan: site limpo, objetivo e com charme —
+   elegância silenciosa, tipo Apple, sem espalhafato.
+   O que muda aqui: mais respiro entre as seções, título com
+   mais presença, cartões com borda mais fina e sombra mais
+   leve, e a legenda do carrossel FORA do vídeo (antes ela
+   ficava sobre a tela do aplicativo e brigava com o texto
+   do próprio app — defeito achado no QC dos prints).
+   ============================================================ */
+
+/* Respiro generoso e consistente entre seções (grade 8px). */
+.section { padding-top: 120px; padding-bottom: 120px; }
+.hero { padding-top: 88px; padding-bottom: 120px; }
+.section-head { margin-bottom: 64px; }
+.section-head .lead { font-size: 20px; line-height: 1.55; }
+
+/* Título da abertura com mais presença, sem gritar. */
+.hero h1 { font-size: clamp(48px, 9.5vw, 96px); letter-spacing: -0.04em; }
+.hero-sub { font-size: 20px; line-height: 1.6; }
+
+/* Cartões: borda fina, sombra leve, subida discreta no hover. */
+.pillar, .project, .diploma, .cert {
+  border-color: rgba(29, 29, 31, 0.08);
+  box-shadow: 0 2px 12px rgba(29, 29, 31, 0.04);
+}
+.pillar { padding: 40px 32px; }
+.pillar:hover, .project:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(29, 29, 31, 0.08);
+}
+
+/* Formação agora tem um diploma só: cartão centrado, sem
+   ficar perdido numa grade de duas colunas. O mesmo vale
+   para a certificação única. */
+.diplomas { grid-template-columns: minmax(0, 560px); justify-content: center; }
+.certs-grid { grid-template-columns: minmax(0, 280px); justify-content: center; }
+
+/* Legenda do carrossel: texto centrado abaixo da tela,
+   na cor do site — nunca sobre o aplicativo. Altura mínima
+   fixa para os controles não pularem ao trocar de vídeo. */
+.carrossel-legenda {
+  position: static;
+  margin: 18px auto 0;
+  min-height: 44px;
+  max-width: 340px;
+  padding: 0 8px;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+.carrossel-controles { margin-top: 8px; }
+
+/* Celular: respiro proporcional, sem apertar. */
+@media (max-width: 600px) {
+  .section { padding-top: 80px; padding-bottom: 80px; }
+  .hero { padding-top: 56px; padding-bottom: 80px; }
+  .section-head { margin-bottom: 44px; }
+}

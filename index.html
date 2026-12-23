@@ -5,7 +5,7 @@
   ============================================================
   O que este arquivo faz:
     É a página principal do portfólio. Mostra quem é o Valdan,
-    a experiência dele, os projetos, a formação e o contato.
+    os projetos, a formação em desenvolvimento e o contato.
 
   Como testar:
     Abrir https://valdandaconceicao-boop.github.io/ no navegador
@@ -16,11 +16,10 @@
     1. Cabeçalho da página (metadados para busca e compartilhamento)
     2. Barra do topo (nome + menu)
     3. Abertura (título grande, foto e botões)
-    4. Sobre (as três frentes de trabalho)
+    4. Sobre (só desenvolvimento: sites, automação, aplicativos)
     5. Como eu trabalho (o método: entender, testar, resolver, documentar)
-    6. Experiência (linha do tempo dos empregos)
-    7. Projetos (cartões com link para as demonstrações + um caso de bancada)
-    8. Formação, competências e certificações
+    6. Projetos (cartões com link para as demonstrações)
+    7. Formação em Desenvolvimento de Sistemas e competências
     9. Contato
    10. Rodapé (frase-assinatura + assinatura)
 
@@ -54,7 +53,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Valdan Conceição França — Desenvolvedor de sites, automações e aplicativos Android</title>
-  <meta name="description" content="Você precisa de uma solução? Eu tenho ela. Sou Valdan Conceição França, desenvolvedor em São Paulo: crio sites, automações e aplicativos Android para pequenos negócios e criadores, com atendimento online. Também sou técnico em Eletroeletrônica e Administração e tecnólogo em Marketing.">
+  <meta name="description" content="Você precisa de uma solução? Eu tenho ela. Sou Valdan Conceição França, desenvolvedor em São Paulo: crio sites, automações e aplicativos Android para pequenos negócios e criadores, com atendimento online.">
   <meta property="og:title" content="Valdan França, desenvolvedor — Você precisa de uma solução? Eu tenho ela.">
   <meta property="og:description" content="Sites, automações, aplicativos Android, cardápio online e cortes de vídeo. São Paulo e atendimento online. Orçamento sem compromisso.">
   <meta property="og:type" content="website">
@@ -65,7 +64,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
   <link rel="canonical" href="https://valdandaconceicao-boop.github.io/">
   <script type="application/ld+json">
   {
@@ -75,7 +74,7 @@
     "url": "https://valdandaconceicao-boop.github.io/",
     "image": "https://valdandaconceicao-boop.github.io/assets/valdan.jpg",
     "jobTitle": "Desenvolvedor de sites, automações e aplicativos Android",
-    "description": "Desenvolvedor em São Paulo, com atendimento online. Também técnico em Eletroeletrônica e Administração e tecnólogo em Marketing.",
+    "description": "Desenvolvedor em São Paulo, com atendimento online: sites, automações, aplicativos Android, cardápio online e cortes de vídeo.",
     "address": { "@type": "PostalAddress", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR" },
     "sameAs": [
       "https://www.linkedin.com/in/valdan-conceicao-franca/",
@@ -96,9 +95,7 @@
       <a class="brand" href="#inicio">Valdan <span>França</span></a>
       <nav class="nav" aria-label="Navegação principal">
         <a href="#sobre">Sobre</a>
-        <a href="#experiencia">Experiência</a>
         <a href="#projetos">Projetos</a>
-        <a href="#formacao">Formação</a>
         <a href="servicos.html">Serviços</a>
         <a class="nav-cta" href="#contato">Contato</a>
       </nav>
@@ -112,15 +109,13 @@
     <section class="hero" id="inicio">
       <p class="eyebrow reveal">Valdan França · Desenvolvedor · São Paulo e online</p>
       <h1 class="reveal">Você precisa de uma solução?<br>Eu tenho ela.</h1>
-      <p class="hero-sub reveal">Sou o <strong>Valdan Conceição França</strong>, desenvolvedor. Crio <strong>sites, automações, aplicativos Android, cardápio online e cortes de vídeo</strong> para pequenos negócios e criadores — orçamento fechado antes de começar, sem surpresa. Como diferencial, também sou técnico em Eletroeletrônica e Administração e tecnólogo em Marketing: entendo o equipamento e o processo por trás do programa.</p>
+      <p class="hero-sub reveal">Sou o <strong>Valdan Conceição França</strong>, desenvolvedor em São Paulo. Crio <strong>sites, automações, aplicativos Android, cardápio online e cortes de vídeo</strong> para pequenos negócios e criadores. Orçamento fechado antes de começar, sem surpresa.</p>
       <p class="prova-rapida reveal"><strong>Prova, não promessa:</strong> EducaPlay com a nota máxima do curso · C-Lembre 100% offline, criado sozinho · corte de vídeo com mais de 30 mil visualizações · automação que economiza horas toda semana.</p>
 
       <div class="hero-actions reveal">
         <a class="btn btn-primary" href="servicos.html#contato">Pedir orçamento sem compromisso</a>
         <a class="btn btn-ghost" href="#projetos">Ver projetos</a>
-        <a class="btn btn-ghost" href="clembre.html">▶ Ver o C-Lembre funcionando</a>
         <a class="btn btn-ghost" href="assets/curriculo-valdan-franca.pdf" download>Baixar currículo (PDF)</a>
-        <a class="btn btn-ghost" href="#contato">Falar comigo</a>
       </div>
 
       <figure class="portrait reveal">
@@ -146,8 +141,8 @@
         <video class="carrossel-video" data-src="assets/clipes/educaplay.mp4" poster="assets/clipes/educaplay.jpg" muted playsinline preload="none" data-legenda="EducaPlay — matemática gamificada para crianças, nota máxima do curso" aria-label="EducaPlay — matemática gamificada para crianças, nota máxima do curso"></video>
         <video class="carrossel-video" data-src="assets/clipes/apphotel.mp4" poster="assets/clipes/apphotel.jpg" muted playsinline preload="none" data-legenda="AppHotel — reserva calculada com desconto automático" aria-label="AppHotel — reserva calculada com desconto automático"></video>
         <video class="carrossel-video" data-src="assets/clipes/clipador.mp4" poster="assets/clipes/clipador.jpg" muted playsinline preload="none" data-legenda="Clipador ao Vivo — live longa virando corte com legenda palavra por palavra" aria-label="Clipador ao Vivo — live longa virando corte com legenda palavra por palavra"></video>
-          <figcaption class="carrossel-legenda" aria-live="polite"></figcaption>
         </figure>
+        <p class="carrossel-legenda" aria-live="polite"></p>
         <div class="carrossel-controles">
           <button type="button" class="carrossel-seta" data-anterior aria-label="Vídeo anterior">‹</button>
         <button type="button" class="carrossel-ponto" data-ir="0" aria-label="C-Lembre — lembrete de remédio funcionando 100% offline"></button>
@@ -166,22 +161,22 @@
     <section class="section" id="sobre">
       <div class="section-head reveal">
         <p class="eyebrow">Sobre</p>
-        <h2>Desenvolvimento primeiro</h2>
-        <p class="lead">Meu trabalho principal é programar: construo sites, aplicativos e automações para resolver problema de verdade — não exercício de apostila. Cheguei aqui por um caminho que vira diferencial: comecei atendendo o público e trabalhando na expedição, fui para o suporte técnico em telecomunicações e trabalho com radiocomunicação em laboratório e em campo. Conheço o equipamento e a operação que o programa vai atender.</p>
+        <h2>Desenvolvedor, ponto.</h2>
+        <p class="lead">Programo para resolver problema de verdade — não exercício de apostila. Técnico em Desenvolvimento de Sistemas, construo a solução inteira: da tela que a pessoa usa até o banco de dados por trás.</p>
       </div>
 
       <div class="pillars">
         <article class="pillar reveal">
-          <h3>Desenvolvimento</h3>
-          <p>Faço aplicativo Android com Kotlin e Jetpack Compose, sistema em C# com .NET MAUI, banco de dados em SQL e automação em Python. Gosto de entregar a coisa inteira: do banco de dados até a tela que a pessoa usa. Também estudo Inteligência Artificial e Machine Learning e aplico em ferramenta de verdade, não só em teoria.</p>
+          <h3>Sites e cardápio online</h3>
+          <p>Landing page, site institucional e cardápio online: presença profissional, rápida no celular e fácil de achar no Google.</p>
         </article>
         <article class="pillar reveal">
-          <h3>Eletrônica &amp; RF</h3>
-          <p>Trabalho com rádios profissionais: testo, faço manutenção e resolvo problema de sinal e de equipamento. É bancada, antena, medição e paciência.</p>
+          <h3>Automação</h3>
+          <p>Planilha, relatório e rotina manual virando sistema: o trabalho repetitivo acontece sozinho, sem erro de digitação.</p>
         </article>
         <article class="pillar reveal">
-          <h3>Processos</h3>
-          <p>Já trabalhei com administração e logística, então sei como uma operação funciona por dentro. Isso me ajuda a enxergar onde um sistema bem feito economiza tempo e evita erro.</p>
+          <h3>Aplicativos Android</h3>
+          <p>Aplicativo completo em Kotlin, Flutter ou .NET MAUI, conforme o projeto — do banco de dados até a publicação.</p>
         </article>
       </div>
     </section>
@@ -198,57 +193,15 @@
       </div>
 
       <div class="method-text reveal">
-        <p>Eu começo entendendo o problema de verdade, não o sintoma. Testo uma hipótese de cada vez, meço o resultado e só troco peça ou código quando a medição prova onde está o defeito. Se eu não tenho certeza, eu digo que não tenho — e vou atrás da prova antes de entregar.</p>
-        <p>No fim, eu documento o que foi feito, pra próxima pessoa (ou eu mesmo, daqui a seis meses) entender sem precisar adivinhar.</p>
+        <p>Entendo o problema, testo uma hipótese de cada vez e só entrego com prova. Se não tenho certeza, digo que não tenho — e vou atrás da prova antes de entregar.</p>
         <p class="method-close"><strong>Entender, testar, resolver e documentar.</strong></p>
-      </div>
-    </section>
-
-    <!-- === 6. EXPERIÊNCIA ===
-         Linha do tempo dos empregos, do mais recente para o mais
-         antigo. Mostra a evolução: atendimento -> expedição ->
-         suporte técnico -> radiocomunicação. -->
-    <section class="section section-alt" id="experiencia">
-      <div class="section-head reveal">
-        <p class="eyebrow">Experiência</p>
-        <h2>Uma linha do tempo</h2>
-      </div>
-
-      <div class="timeline">
-        <article class="t-item reveal">
-          <div class="t-card">
-            <p class="t-date">2025 — atual</p>
-            <h3>Auxiliar Técnico</h3>
-            <p class="t-org">Abix Tecnologia Ltda</p>
-            <p>Trabalho com radiocomunicação em laboratório, na bancada e em campo: testo, faço manutenção e dou suporte a equipamentos de rádio profissional.</p>
-          </div>
-        </article>
-
-        <article class="t-item reveal">
-          <div class="t-card">
-            <p class="t-date">2022 — 2025</p>
-            <h3>Auxiliar Técnico em Telecom I</h3>
-            <p class="t-org">Control Service Brasil</p>
-            <p>Comecei como Auxiliar de Expedição Júnior, fui promovido a Sênior e depois virei Auxiliar Técnico em Telecom I. Foram três anos aprendendo a operação inteira, do estoque até o atendimento técnico.</p>
-          </div>
-        </article>
-
-        <article class="t-item reveal">
-          <div class="t-card">
-            <p class="t-date">2017 — 2018</p>
-            <h3>Atendente Comercial</h3>
-            <p class="t-org">GPA · Aprendiz</p>
-            <p>Primeiro emprego, no atendimento ao público. Foi ali que aprendi a parte que nenhum sistema substitui: ouvir a pessoa do outro lado.</p>
-          </div>
-        </article>
       </div>
     </section>
 
     <!-- === 7. PROJETOS ===
          Um cartão por projeto. Cada cartão tem um resumo curto,
          as tecnologias usadas e os links (vídeo de demonstração
-         e código no GitHub). Depois da grade, um caso real de
-         bancada mostra o método da seção 5 acontecendo. -->
+         e código no GitHub). -->
     <section class="section" id="projetos">
       <div class="section-head reveal">
         <p class="eyebrow">Projetos</p>
@@ -326,16 +279,6 @@
           </div>
         </article>
       </div>
-
-      <!-- Caso de bancada: um diagnóstico real contado em poucas
-           linhas (problema, teste, causa e solução), sem dado de
-           cliente ou de empresa. Serve de prova prática do método
-           da seção 5 para quem lê os projetos. -->
-      <article class="bench-case reveal">
-        <h3>Um caso de bancada: o rádio que lia, mas não gravava</h3>
-        <p>Um rádio profissional lia a programação no computador, mas falhava na hora de gravar. Em vez de trocar cabo e reinstalar programa no escuro, eu isolei por partes: testei com outra frente do mesmo modelo e a gravação passou na hora. A causa estava na frente original do aparelho, não no cabo nem no software. Marquei a frente defeituosa, separei o diagnóstico dela e o restante do equipamento voltou a programar normal.</p>
-        <p class="bench-close"><strong>É assim que eu trabalho: uma hipótese por vez, com prova.</strong></p>
-      </article>
     </section>
 
     <!-- === 8. FORMAÇÃO, COMPETÊNCIAS E CERTIFICAÇÕES ===
@@ -345,7 +288,7 @@
     <section class="section section-alt" id="formacao">
       <div class="section-head reveal">
         <p class="eyebrow">Formação</p>
-        <h2>O que eu estudei</h2>
+        <h2>Formação e competências</h2>
       </div>
 
       <div class="diplomas reveal">
@@ -355,27 +298,6 @@
           <p class="diploma-org">ETEC Getúlio Vargas</p>
           <p>Android, web e banco de dados. Foi aqui que fiz o TCC EducaPlay, que recebeu a nota máxima do curso.</p>
           <span class="diploma-meta">2025 – 2026</span>
-        </article>
-        <article class="diploma">
-          <span class="diploma-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.5 8.5 12 13l9.5-4.5L12 4Z"/><path d="M6.5 10.8V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-5.2"/><path d="M21.5 8.5V15"/></svg></span>
-          <h3>Técnico em Eletroeletrônica</h3>
-          <p class="diploma-org">ETEC Guaracy Silveira</p>
-          <p>Eletrônica, automação e sistemas embarcados. É a base do meu trabalho com hardware.</p>
-          <span class="diploma-meta">2024 – 2025</span>
-        </article>
-        <article class="diploma">
-          <span class="diploma-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.5 8.5 12 13l9.5-4.5L12 4Z"/><path d="M6.5 10.8V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-5.2"/><path d="M21.5 8.5V15"/></svg></span>
-          <h3>Tecnólogo em Marketing</h3>
-          <p class="diploma-org">Centro Universitário Católico Ítalo Brasileiro</p>
-          <p>Graduação tecnológica (CST) em estratégia, comunicação e mercado. Me ajuda a entender o lado do negócio quando construo um sistema.</p>
-          <span class="diploma-meta">2023 – 2025 · 1.684h</span>
-        </article>
-        <article class="diploma">
-          <span class="diploma-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.5 8.5 12 13l9.5-4.5L12 4Z"/><path d="M6.5 10.8V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-5.2"/><path d="M21.5 8.5V15"/></svg></span>
-          <h3>Técnico em Administração</h3>
-          <p class="diploma-org">ETEC</p>
-          <p>Gestão, processos e rotina administrativa. Foi onde aprendi como uma empresa funciona por dentro.</p>
-          <span class="diploma-meta">2018 – 2019</span>
         </article>
       </div>
 
@@ -389,21 +311,9 @@
             </ul>
           </div>
           <div class="skill-group">
-            <h4>Eletrônica &amp; Telecom</h4>
-            <ul class="chips">
-              <li>Radiocomunicação</li><li>Radiofrequência (RF)</li><li>Manutenção de equipamentos</li><li>Solução de problemas elétricos</li>
-            </ul>
-          </div>
-          <div class="skill-group">
             <h4>IA &amp; Dados</h4>
             <ul class="chips">
               <li>Inteligência Artificial</li><li>Machine Learning</li><li>Automação com IA</li><li>Transcrição automática</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h4>Processos &amp; Negócios</h4>
-            <ul class="chips">
-              <li>Automação de processos</li><li>Logística</li><li>Administração</li><li>Marketing digital</li>
             </ul>
           </div>
         </div>
@@ -412,30 +322,6 @@
       <div class="certs reveal">
         <h3 class="certs-title">Certificações</h3>
         <div class="certs-grid">
-          <article class="cert">
-            <span class="cert-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5"/></svg></span>
-            <h4>NR-10</h4>
-            <p>Segurança em Instalações e Serviços em Eletricidade</p>
-            <span class="cert-meta">EDUSEG · 40h</span>
-          </article>
-          <article class="cert">
-            <span class="cert-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5"/></svg></span>
-            <h4>NR-35</h4>
-            <p>Trabalho em Altura</p>
-            <span class="cert-meta">EDUSEG · 8h</span>
-          </article>
-          <article class="cert">
-            <span class="cert-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5"/></svg></span>
-            <h4>NR-33</h4>
-            <p>Segurança e Saúde nos Trabalhos em Espaços Confinados</p>
-            <span class="cert-meta">EDUSEG · 16h</span>
-          </article>
-          <article class="cert">
-            <span class="cert-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5"/></svg></span>
-            <h4>NR-06</h4>
-            <p>Equipamento de Proteção Individual (EPI)</p>
-            <span class="cert-meta">UDISAFE</span>
-          </article>
           <article class="cert">
             <span class="cert-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5"/></svg></span>
             <h4>Microsoft Office</h4>
@@ -464,8 +350,8 @@
     <section class="contact" id="contato">
       <div class="contact-inner reveal">
         <p class="eyebrow eyebrow-light">Contato</p>
-        <h2>Tem um problema técnico?<br>Vamos conversar.</h2>
-        <p class="contact-sub">Pode ser um site ou aplicativo que precisa sair do papel, um processo que trava toda semana ou um problema técnico no equipamento. Me chama que eu respondo.</p>
+        <h2>Precisa de uma solução?<br>Vamos conversar.</h2>
+        <p class="contact-sub">Um site, um aplicativo, uma automação ou um corte de vídeo: me conta o que você precisa. Orçamento sem compromisso, preço justo pelo tamanho do trabalho.</p>
 
         <div class="contact-actions">
           <a class="btn btn-light" href="mailto:valdandaconceicao@gmail.com">valdandaconceicao@gmail.com</a>
