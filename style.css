@@ -126,9 +126,10 @@ img, video { max-width: 100%; }
   gap: 16px;
 }
 /* Logomarca no topo (22/12/2026): símbolo desenhado em SVG
-   direto no HTML (classe .brand-mark) + nome ao lado. O símbolo
-   é o "V" de Valdan com o traço do "F" de França, nas cores do
-   site. Arquivo solto da marca: assets/logo.svg. */
+   direto no HTML (classe .brand-mark) + nome ao lado. Marca
+   oficial = variação 1 refinada (escolha do Valdan): V de
+   fita geométrica, braço direito em cobre com as barrinhas
+   do "F" de França. Arquivo solto: assets/logo.svg. */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -1097,6 +1098,8 @@ h3 { font-size: 21px; font-weight: 600; }
   font-size: 17px;
 }
 .incluso-lista li { margin-bottom: 14px; }
+/* Link da lista na cor da marca (nunca o azul padrão do navegador). */
+.incluso-lista a { color: var(--teal); font-weight: 600; }
 .prova-servico {
   max-width: 760px;
   margin: 40px auto 0;
