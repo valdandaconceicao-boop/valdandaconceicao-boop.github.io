@@ -98,7 +98,24 @@
     var atual = 0, naTela = false;
 
     function preparar(video) {
-      if (!video.src && video.dataset.src) video.src = video.dataset.src;
+      if (!video.src && video.dataset.src) {
+        video.src = video.dataset.src;
+        // Pula o primeiro quadro preto de abertura: a vitrine
+        // já nasce mostrando o aplicativo, não uma tela preta.
+        video.addEventListener("loadedmetadata", function () {
+          if (video.currentTime < 0.6 && video.duration > 2) video.currentTime = 0.6;
+        }, { once: true });
+      }
+    }
+    var tela = raiz.querySelector(".carrossel-tela");
+    function ajustarPalco(video) {
+      // Palco assume a proporção real do vídeo (16:9 do C-Lembre,
+      // 9:16 dos demais): sem tarja preta e sem amassar.
+      function aplicar() {
+        if (tela && video.videoWidth) tela.style.setProperty("--ar", (video.videoWidth / video.videoHeight).toFixed(4));
+      }
+      if (video.videoWidth) aplicar();
+      else video.addEventListener("loadedmetadata", aplicar, { once: true });
     }
     function mostrar(indice, tocar) {
       atual = (indice + videos.length) % videos.length;
@@ -108,6 +125,7 @@
       });
       pontos.forEach(function (p, i) { p.classList.toggle("ativo", i === atual); });
       if (legenda) legenda.textContent = videos[atual].dataset.legenda || "";
+      ajustarPalco(videos[atual]);
       preparar(videos[atual]);
       preparar(videos[(atual + 1) % videos.length]); // próximo já fica pronto
       if (tocar && naTela && !reduceMotion) {

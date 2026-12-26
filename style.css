@@ -1283,3 +1283,57 @@ h3 { font-size: 21px; font-weight: 600; }
 .skill-group { text-align: center; }
 .skill-group:last-child { grid-column: 1 / -1; }
 .skills .chips { justify-content: center; }
+
+/* === 18. ELEGÂNCIA TRANSLÚCIDA + RESPONSIVO (26/12/2026) ===
+   Pedido do Valdan: charme Apple, partes translúcidas, nada
+   quebrado/desalinhado em celular, tablet e computador.
+   Auditoria achou: setas do carrossel vazando no tablet
+   (overflow) e vídeos verticais com tarja preta no palco 16:9.
+   Correções abaixo + palco que assume a proporção real do
+   vídeo da vez (variável --ar posta pelo script.js). */
+.topbar { background: rgba(250,247,241,.72); }
+.pillar, .project, .diploma, .cert, .confianca-item {
+  background: rgba(255,255,255,.66);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+}
+.confianca-item { border-radius: var(--radius); padding: 22px; border: 1px solid rgba(29,29,31,.07); border-top: 2px solid var(--copper); }
+.section-alt { background: linear-gradient(180deg, rgba(244,239,229,.55), rgba(244,239,229,.95)); }
+.hero { background: radial-gradient(720px 420px at 82% 8%, rgba(29,74,82,.08), transparent 62%), radial-gradient(560px 360px at 8% 18%, rgba(188,101,38,.07), transparent 60%); }
+.btn, .nav .nav-cta { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+.nav a { padding: 10px 2px; }
+.trilho-seta-lateral, .carrossel-seta {
+  background: rgba(255,255,255,.82);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+}
+/* Palco do carrossel: proporção real do vídeo, centrado,
+   sem tarja e sem amassar; altura limitada à tela. */
+.carrossel-tela {
+  --ar: 1.778;
+  aspect-ratio: var(--ar);
+  width: min(100%, calc(74vh * var(--ar)));
+  margin-inline: auto;
+  transition: width .45s ease;
+  border: 1px solid rgba(255,255,255,.14);
+}
+.carrossel-video { object-fit: contain; background: #111; }
+@media (prefers-reduced-motion: reduce) { .carrossel-tela { transition: none; } }
+/* Setas dentro da área útil até 1100px (tablet incluso):
+   fora disso elas moram na margem, como antes. */
+@media (max-width: 1100px) {
+  .carrossel-seta[data-anterior] { left: 10px; }
+  .carrossel-seta[data-proximo] { right: 10px; }
+  .trilho-seta-lateral.esquerda { left: 6px; }
+  .trilho-seta-lateral.direita { right: 6px; }
+}
+@media (max-width: 600px) {
+  .carrossel-seta[data-anterior] { left: 6px; }
+  .carrossel-seta[data-proximo] { right: 6px; }
+  .section { padding-left: 20px; padding-right: 20px; }
+  .btn { width: 100%; }
+  .hero-actions { display: grid; gap: 12px; }
+}
+/* Idiomas nunca somem no celular/tablet (a regra que esconde
+   o menu em telas menores pegava PT/EN/ES junto). */
+@media (max-width: 900px) { .nav .idiomas a { display: inline; } }
