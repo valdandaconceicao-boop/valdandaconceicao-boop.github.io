@@ -1370,3 +1370,41 @@ h3 { font-size: 21px; font-weight: 600; }
   .revelar { opacity: 1; transform: none; transition: none; }
   .inclinar { transition: none; }
 }
+
+/* === 20. SETAS FORA DO CONTEÚDO (Valdan, 26/12/2026) ===
+   Setas dos carrosséis de cartões (Coisas que eu construí +
+   Formação) maiores e numa faixa lateral reservada, fora dos
+   cartões, sem cobrir texto. A faixa se adapta à tela:
+   computador 76px, tablet 64px, celular 48px. O trilho ocupa
+   só o meio; a seta mora centrada na faixa. */
+.trilho-wrap {
+  --faixa-seta: 76px;
+  --tam-seta: 56px;
+  width: min(1232px, calc(100vw - 16px));
+  max-width: none;
+  margin-left: 50%;
+  transform: translateX(-50%);
+  padding-inline: var(--faixa-seta);
+  box-sizing: border-box;
+}
+.trilho-seta-lateral {
+  width: var(--tam-seta); height: var(--tam-seta);
+  font-size: 30px; top: 50%;
+}
+.trilho-seta-lateral.esquerda { left: calc((var(--faixa-seta) - var(--tam-seta)) / 2); }
+.trilho-seta-lateral.direita { right: calc((var(--faixa-seta) - var(--tam-seta)) / 2); }
+@media (max-width: 1100px) {
+  .trilho-wrap { --faixa-seta: 64px; --tam-seta: 52px; }
+  .trilho-seta-lateral { font-size: 27px; }
+}
+@media (max-width: 600px) {
+  .trilho-wrap { --faixa-seta: 48px; --tam-seta: 44px; }
+  .trilho-seta-lateral { font-size: 24px; }
+  /* Cartão usa melhor o meio estreito do celular. */
+  .trilho > article { flex-basis: min(92cqw, 520px); }
+  .trilho { padding-left: 4%; padding-right: 4%; }
+}
+/* A medida cqw dos cartões passa a ser a largura do trilho
+   (sem a faixa das setas), senão o cartão nasce maior que o
+   espaço e desalinhava do centro. */
+.trilho { container-type: inline-size; }
