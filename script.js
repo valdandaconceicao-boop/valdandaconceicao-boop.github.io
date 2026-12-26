@@ -100,6 +100,7 @@
     function preparar(video) {
       if (!video.src && video.dataset.src) {
         video.src = video.dataset.src;
+        video.playbackRate = 1.15; // vitrine um pouco mais rápida (pedido do Valdan)
         // Pula o primeiro quadro preto de abertura: a vitrine
         // já nasce mostrando o aplicativo, não uma tela preta.
         video.addEventListener("loadedmetadata", function () {
