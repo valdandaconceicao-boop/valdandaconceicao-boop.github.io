@@ -274,3 +274,30 @@
     timer = requestAnimationFrame(passo);
   });
 })();
+
+/* Movimento quase 3D (26/12/2026): seções/cartões surgem
+   subindo e endireitando ao entrar na tela; cartões inclinam
+   de leve com o mouse no desktop. Desligado p/ reduced-motion. */
+(function () {
+  "use strict";
+  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduz || !("IntersectionObserver" in window)) return;
+  var alvos = document.querySelectorAll(".section > *, .pillar, .project, .diploma, .cert, .confianca-item");
+  alvos.forEach(function (el) { el.classList.add("revelar"); });
+  var obs = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  alvos.forEach(function (el) { obs.observe(el); });
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".pillar, .project, .diploma, .cert").forEach(function (el) {
+      el.classList.add("inclinar");
+      el.addEventListener("mousemove", function (ev) {
+        var r = el.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - 0.5;
+        var y = (ev.clientY - r.top) / r.height - 0.5;
+        el.style.transform = "perspective(900px) rotateY(" + (x * 5) + "deg) rotateX(" + (-y * 5) + "deg) translateY(-3px)";
+      });
+      el.addEventListener("mouseleave", function () { el.style.transform = ""; });
+    });
+  }
+})();

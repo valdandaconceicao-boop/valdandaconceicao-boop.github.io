@@ -1344,3 +1344,29 @@ h3 { font-size: 21px; font-weight: 600; }
 /* Idiomas nunca somem no celular/tablet (a regra que esconde
    o menu em telas menores pegava PT/EN/ES junto). */
 @media (max-width: 900px) { .nav .idiomas a { display: inline; } }
+
+/* === 19. VIDRO DO TOPO + MOVIMENTO QUASE 3D (26/12/2026) ===
+   Pedido do Valdan: barra translúcida estilo vidro do iPhone,
+   animação uniforme quase 3D, fundo claro uniforme mantido.
+   Vidro = fundo translúcido + blur forte + brilho na borda. */
+.topbar {
+  background: rgba(250,247,241,.58);
+  backdrop-filter: saturate(190%) blur(26px);
+  -webkit-backdrop-filter: saturate(190%) blur(26px);
+  border-bottom: 1px solid rgba(255,255,255,.65);
+  box-shadow: 0 1px 0 rgba(29,29,31,.05), 0 14px 34px rgba(29,29,31,.07);
+}
+.topbar::after {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 1px;
+  background: rgba(255,255,255,.9); pointer-events: none;
+}
+/* Revelação suave ao rolar: sobe + endireita (quase 3D),
+   uma vez só, respeitando quem prefere menos movimento. */
+.revelar { opacity: 0; transform: perspective(1100px) rotateX(5deg) translateY(26px); transform-origin: 50% 100%; transition: opacity .7s ease, transform .7s cubic-bezier(.22,.61,.21,1); will-change: opacity, transform; }
+.revelar.visivel { opacity: 1; transform: perspective(1100px) rotateX(0) translateY(0); }
+/* Cartões inclinam de leve seguindo o mouse (desktop). */
+.inclinar { transition: transform .35s ease, box-shadow .35s ease; transform-style: preserve-3d; }
+@media (prefers-reduced-motion: reduce) {
+  .revelar { opacity: 1; transform: none; transition: none; }
+  .inclinar { transition: none; }
+}
