@@ -95,7 +95,7 @@
     var legenda = raiz.querySelector(".carrossel-legenda");
     var pontos = Array.prototype.slice.call(raiz.querySelectorAll(".carrossel-ponto"));
     if (!videos.length) return;
-    var atual = 0, naTela = false;
+    var atual = 0, naTela = false, somLigado = false;
 
     function preparar(video) {
       if (!video.src && video.dataset.src) {
@@ -126,6 +126,9 @@
       });
       pontos.forEach(function (p, i) { p.classList.toggle("ativo", i === atual); });
       if (legenda) legenda.textContent = videos[atual].dataset.legenda || "";
+      var gh = raiz.querySelector(".carrossel-github");
+      if (gh) { var url = videos[atual].dataset.github; gh.hidden = !url; if (url) gh.href = url; }
+      videos.forEach(function (v) { v.muted = !somLigado; });
       ajustarPalco(videos[atual]);
       preparar(videos[atual]);
       preparar(videos[(atual + 1) % videos.length]); // próximo já fica pronto
@@ -140,6 +143,14 @@
     raiz.querySelector("[data-proximo]").addEventListener("click", function () { mostrar(atual + 1, true); });
     pontos.forEach(function (p, i) {
       p.addEventListener("click", function () { mostrar(i, true); });
+    });
+    var botaoSom = raiz.querySelector(".carrossel-som");
+    if (botaoSom) botaoSom.addEventListener("click", function () {
+      somLigado = !somLigado;
+      videos.forEach(function (v) { v.muted = !somLigado; });
+      botaoSom.textContent = somLigado ? "🔊 Silenciar" : "🔇 Ouvir a narração";
+      botaoSom.setAttribute("aria-pressed", somLigado ? "true" : "false");
+      if (somLigado) videos[atual].play().catch(function () {});
     });
 
     mostrar(0, false);

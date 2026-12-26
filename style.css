@@ -1408,3 +1408,5 @@ h3 { font-size: 21px; font-weight: 600; }
    (sem a faixa das setas), senão o cartão nasce maior que o
    espaço e desalinhava do centro. */
 .trilho { container-type: inline-size; }
+
+.carrossel-acoes{display:flex;gap:12px;justify-content:center;align-items:center;margin:6px 0 0;flex-wrap:wrap}.carrossel-som{font:inherit;font-weight:600;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid rgba(20,51,58,.25);background:rgba(255,255,255,.55);backdrop-filter:blur(12px);cursor:pointer}.carrossel-github{font-weight:600}
