@@ -944,7 +944,7 @@ h3 { font-size: 21px; font-weight: 600; }
    embaixo nomeando o app. Setas e pontos discretos, na
    identidade do site (cobre/teal, sem enfeite).
    ============================================================ */
-.carrossel { max-width: 340px; margin: 36px auto 0; text-align: center; }
+.carrossel { max-width: 780px; margin: 36px auto 0; text-align: center; }
 .carrossel-tela {
   position: relative;
   margin: 0;
@@ -952,14 +952,14 @@ h3 { font-size: 21px; font-weight: 600; }
   overflow: hidden;
   box-shadow: var(--shadow-lift);
   background: #111;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 16 / 9;
 }
 .carrossel-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   opacity: 0;
   transition: opacity 0.45s ease;
   pointer-events: none;
