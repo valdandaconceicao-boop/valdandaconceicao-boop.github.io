@@ -41,7 +41,11 @@
 
 :root {
   --paper: #faf7f1;
-  --paper-alt: #f4efe5;
+  /* Fundo uniforme claro em todo o site (pedido do Valdan,
+     26/12/2026): sem mesclagem nem degradê de cores. A única
+     faixa diferente é o contato (.contact, escura). Por isso
+     --paper-alt é a MESMA cor do fundo principal. */
+  --paper-alt: #faf7f1;
   --card: #ffffff;
   --ink: #1d1d1f;
   --ink-soft: #424245;
@@ -1298,8 +1302,11 @@ h3 { font-size: 21px; font-weight: 600; }
   -webkit-backdrop-filter: saturate(160%) blur(14px);
 }
 .confianca-item { border-radius: var(--radius); padding: 22px; border: 1px solid rgba(29,29,31,.07); border-top: 2px solid var(--copper); }
-.section-alt { background: linear-gradient(180deg, rgba(244,239,229,.55), rgba(244,239,229,.95)); }
-.hero { background: radial-gradient(720px 420px at 82% 8%, rgba(29,74,82,.08), transparent 62%), radial-gradient(560px 360px at 8% 18%, rgba(188,101,38,.07), transparent 60%); }
+/* Fundo uniforme (Valdan, 26/12/2026): hero e seções sem
+   degradê/mesclagem — mesma cor clara do corpo da página.
+   Só o contato (.contact) mantém fundo diferente. */
+.section-alt { background: var(--paper); }
+.hero { background: var(--paper); }
 .btn, .nav .nav-cta { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
 .nav a { padding: 10px 2px; }
 .trilho-seta-lateral, .carrossel-seta {
