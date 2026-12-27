@@ -98,6 +98,25 @@
     if (!videos.length) return;
     var atual = 0;
 
+    // Capa-prévia por cima do vídeo (27/12/2026): sem ela, o
+    // navegador troca o poster pelo quadro 0 preto ao carregar
+    // e parece bug. A capa (quadro real do programa) fica até
+    // a pessoa clicar no play; aí o vídeo carrega e toca com som.
+    var capa = document.createElement("button");
+    capa.type = "button";
+    capa.className = "carrossel-capa";
+    capa.innerHTML = '<img alt="" decoding="async"><span class="carrossel-capa-play" aria-hidden="true">&#9654;</span>';
+    if (tela) tela.appendChild(capa);
+    var capaImg = capa.querySelector("img");
+    capa.addEventListener("click", function () {
+      var video = videos[atual];
+      preparar(video);
+      video.dataset.iniciado = "1";
+      capa.hidden = true;
+      var promessa = video.play();
+      if (promessa && promessa.catch) promessa.catch(function () { capa.hidden = false; });
+    });
+
     function preparar(video) {
       // Carrega só o vídeo escolhido; os demais ficam na capa.
       if (!video.src && video.dataset.src) {
@@ -129,13 +148,17 @@
       if (contador) contador.textContent = (atual + 1) + " / " + videos.length;
       var gh = raiz.querySelector(".carrossel-github");
       if (gh) { var url = videos[atual].dataset.github; gh.hidden = !url; if (url) gh.href = url; }
-      preparar(videos[atual]);
+      // Não carrega nem toca sozinho: mostra a capa-prévia e
+      // quem decide assistir é a pessoa, clicando no play.
+      if (capaImg) capaImg.src = videos[atual].getAttribute("poster") || "";
+      capa.setAttribute("aria-label", "Assistir: " + (videos[atual].dataset.legenda || "vídeo"));
+      capa.hidden = !!videos[atual].dataset.iniciado;
       ajustarPalco(videos[atual]);
-      // Não chama play(): quem decide assistir é a pessoa.
     }
     videos.forEach(function (v, i) {
       // Terminou: avança para a capa do próximo, sem tocar.
-      v.addEventListener("ended", function () { mostrar(i + 1); });
+      v.addEventListener("ended", function () { delete v.dataset.iniciado; mostrar(i + 1); });
+      v.addEventListener("play", function () { v.dataset.iniciado = "1"; if (i === atual) capa.hidden = true; });
     });
     raiz.querySelector("[data-anterior]").addEventListener("click", function () { mostrar(atual - 1); });
     raiz.querySelector("[data-proximo]").addEventListener("click", function () { mostrar(atual + 1); });
