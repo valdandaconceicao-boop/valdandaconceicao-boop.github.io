@@ -1505,3 +1505,19 @@ h3 { font-size: 21px; font-weight: 600; }
   .carrossel-seta { width: 44px; height: 44px; }
   .carrossel-pontos { max-width: 300px; }
 }
+
+/* === 23. CELULAR: CLARO SEMPRE + CARTÃO CENTRADO (27/12/2026) ===
+   Print do Valdan: navegador do celular em modo escuro
+   inverteu o site claro (fundo preto, cartões cortados e
+   fora do centro). Correção: declarar que o site é só
+   claro (o navegador não inverte) e, no celular, cartão
+   ocupando todo o meio entre as setas, centrado exato. */
+:root { color-scheme: only light; }
+@media (max-width: 600px) {
+  .trilho { padding-left: 0; padding-right: 0; scroll-padding-inline: 0; }
+  .trilho > article { flex-basis: 100cqw; scroll-snap-align: center; }
+  .trilho > article { opacity: 1; transform: none; }
+}
+/* O trilho já usa transform para centrar; a revelação não
+   pode sobrescrever isso (cartão fugia para a direita). */
+.trilho-wrap.revelar, .trilho-wrap.revelar.visivel { transform: translateX(-50%); }
