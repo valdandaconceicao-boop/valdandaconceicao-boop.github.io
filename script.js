@@ -82,91 +82,67 @@
     });
   }
 
-  // === 5. CARROSSEL DE VÍDEOS DOS APLICATIVOS ===
-  // Um vídeo de cada vez, mudo e em loop, trocando sozinho
-  // quando o clipe termina (ou nas setas/pontos). Cuidados:
-  // - o arquivo só baixa quando a seção chega perto da tela
-  //   (data-src vira src na hora certa: página leve);
-  // - fora da tela, o vídeo pausa (não gasta bateria/dados);
-  // - quem ligou "reduzir movimento" vê só o pôster e troca
-  //   manualmente pelas setas, sem tocar sozinho.
+  // === 5. VÍDEOS DOS APLICATIVOS (refeito do zero, 26/12/2026) ===
+  // Regra do Valdan: nada toca sozinho. A pessoa clica no play
+  // e assiste com som, no ritmo normal. As setas e as bolinhas
+  // embaixo trocam o vídeo (pausado, mostrando a capa), e o
+  // contador mostra a posição: 1 / 17, 2 / 17...
+  // Só o vídeo da vez baixa: os outros esperam na capa
+  // (data-src vira src quando a pessoa chega neles).
   document.querySelectorAll("[data-carrossel]").forEach(function (raiz) {
     var videos = Array.prototype.slice.call(raiz.querySelectorAll(".carrossel-video"));
     var legenda = raiz.querySelector(".carrossel-legenda");
+    var contador = raiz.querySelector(".carrossel-contador");
     var pontos = Array.prototype.slice.call(raiz.querySelectorAll(".carrossel-ponto"));
+    var tela = raiz.querySelector(".carrossel-tela");
     if (!videos.length) return;
-    var atual = 0, naTela = false, somLigado = false;
+    var atual = 0;
 
     function preparar(video) {
+      // Carrega só o vídeo escolhido; os demais ficam na capa.
       if (!video.src && video.dataset.src) {
         video.src = video.dataset.src;
-        video.playbackRate = 1.15; // vitrine um pouco mais rápida (pedido do Valdan)
-        // Pula o primeiro quadro preto de abertura: a vitrine
-        // já nasce mostrando o aplicativo, não uma tela preta.
-        video.addEventListener("loadedmetadata", function () {
-          if (video.currentTime < 0.6 && video.duration > 2) video.currentTime = 0.6;
-        }, { once: true });
+        video.preload = "metadata";
+        video.load();
       }
     }
-    var tela = raiz.querySelector(".carrossel-tela");
     function ajustarPalco(video) {
-      // Palco assume a proporção real do vídeo (16:9 do C-Lembre,
-      // 9:16 dos demais): sem tarja preta e sem amassar.
+      // Palco na proporção real do vídeo: sem tarja, sem amassar.
       function aplicar() {
         if (tela && video.videoWidth) tela.style.setProperty("--ar", (video.videoWidth / video.videoHeight).toFixed(4));
       }
       if (video.videoWidth) aplicar();
       else video.addEventListener("loadedmetadata", aplicar, { once: true });
     }
-    function mostrar(indice, tocar) {
+    function mostrar(indice) {
       atual = (indice + videos.length) % videos.length;
       videos.forEach(function (v, i) {
         v.classList.toggle("ativo", i === atual);
         if (i !== atual) v.pause();
       });
-      pontos.forEach(function (p, i) { p.classList.toggle("ativo", i === atual); });
+      pontos.forEach(function (ponto, i) {
+        ponto.classList.toggle("ativo", i === atual);
+        if (i === atual) ponto.setAttribute("aria-current", "true");
+        else ponto.removeAttribute("aria-current");
+      });
       if (legenda) legenda.textContent = videos[atual].dataset.legenda || "";
+      if (contador) contador.textContent = (atual + 1) + " / " + videos.length;
       var gh = raiz.querySelector(".carrossel-github");
       if (gh) { var url = videos[atual].dataset.github; gh.hidden = !url; if (url) gh.href = url; }
-      videos.forEach(function (v) { v.muted = !somLigado; });
-      ajustarPalco(videos[atual]);
       preparar(videos[atual]);
-      preparar(videos[(atual + 1) % videos.length]); // próximo já fica pronto
-      if (tocar && naTela && !reduceMotion) {
-        videos[atual].play().catch(function () { /* navegador barrou: fica o pôster */ });
-      }
+      ajustarPalco(videos[atual]);
+      // Não chama play(): quem decide assistir é a pessoa.
     }
     videos.forEach(function (v, i) {
-      v.addEventListener("ended", function () { mostrar(i + 1, true); });
+      // Terminou: avança para a capa do próximo, sem tocar.
+      v.addEventListener("ended", function () { mostrar(i + 1); });
     });
-    raiz.querySelector("[data-anterior]").addEventListener("click", function () { mostrar(atual - 1, true); });
-    raiz.querySelector("[data-proximo]").addEventListener("click", function () { mostrar(atual + 1, true); });
-    pontos.forEach(function (p, i) {
-      p.addEventListener("click", function () { mostrar(i, true); });
+    raiz.querySelector("[data-anterior]").addEventListener("click", function () { mostrar(atual - 1); });
+    raiz.querySelector("[data-proximo]").addEventListener("click", function () { mostrar(atual + 1); });
+    pontos.forEach(function (ponto, i) {
+      ponto.addEventListener("click", function () { mostrar(i); });
     });
-    var botaoSom = raiz.querySelector(".carrossel-som");
-    if (botaoSom) botaoSom.addEventListener("click", function () {
-      somLigado = !somLigado;
-      videos.forEach(function (v) { v.muted = !somLigado; });
-      botaoSom.textContent = somLigado ? "🔊 Silenciar" : "🔇 Ouvir a narração";
-      botaoSom.setAttribute("aria-pressed", somLigado ? "true" : "false");
-      if (somLigado) videos[atual].play().catch(function () {});
-    });
-
-    mostrar(0, false);
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          naTela = entry.isIntersecting;
-          if (naTela && !reduceMotion) {
-            preparar(videos[atual]);
-            videos[atual].play().catch(function () {});
-          } else {
-            videos[atual].pause();
-          }
-        });
-      }, { threshold: 0.35 }).observe(raiz);
-    }
+    mostrar(0);
   });
 })();
 

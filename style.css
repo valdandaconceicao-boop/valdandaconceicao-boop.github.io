@@ -1434,3 +1434,74 @@ h3 { font-size: 21px; font-weight: 600; }
   .demo-back { padding: 10px 14px; font-size: 14px; margin-right: 8px; }
   .demo-back-servicos { margin-right: 0; }
 }
+
+/* === 22. VÍDEOS COM PLAY MANUAL (Valdan, 26/12/2026) ===
+   Seção refeita do zero: só os 17 vídeos do zip do Drive.
+   Nada toca sozinho: a pessoa clica no play e assiste com
+   som. Embaixo do vídeo ficam a legenda, o contador
+   (1 / 17) e as bolinhas de referência — uma por vídeo,
+   para a pessoa saber quantos são e onde está. */
+.carrossel-video { visibility: hidden; }
+.carrossel-video.ativo { visibility: visible; pointer-events: auto; }
+.carrossel-contador {
+  margin: 2px auto 0;
+  font-size: 13px; font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--ink-faint, #8a8378);
+}
+.carrossel-controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+/* Setas voltam para a linha de baixo, junto das bolinhas:
+   simples e sem cobrir o vídeo. */
+.carrossel-seta {
+  position: static;
+  transform: none;
+  flex: 0 0 auto;
+  width: 48px; height: 48px;
+}
+.carrossel-seta:hover, .carrossel-seta:focus-visible { transform: scale(1.06); }
+.carrossel-pontos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  max-width: 560px;
+}
+/* Bolinha: alvo de toque de 28px com o ponto desenhado no
+   meio (10px); a da vez fica cobre e um pouco maior. */
+.carrossel-ponto {
+  display: inline-flex !important;
+  align-items: center; justify-content: center;
+  width: 28px; height: 28px;
+  padding: 0;
+  border: none; border-radius: 50%;
+  background: transparent;
+  opacity: 1;
+  cursor: pointer;
+}
+.carrossel-ponto::after {
+  content: "";
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--ink-faint, #b7afa2);
+  opacity: .45;
+  transition: transform .2s ease, opacity .2s ease, background .2s ease;
+}
+.carrossel-ponto:hover::after, .carrossel-ponto:focus-visible::after { opacity: .85; }
+.carrossel-ponto.ativo { background: transparent; }
+.carrossel-ponto.ativo::after {
+  background: var(--copper);
+  opacity: 1;
+  transform: scale(1.35);
+}
+.carrossel-ponto:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .carrossel-seta { width: 44px; height: 44px; }
+  .carrossel-pontos { max-width: 300px; }
+}
