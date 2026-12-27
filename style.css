@@ -1532,3 +1532,34 @@ h3 { font-size: 21px; font-weight: 600; }
 .carrossel-capa:hover .carrossel-capa-play, .carrossel-capa:focus-visible .carrossel-capa-play { background: rgba(16,42,48,.9); }
 .carrossel-capa:focus-visible { outline: 3px solid var(--copper); outline-offset: -3px; }
 @media (max-width: 600px) { .carrossel-capa-play { width: 60px; height: 60px; font-size: 24px; } }
+
+/* === 24. BLOCOS MAIS PRÓXIMOS (27/12/2026) ===
+   Pedido do Valdan (print Certificações -> Perguntas
+   frequentes): o respiro entre cada bloco estava exagerado.
+   Antes: 120px em cima + 120px embaixo = 240px de vazio
+   entre uma seção e outra. Agora: 72px + 72px no computador
+   e 48px + 48px no celular — perto, sem apertar o texto.
+   Este bloco fica no fim para valer sobre os respiros
+   generosos da seção 17, sem apagar o histórico. */
+.section { padding-top: 72px; padding-bottom: 72px; }
+.hero { padding-top: 64px; padding-bottom: 72px; }
+.section-head { margin-bottom: 40px; }
+.skills, .certs { margin-top: 40px; }
+.skills-title, .certs-title { margin-bottom: 24px; }
+.contact { padding-top: 72px; padding-bottom: 72px; }
+.demo-wrap { padding-top: 48px; padding-bottom: 64px; }
+.demo-servico { margin-top: 40px; padding-top: 36px; }
+.servicos-hero { padding-bottom: 28px; }
+.servicos-lista { padding-top: 28px; }
+@media (max-width: 1024px) and (min-width: 641px) {
+  .section { padding-top: 56px; padding-bottom: 56px; }
+  .hero { padding-top: 56px; padding-bottom: 56px; }
+}
+@media (max-width: 640px) {
+  .section { padding: 48px 20px; }
+  .hero { padding: 40px 20px 48px; }
+  .section-head { margin-bottom: 32px; }
+  .skills, .certs { margin-top: 32px; }
+  .contact { padding: 56px 20px; }
+  .demo-wrap { padding: 36px 20px 48px; }
+}
