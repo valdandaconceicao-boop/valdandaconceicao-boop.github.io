@@ -1569,3 +1569,6 @@ h3 { font-size: 21px; font-weight: 600; }
 .whatsapp-flutuante:hover { background: #0e733d; }
 .whatsapp-flutuante:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 @media print { .whatsapp-flutuante { display: none; } }
+
+/* Respiro final: o WhatsApp flutuante não cobre o fim da página. */
+body { padding-bottom: 96px; }
