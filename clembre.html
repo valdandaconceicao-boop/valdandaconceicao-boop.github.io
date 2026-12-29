@@ -36,10 +36,10 @@
        da página para outros sites. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>C-Lembre — lembretes de medicação 100% offline | Valdan Conceição França</title>
-  <meta name="description" content="C-Lembre: aplicativo Android de lembrete de remédio, vitamina, água e hábito. Funciona 100% offline — nada sai do celular. Em breve na Google Play.">
-  <meta property="og:title" content="C-Lembre — lembretes de medicação 100% offline">
-  <meta property="og:description" content="Aplicativo Android em Kotlin e Jetpack Compose, criado por Valdan sozinho, que lembra a hora do remédio sem enviar nenhum dado para servidor. Em breve na Google Play.">
+  <title>C-Lembre — lembretes de medicação 100% off-line | Valdan Conceição França</title>
+  <meta name="description" content="C-Lembre: aplicativo Android de lembrete de remédio, vitamina, água e hábito. Funciona 100% off-line — nada sai do celular. Em breve na Google Play.">
+  <meta property="og:title" content="C-Lembre — lembretes de medicação 100% off-line">
+  <meta property="og:description" content="Aplicativo Android em Kotlin e Jetpack Compose para lembretes de medicação, sem envio de dados a servidor. Em breve na Google Play.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://valdandaconceicao-boop.github.io/clembre.html">
   <meta property="og:image" content="https://valdandaconceicao-boop.github.io/assets/clipes/clembre-valdan-2026.svg">
@@ -62,20 +62,20 @@
     <a class="brand demo-brand" href="index.html"><svg class="brand-mark" viewBox="0 0 48 48" width="27" height="27" aria-hidden="true" focusable="false"><path d="M4 7 H13.5 L24 30 L31.5 7 H41 L27 41 H21 Z" fill="#1d4a52"/><path d="M24 30 L31.5 7 H41 L27 41 H24 Z" fill="#bc6526"/><rect x="36" y="7" width="10" height="6.5" fill="#bc6526"/><rect x="32.5" y="18.5" width="8.5" height="5.5" fill="#bc6526"/></svg><span class="brand-nome">Valdan <span>França</span></span></a>
     <a class="demo-back" href="index.html#projetos">← Voltar ao portfólio</a>
     <a class="demo-back demo-back-servicos" href="servicos.html">Serviços →</a>
-    <h1>C-Lembre — ninguém esquece a hora do remédio</h1>
-    <p class="demo-lead">O C-Lembre é um <strong>aplicativo Android de lembrete de remédio, vitamina, água e hábito</strong>, simples para quem usa — inclusive quem tem pouca intimidade com celular — e bem feito por dentro. Ele funciona <strong>100% offline</strong>: nenhuma informação vai para servidor. Fica tudo no telefone da pessoa, sem conta, sem anúncio e sem rastreador.</p>
+    <h1>C-Lembre — lembretes de medicação com privacidade</h1>
+    <p class="demo-lead">O C-Lembre é um <strong>aplicativo Android de lembrete de remédio, vitamina, água e hábito</strong>, interface simples, inclusive para pessoas com pouca familiaridade com o celular, e arquitetura voltada à privacidade. O funcionamento é integralmente <strong>100% off-line</strong>: nenhuma informação é enviada a servidor e os dados permanecem no aparelho, sem conta, anúncios ou rastreadores.</p>
 
     <!-- === 3. VÍDEO DE DEMONSTRAÇÃO ===
-         O vídeo só carrega de verdade quando a pessoa aperta o
+         O vídeo só é carregado quando a pessoa aciona o
          play (preload="metadata" = carrega só as informações
          básicas antes). É o vídeo que o próprio Valdan fez do
          aplicativo dele. -->
     <section class="demo-video">
       <h2>Demonstração em vídeo</h2>
-      <p>Vídeo que eu mesmo fiz do C-Lembre funcionando: as telas de boas-vindas, a criação de um lembrete, o dia numa tela só, a resposta pela notificação, os ajustes e o modo escuro.</p>
+      <p>Demonstração do C-Lembre em funcionamento: telas de boas-vindas, criação de lembrete, visão diária consolidada, resposta pela notificação, ajustes e modo escuro.</p>
       <div class="video-block wide"><video controls playsinline preload="metadata" poster="assets/clipes/clembre-valdan-2026.svg" src="assets/clipes/clembre.mp4?v=20261227c"></video>
-        <p class="demo-meta">Vídeo do aplicativo, feito por mim · 56s · com som</p>
-        <p class="demo-note">É o aplicativo de verdade, do jeito que ele funciona no celular.</p>
+        <p class="demo-meta">Demonstração do aplicativo · 56 s · com áudio</p>
+        <p class="demo-note">Registro da aplicação em funcionamento no celular.</p>
       </div>
     </section>
 
@@ -84,20 +84,20 @@
          jargão desnecessário. -->
     <section class="demo-sec">
       <h2>Seus dados não saem do celular</h2>
-      <p>Dado de saúde é o mais sensível que existe. Por isso a arquitetura do C-Lembre mantém os dados somente no aparelho:</p>
+      <p>Dados de saúde são especialmente sensíveis. Por isso, a arquitetura do C-Lembre mantém os dados somente no aparelho:</p>
       <div class="feat-grid">
-        <div class="feat"><h3>Sem permissão de internet</h3><p>O aplicativo nem pede acesso à internet. Os dados ficam só no aparelho, em banco local (Room/SQLite).</p></div>
-        <div class="feat"><h3>Backup protegido por senha</h3><p>Quando a pessoa exporta o backup, ele vai criptografado (AES-256-GCM com PBKDF2) com a senha dela. Sem a senha, ninguém lê.</p></div>
-        <div class="feat"><h3>Tela bloqueada discreta</h3><p>Com o celular bloqueado, o aviso é genérico: não mostra nome de remédio nem dosagem para quem estiver olhando.</p></div>
-        <div class="feat"><h3>Sem cópia automática</h3><p>O backup automático do Android fica desligado para os dados do app. E o registro de falhas só sai do aparelho se a pessoa mandar exportar.</p></div>
-        <div class="feat"><h3>Leve por 90 dias, sempre</h3><p>Registro com mais de 90 dias é apagado sozinho, para o app continuar leve e não encher o celular. Antes de apagar, ele avisa — e quem quiser guardar o histórico exporta o relatório em PDF.</p></div>
+        <div class="feat"><h3>Sem permissão de internet</h3><p>A aplicação não solicita acesso à internet; os dados permanecem no aparelho, em banco de dados local (Room/SQLite).</p></div>
+        <div class="feat"><h3>Backup protegido por senha</h3><p>Na exportação, a cópia de segurança é criptografada (AES-256-GCM com PBKDF2) a partir da senha definida pelo usuário.</p></div>
+        <div class="feat"><h3>Tela bloqueada discreta</h3><p>Com o aparelho bloqueado, a notificação é genérica e não exibe medicamento nem dosagem.</p></div>
+        <div class="feat"><h3>Sem cópia automática</h3><p>A cópia automática do Android é desativada para os dados da aplicação, e registros de falhas somente são exportados mediante ação do usuário.</p></div>
+        <div class="feat"><h3>Retenção de registros por 90 dias</h3><p>Registros com mais de 90 dias são excluídos automaticamente, após aviso, para manter a aplicação leve. O histórico pode ser exportado em PDF antes da exclusão.</p></div>
       </div>
     </section>
 
     <section class="demo-sec">
-      <h2>Por dentro</h2>
-      <p>Alarme preciso para não atrasar a dose, dados organizados no aparelho e uma tela pensada para usar rápido. Serve para remédio, vitamina, água e qualquer hábito do dia a dia.</p>
-      <p><strong>Em breve na Google Play:</strong> o C-Lembre está sendo preparado para lançamento na loja oficial do Android.</p>
+      <h2>Arquitetura e funcionamento</h2>
+      <p>Alarmes programados para os horários das doses, dados organizados localmente e interface de uso rápido para medicamentos, vitaminas, água e hábitos.</p>
+      <p><strong>Em breve na Google Play:</strong> o C-Lembre está em preparação para publicação na loja oficial do Android.</p>
       <p class="stack">Kotlin · Jetpack Compose · Room · AlarmManager</p>
       <p>Política de privacidade pública: <a href="https://sites.google.com/view/clembre-privacidade" target="_blank" rel="noopener">sites.google.com/view/clembre-privacidade</a></p>
     </section>
@@ -105,7 +105,7 @@
     <!-- Chamada de serviço: quem viu a demonstração e quer algo
          parecido para o próprio negócio acha a porta aqui. -->
     <section class="demo-servico">
-      <h2>Quer algo assim para o seu negócio?</h2>
+      <h2>Precisa de uma solução semelhante?</h2>
       <p>Desenvolvimento de sites, automações, aplicativos e cortes de vídeo para pequenos negócios e criadores, com orçamento fechado.</p>
       <p><a class="btn btn-primary" href="servicos.html">Ver serviços</a> <a class="btn btn-whats" href="https://wa.me/5511987301655?text=Ol%C3%A1%2C%20Valdan%21%20Vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20gratuito." target="_blank" rel="noopener">WhatsApp</a></p>
     </section>
