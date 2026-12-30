@@ -72,13 +72,19 @@
   // simplesmente não faz nada — o e-mail continua visível
   // e clicável do mesmo jeito.
   var button = document.getElementById("copy-email");
-  if (button && navigator.clipboard) {
+  if (button) {
     button.addEventListener("click", function () {
-      navigator.clipboard.writeText("valdandaconceicao@gmail.com").then(function () {
-        var original = button.textContent;
-        button.textContent = "Copiado ✓";
-        setTimeout(function () { button.textContent = original; }, 2200);
-      });
+      var original = button.textContent;
+      function avisar(texto) {
+        button.textContent = texto;
+        setTimeout(function () { button.textContent = original; }, 2600);
+      }
+      // Sem clipboard (ou com erro), avisa em vez de ficar mudo:
+      // o e-mail continua visível para copiar na mão.
+      if (!navigator.clipboard) { avisar("Copie o e-mail acima"); return; }
+      navigator.clipboard.writeText("valdandaconceicao@gmail.com")
+        .then(function () { avisar("Copiado ✓"); })
+        .catch(function () { avisar("Não copiou: copie o e-mail acima"); });
     });
   }
 
@@ -108,13 +114,26 @@
     capa.innerHTML = '<img alt="" decoding="async"><span class="carrossel-capa-play" aria-hidden="true">&#9654;</span>';
     if (tela) tela.appendChild(capa);
     var capaImg = capa.querySelector("img");
+    // Aviso de estado do vídeo (30/12/2026): carregando e erro
+    // aparecem escritos, em vez de tela preta ou capa eterna.
+    var aviso = document.createElement("p");
+    aviso.className = "carrossel-aviso";
+    aviso.setAttribute("role", "status");
+    aviso.hidden = true;
+    if (tela) tela.appendChild(aviso);
+    function mostrarAviso(texto) { aviso.textContent = texto; aviso.hidden = !texto; }
     capa.addEventListener("click", function () {
       var video = videos[atual];
       preparar(video);
       video.dataset.iniciado = "1";
       capa.hidden = true;
+      mostrarAviso("Carregando o vídeo…");
       var promessa = video.play();
-      if (promessa && promessa.catch) promessa.catch(function () { capa.hidden = false; });
+      if (promessa && promessa.catch) promessa.catch(function () {
+        capa.hidden = false;
+        delete video.dataset.iniciado;
+        mostrarAviso("Não foi possível tocar agora. Toque no play para tentar de novo.");
+      });
     });
 
     function preparar(video) {
@@ -151,6 +170,7 @@
       // Não carrega nem toca sozinho: mostra a capa-prévia e
       // quem decide assistir é a pessoa, clicando no play.
       if (capaImg) capaImg.src = videos[atual].getAttribute("poster") || "";
+      mostrarAviso("");
       capa.setAttribute("aria-label", "Assistir: " + (videos[atual].dataset.legenda || "vídeo"));
       capa.hidden = !!videos[atual].dataset.iniciado;
       ajustarPalco(videos[atual]);
@@ -159,6 +179,16 @@
       // Terminou: avança para a capa do próximo, sem tocar.
       v.addEventListener("ended", function () { delete v.dataset.iniciado; mostrar(i + 1); });
       v.addEventListener("play", function () { v.dataset.iniciado = "1"; if (i === atual) capa.hidden = true; });
+      // Tocando de verdade: o aviso de carregando sai.
+      v.addEventListener("playing", function () { if (i === atual) mostrarAviso(""); });
+      v.addEventListener("waiting", function () { if (i === atual && v.dataset.iniciado) mostrarAviso("Carregando o vídeo…"); });
+      // Erro de rede/arquivo: volta a capa e explica, sem travar.
+      v.addEventListener("error", function () {
+        if (i !== atual) return;
+        delete v.dataset.iniciado;
+        capa.hidden = false;
+        mostrarAviso("Este vídeo não carregou. Confira a conexão e toque no play para tentar de novo.");
+      }, true);
     });
     raiz.querySelector("[data-anterior]").addEventListener("click", function () { mostrar(atual - 1); });
     raiz.querySelector("[data-proximo]").addEventListener("click", function () { mostrar(atual + 1); });
@@ -311,4 +341,31 @@
       el.addEventListener("mouseleave", function () { el.style.transform = ""; });
     });
   }
+})();
+
+/* === WHATSAPP FLUTUANTE SEM DISPUTA (30/12/2026) ===
+   1 ação principal por tela: o flutuante só aparece depois
+   que o hero sai da tela e some na faixa de contato (onde já
+   há botões). Nas páginas de projeto, sem hero, aparece após
+   rolar um pouco. Sem este script, ele fica oculto pelo CSS
+   e os botões do hero/contato seguem valendo. */
+(function () {
+  "use strict";
+  var flutuante = document.querySelector(".whatsapp-flutuante");
+  if (!flutuante) return;
+  var hero = document.querySelector(".hero");
+  var contato = document.querySelector(".contact");
+  var heroVisivel = !!hero, contatoVisivel = false, rolou = false;
+  function pintar() {
+    var mostrar = hero ? !heroVisivel : rolou;
+    flutuante.classList.toggle("visivel", mostrar && !contatoVisivel);
+  }
+  if ("IntersectionObserver" in window) {
+    if (hero) new IntersectionObserver(function (es) { heroVisivel = es[0].isIntersecting; pintar(); }).observe(hero);
+    if (contato) new IntersectionObserver(function (es) { contatoVisivel = es[0].isIntersecting; pintar(); }).observe(contato);
+  }
+  if (!hero) {
+    window.addEventListener("scroll", function () { rolou = window.scrollY > 400; pintar(); }, { passive: true });
+  }
+  pintar();
 })();

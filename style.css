@@ -52,7 +52,7 @@
   --ink-faint: #6e6e73;
   --teal: #1d4a52;
   --teal-deep: #14333a;
-  --copper: #bc6526;
+  --copper: #a3541d; /* cobre escurecido p/ AA: 5,11:1 no papel (antes 3,91:1) */
   --line: #e6dfd2;
   --shadow-soft: 0 18px 50px rgba(29, 74, 82, 0.10);
   --shadow-lift: 0 24px 60px rgba(29, 74, 82, 0.16);
@@ -243,8 +243,8 @@ h3 { font-size: 21px; font-weight: 600; }
 .btn-outline-light:hover { border-color: #fff; }
 /* Botão de WhatsApp: verde reconhecível, sem exagero,
    no mesmo formato dos outros botões do site. */
-.btn-whatsapp { background: #128c4b; color: #fff; box-shadow: 0 10px 26px rgba(18, 140, 75, 0.28); }
-.btn-whatsapp:hover { background: #0e733d; }
+.btn-whatsapp { background: #0e733d; /* verde AA: branco 5,93:1 (antes 4,30:1) */ color: #fff; box-shadow: 0 10px 26px rgba(18, 140, 75, 0.28); }
+.btn-whatsapp:hover { background: #0c6b38; }
 .btn-icone { vertical-align: -3px; margin-right: 8px; }
 
 /* === 4. ABERTURA ===
@@ -1297,9 +1297,7 @@ h3 { font-size: 21px; font-weight: 600; }
    vídeo da vez (variável --ar posta pelo script.js). */
 .topbar { background: rgba(250,247,241,.72); }
 .pillar, .project, .diploma, .cert, .confianca-item {
-  background: rgba(255,255,255,.66);
-  backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  background: var(--card); /* sólido: vidro em cartão sobre fundo liso é blur invisível (skill 6) */
 }
 .confianca-item { border-radius: var(--radius); padding: 22px; border: 1px solid rgba(29,29,31,.07); border-top: 2px solid var(--copper); }
 /* Fundo uniforme (Valdan, 26/12/2026): hero e seções sem
@@ -1310,9 +1308,7 @@ h3 { font-size: 21px; font-weight: 600; }
 .btn, .nav .nav-cta { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
 .nav a { padding: 10px 2px; }
 .trilho-seta-lateral, .carrossel-seta {
-  background: rgba(255,255,255,.82);
-  backdrop-filter: saturate(160%) blur(12px);
-  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  background: var(--card);
 }
 /* Palco do carrossel: proporção real do vídeo, centrado,
    sem tarja e sem amassar; altura limitada à tela. */
@@ -1409,7 +1405,7 @@ h3 { font-size: 21px; font-weight: 600; }
    espaço e desalinhava do centro. */
 .trilho { container-type: inline-size; }
 
-.carrossel-acoes{display:flex;gap:12px;justify-content:center;align-items:center;margin:6px 0 0;flex-wrap:wrap}.carrossel-som{font:inherit;font-weight:600;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid rgba(20,51,58,.25);background:rgba(255,255,255,.55);backdrop-filter:blur(12px);cursor:pointer}.carrossel-github{font-weight:600}
+.carrossel-acoes{display:flex;gap:12px;justify-content:center;align-items:center;margin:6px 0 0;flex-wrap:wrap}.carrossel-som{font:inherit;font-weight:600;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid rgba(20,51,58,.25);background:var(--card);cursor:pointer}.carrossel-github{font-weight:600}
 
 /* === 21. NAVEGAÇÃO DAS PÁGINAS DE PROJETO (Valdan, 26/12/2026) ===
    Defeito no celular: logo, "Voltar ao portfólio" e "Serviços"
@@ -1421,9 +1417,7 @@ h3 { font-size: 21px; font-weight: 600; }
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 44px; padding: 10px 18px; margin: 0 10px 30px 0;
   border: 1px solid rgba(20,51,58,.18); border-radius: 999px;
-  background: rgba(255,255,255,.55);
-  backdrop-filter: saturate(170%) blur(14px);
-  -webkit-backdrop-filter: saturate(170%) blur(14px);
+  background: var(--card);
   box-shadow: 0 8px 22px rgba(29,29,31,.06);
   font-size: 15px; line-height: 1; white-space: nowrap;
   transition: transform .2s ease, background .2s ease, border-color .2s ease;
@@ -1565,10 +1559,87 @@ h3 { font-size: 21px; font-weight: 600; }
 }
 
 /* Ícone de WhatsApp flutuante: acompanha a rolagem, sem cobrir o conteúdo. */
-.whatsapp-flutuante { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #128c4b; color: #fff; box-shadow: 0 10px 26px rgba(18, 140, 75, 0.35); text-decoration: none; }
-.whatsapp-flutuante:hover { background: #0e733d; }
+.whatsapp-flutuante { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #0e733d; color: #fff; box-shadow: 0 10px 26px rgba(14, 115, 61, 0.35); text-decoration: none; }
+.whatsapp-flutuante:hover { background: #0c6b38; }
 .whatsapp-flutuante:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 @media print { .whatsapp-flutuante { display: none; } }
 
 /* Respiro final: o WhatsApp flutuante não cobre o fim da página. */
 body { padding-bottom: 96px; }
+
+/* === 25. AUDITORIA ANTI-SLOP (30/12/2026) ===
+   Correções da skill design-anti-slop-hallmark, sem redesenho:
+   1 ação principal por tela, alvos de toque de 44px, topo que
+   cabe em 360px e estados de carregando/erro do vídeo.
+   Contraste e vidro foram corrigidos nas regras originais. */
+
+/* 1 ação principal por tela: no hero, só "Peça seu orçamento"
+   é botão cheio. O WhatsApp do hero vira botão vazado
+   (secundário) e o "Contato" do topo vira link comum, sem
+   pílula disputando com a ação principal. */
+.hero-actions .btn-whatsapp {
+  background: transparent;
+  color: #0e733d; /* 5,93:1 sobre o papel */
+  border-color: rgba(14, 115, 61, 0.45);
+  box-shadow: none;
+}
+.hero-actions .btn-whatsapp:hover { background: #0e733d; color: #fff; }
+.nav .nav-cta { background: transparent; color: var(--teal); padding: 10px 6px; }
+.nav .nav-cta:hover { background: transparent; color: var(--teal-deep); transform: none; text-decoration: underline; }
+
+/* Flutuante só depois do hero (o script liga a classe
+   .visivel) e some na faixa de contato, onde já há botões.
+   Sem JavaScript ele não aparece: o WhatsApp do hero e do
+   contato continuam lá, ninguém fica sem caminho. */
+.whatsapp-flutuante {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity .25s ease, transform .25s ease, visibility .25s;
+}
+.whatsapp-flutuante.visivel { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+@media (prefers-reduced-motion: reduce) { .whatsapp-flutuante { transition: none; transform: none; } }
+
+/* Alvos de toque de pelo menos 44px: menu, idiomas, contato,
+   rodapé, links de projeto e bolinhas do carrossel. */
+.nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.nav .idiomas { display: inline-flex; align-items: center; }
+.nav .idiomas a, .nav .idiomas strong {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px;
+}
+.contact-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px; }
+.footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 4px; }
+.project-link { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 2px; }
+.skip-link { min-height: 44px; }
+.carrossel-ponto { width: 44px; height: 44px; flex: 0 0 auto; }
+.carrossel-pontos { gap: 0; }
+@media (max-width: 600px) { .carrossel-pontos { max-width: 100%; } }
+
+/* Foco visível também na faixa escura do contato: o cobre
+   novo sobre o teal profundo fica abaixo de 3:1, então lá o
+   contorno usa o tom claro já usado no eyebrow do contato. */
+.contact :focus-visible { outline-color: #e8b98a; }
+
+/* Topo em 360px: marca (só o símbolo) + idiomas com alvo de
+   44px + Contato não cabem com o nome escrito. O nome sai da
+   vista (continua para leitor de tela) e os respiros encolhem:
+   27 + 3x44 + ~70 + respiros fica abaixo de 360px. */
+@media (max-width: 640px) {
+  .topbar-inner { padding: 8px 16px; gap: 8px; }
+  .nav { gap: 4px; }
+  .brand-nome {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+}
+
+/* Estados do vídeo: carregando (aviso sobre a capa, sem tela
+   preta muda) e erro (mensagem com caminho de volta). O
+   script cria o aviso; aqui só o visual dele. */
+.carrossel-aviso {
+  position: absolute; inset: auto 12px 12px 12px; z-index: 4;
+  margin: 0; padding: 10px 14px; border-radius: 12px;
+  background: rgba(20, 51, 58, 0.92); color: #fff;
+  font-size: 14.5px; font-weight: 600; line-height: 1.4; text-align: center;
+}
+.carrossel-aviso[hidden] { display: none; }
