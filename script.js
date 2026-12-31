@@ -33,35 +33,27 @@
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  // === 3. REVELAR AS SEÇÕES AO ROLAR ===
-  // Cada bloco com a classe "reveal" começa escondido e aparece
-  // quando entra na tela. IntersectionObserver é o "vigia" do
-  // navegador: ele avisa quando um elemento aparece na tela,
-  // sem precisar ficar conferindo a rolagem na mão.
-  //
-  // Respeito a quem prefere menos movimento: se a pessoa ligou
-  // "reduzir movimento" no aparelho (prefers-reduced-motion),
-  // tudo aparece direto, sem animação.
-  var targets = document.querySelectorAll(".reveal");
+  // === 3. MOVIMENTO DE ENTRADA AO ROLAR ===
+  // Observe apenas o título de cada seção e o retrato, não os
+  // botões nem o conteúdo inteiro. Tudo está sempre visível.
+  // O movimento ocorre uma vez; sem JS ou com movimento
+  // reduzido, a página permanece exatamente na posição natural.
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if ("IntersectionObserver" in window && !reduceMotion) {
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
+          entry.target.classList.add("section-arrived");
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
-    targets.forEach(function (el) { observer.observe(el); });
-    // Rede de segurança: se algo falhar, depois de 2,5 segundos
-    // tudo aparece de qualquer jeito. Conteúdo escondido para
-    // sempre seria pior do que perder o efeito.
-    setTimeout(function () {
-      targets.forEach(function (el) { el.classList.add("visible"); });
-    }, 2500);
-  } else {
-    targets.forEach(function (el) { el.classList.add("visible"); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll("main > section:not(.hero)").forEach(function (section) {
+      var heading = section.querySelector("h2");
+      if (heading && heading.getBoundingClientRect().top >= window.innerHeight) observer.observe(heading);
+    });
+    var portrait = document.querySelector(".about-portrait img");
+    if (portrait && portrait.getBoundingClientRect().top >= window.innerHeight) observer.observe(portrait);
   }
 
   // === 4. BOTÃO "COPIAR E-MAIL" ===
