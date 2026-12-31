@@ -36,10 +36,10 @@
        da página para outros sites. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>AppHotel — simulador de reservas em C# e .NET MAUI | Valdan Conceição França</title>
-  <meta name="description" content="AppHotel: simulador de reservas de hospedagem em C# com .NET MAUI. Valida datas e capacidade, calcula as diárias e aplica desconto em estadias longas, com a mesma base de código para celular e computador.">
-  <meta property="og:title" content="AppHotel — simulador de reservas em C# e .NET MAUI">
-  <meta property="og:description" content="Aplicativo multiplataforma que simula uma reserva de hospedagem: valida datas, suíte e hóspedes, calcula o total e aplica desconto de 10% em estadias de 10 diárias ou mais.">
+  <title>AppHotel: simulador de reservas | Valdan França</title>
+  <meta name="description" content="Simulador de reserva de hotel em C# e .NET MAUI: datas, suítes, hóspedes e cálculo de diárias. Veja a aplicação em funcionamento.">
+  <meta property="og:title" content="AppHotel: simulador de reservas | Valdan França">
+  <meta property="og:description" content="Simulador de reserva de hotel em C# e .NET MAUI: datas, suítes, hóspedes e cálculo de diárias. Veja a aplicação em funcionamento.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://valdandaconceicao-boop.github.io/apphotel.html">
   <meta property="og:image" content="https://valdandaconceicao-boop.github.io/assets/poster-apphotel.jpg">
@@ -51,7 +51,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20261231">
   <link rel="canonical" href="https://valdandaconceicao-boop.github.io/apphotel.html">
 </head>
 <body>
@@ -63,7 +63,7 @@
     <a class="demo-back" href="index.html#projetos">← Voltar ao portfólio</a>
     <a class="demo-back demo-back-servicos" href="servicos.html">Serviços →</a>
     <h1>AppHotel — cálculo de reservas com validações</h1>
-    <p class="demo-lead">O AppHotel é um <strong>simulador de reserva de hospedagem</strong> em <strong>C# com .NET MAUI</strong>. O usuário seleciona datas, suíte e número de hóspedes. A aplicação valida os dados, calcula as diárias e apresenta o total, com desconto automático em estadias longas. A mesma base de código é executada no celular e no computador.</p>
+    <p class="demo-lead">O AppHotel é um <strong>simulador acadêmico de reserva de hospedagem</strong> em <strong>C# com .NET MAUI</strong>. O usuário seleciona datas, suíte e número de hóspedes. A aplicação valida os dados, calcula as diárias e apresenta o total, com desconto automático em estadias longas. A mesma base de código é executada no celular e no computador.</p>
 
     <!-- === 3. VÍDEO DE DEMONSTRAÇÃO ===
          O vídeo só é carregado quando a pessoa aciona o
@@ -73,7 +73,7 @@
     <section class="demo-video">
       <h2>Demonstração em vídeo</h2>
       <p>Simulação fiel à aplicação, em interface de celular e com dados fictícios: seleção das datas de entrada e saída, suíte Luxo, validação de capacidade, resumo com desconto de 10% e confirmação da reserva.</p>
-      <div class="video-block"><video controls playsinline preload="metadata" poster="assets/poster-apphotel.jpg" src="assets/apphotel-demo-narrado.mp4"></video>
+      <div class="video-block"><video controls playsinline preload="none" poster="assets/poster-apphotel.jpg" src="assets/apphotel-demo-narrado.mp4"></video>
         <p class="demo-meta">Simulação do aplicativo · dados fictícios · 1 min 16 s · com narração</p>
         <p class="demo-note">A simulação reproduz as telas, as cores, os textos e as regras do aplicativo real (tema escuro, formulário "Dados da Hospedagem" e cartão "Resumo da Reserva"). Nenhum dado real foi usado.</p>
       </div>
@@ -96,7 +96,7 @@
     <section class="demo-sec">
       <h2>Arquitetura e funcionamento</h2>
       <p>O projeto é organizado em orientação a objetos: <strong>Suíte</strong>, <strong>Hóspede</strong> e <strong>Reserva</strong> são classes separadas; a classe Reserva concentra o cálculo de noites e do valor total com desconto. A navegação entre simulação e confirmação utiliza as rotas do MAUI Shell, e a interface é responsiva: disposição lado a lado no computador e empilhada, com rolagem, no celular.</p>
-      <p>Limitação da versão atual: o AppHotel é um simulador; calcula e confirma a reserva em tela, mas ainda não persiste os dados em banco de dados. As etapas seguintes, registradas no repositório, incluem armazenamento local, obtenção de preços de uma fonte de dados e organização do código segundo o padrão MVVM.</p>
+      <p>Limitação da versão atual: o AppHotel é um simulador; calcula e confirma a reserva em tela, mas não realiza reservas reais nem persiste os dados em banco de dados. As etapas seguintes, registradas no repositório, incluem armazenamento local, obtenção de preços de uma fonte de dados e organização do código segundo o padrão MVVM.</p>
       <p class="stack">C# · .NET MAUI · .NET 9 · MAUI Shell</p>
       <p>Código-fonte: <a href="https://github.com/valdandaconceicao-boop/Agenda14_AppHotel" target="_blank" rel="noopener">github.com/valdandaconceicao-boop/Agenda14_AppHotel</a></p>
     </section>
