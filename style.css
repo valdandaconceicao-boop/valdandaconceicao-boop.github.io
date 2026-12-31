@@ -692,14 +692,13 @@ h3 { font-size: 21px; font-weight: 600; }
    As seções aparecem suavemente conforme a pessoa rola a
    página. Só funciona com JavaScript ativo (classe .js): sem
    JS, tudo aparece direto — ninguém fica sem ver o conteúdo. */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+/* A entrada realça títulos sem esconder conteúdo ou atrasar cliques. */
+@keyframes section-arrive {
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
 }
-.js .reveal.visible {
-  opacity: 1;
-  transform: none;
+@media (prefers-reduced-motion: no-preference) {
+  .section-arrived { animation: section-arrive 240ms ease-out; }
 }
 
 /* === 14. PÁGINAS DE DEMONSTRAÇÃO ===
@@ -924,7 +923,7 @@ h3 { font-size: 21px; font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .section-arrived { animation: none; }
   .btn, .pillar, .project, .servico, .bench-case, .t-card, .cert, .diploma { transition: none; }
 }
 
@@ -939,7 +938,7 @@ h3 { font-size: 21px; font-weight: 600; }
 @media print {
   .topbar, .hero-actions, .contact-actions, .skip-link { display: none; }
   body { background: #fff; }
-  .js .reveal { opacity: 1; transform: none; }
+  .section-arrived { animation: none; }
 }
 
 /* ============================================================
@@ -2140,4 +2139,38 @@ p, li { overflow-wrap: break-word; }
   .contact .contact-actions { grid-template-columns: 1fr; gap: 8px; }
   .contact .contact-actions > a { grid-column: 1; }
   .contact .contact-links { justify-content: flex-start; }
+}
+
+/* === 28. RITMO E RESPIRO VISUAL — 31/12/2026 ===
+   Só a barra superior recebe vidro fosco. O fundo opaco
+   continua valendo em navegadores sem suporte ao desfoque. */
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  .topbar {
+    background: rgba(250, 247, 241, .86);
+    backdrop-filter: blur(12px) saturate(115%);
+    -webkit-backdrop-filter: blur(12px) saturate(115%);
+  }
+  /* Mantém também o cobre do nome legível sobre fundo escuro. */
+  .topbar .brand-nome span { color: #884415; }
+}
+@media print {
+  .section-arrived { animation: none; }
+}
+
+/* O texto usa a coluna maior; o retrato ocupa a coluna
+   direita inteira, sem distorção, e fica central no celular. */
+.portfolio-about {
+  grid-template-columns: minmax(0, .64fr) minmax(0, .36fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+.about-copy p { max-width: 70ch; }
+.about-portrait {
+  width: 100%; max-width: none; justify-self: end;
+}
+.about-portrait img { width: 100%; height: auto; max-width: none; }
+.about-portrait figcaption { text-align: center; }
+@media (max-width: 768px) {
+  .portfolio-about { grid-template-columns: 1fr; gap: 24px; }
+  .about-portrait { width: min(100%, 300px); justify-self: center; }
 }
