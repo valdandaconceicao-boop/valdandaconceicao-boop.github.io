@@ -36,10 +36,10 @@
        da página para outros sites. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Clipador ao Vivo — cortes automáticos com prova na tela | Valdan Conceição França</title>
-  <meta name="description" content="Clipador ao Vivo: aplicação que transforma transmissões longas em cortes curtos: transcreve o conteúdo, identifica os momentos relevantes, edita em formato vertical com legendas sincronizadas e exibe as evidências dos fatos, com a fonte.">
-  <meta property="og:title" content="Clipador ao Vivo — de transmissões longas a cortes prontos para publicação">
-  <meta property="og:description" content="Sistema de cortes automáticos com IA aplicada: transcreve integralmente a transmissão, identifica os momentos relevantes, edita em formato vertical com legendas sincronizadas e exibe as evidências dos fatos citados, com a fonte.">
+  <title>Clipador ao Vivo: cortes automáticos | Valdan França</title>
+  <meta name="description" content="Veja a ferramenta que identifica trechos de transmissões longas, transcreve a fala e produz cortes verticais com legendas sincronizadas.">
+  <meta property="og:title" content="Clipador ao Vivo: cortes automáticos | Valdan França">
+  <meta property="og:description" content="Veja a ferramenta que identifica trechos de transmissões longas, transcreve a fala e produz cortes verticais com legendas sincronizadas.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://valdandaconceicao-boop.github.io/clipador.html">
   <meta property="og:image" content="https://valdandaconceicao-boop.github.io/assets/poster-clipador.jpg">
@@ -51,7 +51,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20261231">
   <link rel="canonical" href="https://valdandaconceicao-boop.github.io/clipador.html">
 </head>
 <body>
@@ -73,7 +73,7 @@
     <section class="demo-video">
       <h2>Demonstração em vídeo</h2>
       <p>Comparação com material real: transmissão do RedCast com duração de 3 h 21 min, processamento do sistema (transcrição, seleção e edição) e trechos dos cortes gerados, com enquadramento no rosto, legendas sincronizadas, cartões de evidência com fonte e selo de opinião.</p>
-      <div class="video-block"><video controls playsinline preload="metadata" poster="assets/poster-clipador.jpg" src="assets/clipador-demo-narrado.mp4"></video>
+      <div class="video-block"><video controls playsinline preload="none" poster="assets/poster-clipador.jpg" src="assets/clipador-demo-narrado.mp4"></video>
         <p class="demo-meta">Demonstração com material real · 1 min 25 s · com narração</p>
         <p class="demo-note">Todos os trechos provêm de cortes gerados pelo sistema a partir da transmissão “RESENHA: POLÊMICAS DE FIM DE ANO”, do RedCast, com crédito da fonte visível, como nas versões originais.</p>
       </div>
@@ -97,7 +97,8 @@
 
     <section class="demo-sec">
       <h2>O que a demonstração mostra</h2>
-      <p>Os cartões exibidos correspondem aos cortes gerados: “R$ 500 mil para cada jogadora da Copa de 1995” (Agência Câmara), “Estádio não foi de graça: dívida de ~R$ 640 mi com a Caixa” (Meu Timão) e “Pílula aprovada nos EUA em 1960; no Brasil, em 1962” (SciELO). Quando a fonte impede a captura de tela, utiliza-se citação literal, com fonte e data, sem reprodução fabricada.</p>
+      <p>Os cartões exibidos correspondem aos cortes gerados: “R$ 500 mil para cada jogadora da Copa de 1995” (Agência Câmara; registro da aprovação do projeto em 3/12/2026), “Estádio não foi de graça: dívida de ~R$ 640 mi com a Caixa” (Meu Timão) e “Pílula aprovada nos EUA em 1960; no Brasil, em 1962” (SciELO). Quando a fonte impede a captura de tela, utiliza-se citação literal, com fonte e data, sem reprodução fabricada.</p>
+      <p class="prova-servico"><strong>Atualização de 31/12/2026:</strong> a Lei 15.606/2026, publicada em 29/12, autorizou prêmio de R$ 500 mil por atleta da seleção feminina de 1995, condicionado à disponibilidade orçamentária. O registro histórico do vídeo não prova que o pagamento ocorreu. <a href="https://www.camara.leg.br/noticias/1333311-lei-concede-premio-de-r-500-mil-a-jogadoras-da-selecao-feminina-de-futebol-da-copa-de-1995" target="_blank" rel="noopener noreferrer">Leia a atualização da Câmara dos Deputados.</a></p>
       <p>Limitações atuais: a detecção utiliza áudio e fala, sem considerar o chat ao vivo na pontuação; as legendas passam por revisão antes da publicação; e o corte em tempo real constitui etapa posterior de desenvolvimento.</p>
       <p class="stack">Python · faster-whisper · yt-dlp · OpenCV (YuNet) · FFmpeg</p>
       <p>Crédito dos trechos: RedCast — Resenha: Polêmicas de Fim de Ano. Fontes dos cartões: Agência Câmara, Meu Timão e Ciência &amp; Saúde Coletiva (SciELO), citadas na tela de cada corte.</p>

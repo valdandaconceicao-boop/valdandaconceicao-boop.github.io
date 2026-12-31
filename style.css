@@ -1643,3 +1643,131 @@ body { padding-bottom: 96px; }
   font-size: 14.5px; font-weight: 600; line-height: 1.4; text-align: center;
 }
 .carrossel-aviso[hidden] { display: none; }
+
+/* === 26. PORTFÓLIO ORIENTADO AO CLIENTE (31/12/2026) ===
+   Identidade e fundo aprovados permanecem. A prova aparece antes
+   da lista de serviços: cartões estáveis, imagens de demonstração
+   existentes e texto claro. Nenhum vídeo novo ou efeito pesado. */
+.portfolio-hero { max-width: 1080px; padding: 64px 24px 40px; }
+.portfolio-hero h1 { font-size: clamp(38px, 6vw, 72px); line-height: 1.08; }
+.portfolio-hero h1 span { color: var(--teal); }
+.portfolio-hero .hero-sub { max-width: 720px; font-size: clamp(17px, 2vw, 20px); line-height: 1.6; }
+.portfolio-hero .hero-actions { margin-top: 28px; }
+.portfolio-hero .contato-ajuda a { color: var(--teal); text-underline-offset: 3px; }
+.hero-trust {
+  list-style: none; margin: 32px auto 0; padding: 20px 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+  border-block: 1px solid var(--line); max-width: 940px; text-align: left;
+}
+.hero-trust li { padding-inline: 20px; }
+.hero-trust li + li { border-left: 1px solid var(--line); }
+.hero-trust strong { color: var(--teal-deep); display: block; font-size: 15px; }
+.hero-trust span { color: var(--ink-soft); display: block; font-size: 14px; line-height: 1.45; }
+.portfolio-projects { padding-top: 20px; }
+.portfolio-projects .section-head, .portfolio-offer .section-head { margin-bottom: 28px; }
+.project-featured { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
+.project-featured .case-feature { padding: 0; overflow: hidden; border-radius: 18px; }
+.case-media {
+  display: block; aspect-ratio: 16 / 10; background: var(--teal-deep);
+  border-bottom: 1px solid var(--line); overflow: hidden; text-decoration: none;
+}
+.case-media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.case-media:focus-visible { outline-offset: -4px; outline-color: #e8b98a; }
+.case-content { padding: 22px 22px 18px; display: flex; flex-direction: column; flex: 1; }
+.project .case-label { font-family: var(--mono); margin: 0 0 10px; letter-spacing: .035em; color: var(--copper); font-size: 12px; line-height: 1.45; }
+.project .case-headline { color: var(--teal-deep); font-weight: 600; margin-bottom: 8px; font-size: 16px; }
+.project-featured .project-links { margin-top: 12px; }
+.project-featured .project-link:first-child { text-decoration: underline; text-underline-offset: 4px; }
+.more-projects { margin-top: 22px; border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; }
+.more-projects > summary { min-height: 44px; display: list-item; align-content: center; cursor: pointer; color: var(--teal); font-weight: 600; padding: 6px 12px; }
+.more-projects[open] > summary { margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.projects-secondary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.projects-secondary .project { padding: 22px; }
+.portfolio-offer { padding-top: 24px; }
+.offer-list { border-top: 1px solid var(--line); }
+.offer-row {
+  display: grid; grid-template-columns: 40px minmax(0, 1.5fr) minmax(0, .9fr) auto;
+  gap: 16px; align-items: center; border-bottom: 1px solid var(--line); padding: 24px 8px;
+}
+.offer-number { font-family: var(--mono); color: var(--copper); font-size: 14px; }
+.offer-row h3 { margin-bottom: 6px; }
+.offer-row h3 a { color: var(--teal-deep); text-decoration: none; }
+.offer-row h3 a:hover { text-decoration: underline; }
+.offer-row p { font-size: 15px; line-height: 1.5; margin: 0; color: var(--ink-soft); }
+.offer-row .offer-delivery { color: var(--teal); font-weight: 500; }
+.offer-link { display: inline-flex; min-height: 44px; gap: 8px; align-items: center; color: var(--teal); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.section-foot { text-align: center; margin: 24px auto 0; }
+.section-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--teal); text-underline-offset: 4px; font-weight: 600; }
+.processo-kicker { text-align: center; }
+.portfolio-about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); align-items: center; gap: 48px; max-width: 900px; }
+.about-copy p:not(.eyebrow) { color: var(--ink-soft); max-width: 65ch; }
+.about-copy .section-foot { text-align: left; }
+.about-portrait { margin: 0; }
+.about-portrait img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 18px; }
+.about-portrait figcaption { font-size: 12.5px; color: var(--ink-faint); margin-top: 8px; text-align: center; }
+.service-fit { max-width: 720px; margin: 0 auto 40px; border: 1px solid var(--line); border-left: 3px solid var(--copper); background: var(--card); padding: 24px 28px; border-radius: 12px; }
+.service-fit .eyebrow { margin-bottom: 10px; }
+.service-fit p:not(.eyebrow) { color: var(--ink-soft); margin: 12px 0; }
+@media (max-width: 900px) {
+  .project-featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-featured .case-feature:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+  .project-featured .case-feature:first-child .case-media { aspect-ratio: auto; }
+  .nav a[href="#servicos"], .nav a[href="#projetos"] { display: inline-flex; }
+  .offer-row { grid-template-columns: 36px minmax(0, 1fr) auto; }
+  .offer-delivery { grid-column: 2; grid-row: 2; }
+  .offer-link { grid-column: 3; grid-row: 1; }
+}
+@media (max-width: 640px) {
+  .portfolio-hero { padding: 32px 20px 20px; }
+  .portfolio-hero .eyebrow { line-height: 1.6; font-size: 11px; letter-spacing: .1em; }
+  .portfolio-hero h1 br { display: none; }
+  .portfolio-hero h1 { font-size: clamp(36px, 9.4vw, 48px); }
+  .portfolio-hero .hero-actions { gap: 10px; display: grid; }
+  .portfolio-hero .hero-actions .btn { white-space: normal; text-align: center; }
+  .hero-trust { margin-top: 20px; padding-block: 8px; grid-template-columns: 1fr; gap: 0; }
+  .hero-trust li { padding: 8px 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; }
+  .hero-trust li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .hero-trust strong, .hero-trust span { font-size: 13px; }
+  .portfolio-projects { padding-top: 20px; }
+  .project-featured, .projects-secondary { grid-template-columns: 1fr; }
+  .project-featured .case-feature:first-child { grid-column: auto; display: flex; }
+  .project-featured .case-feature:first-child .case-media { aspect-ratio: 16 / 10; }
+  .case-content { padding: 18px; }
+  .more-projects { padding-inline: 8px; }
+  .offer-row { grid-template-columns: 28px minmax(0, 1fr); padding: 18px 0; gap: 8px 12px; }
+  .offer-link { grid-column: 2; grid-row: auto; }
+  .portfolio-about { grid-template-columns: 1fr; gap: 18px; }
+  .about-portrait { max-width: 210px; margin: 0 auto; }
+  .service-fit { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-feature, .offer-link { transition: none; }
+}
+/* Leitura e ação já na primeira tela, inclusive sem fonte remota. */
+.portfolio-hero { padding-top: 48px; padding-bottom: 20px; }
+.portfolio-hero > p.hero-sub { font-size: clamp(17px, 1.6vw, 19px); line-height: 1.55; margin-top: 20px; }
+.portfolio-hero > p.contato-ajuda, .pagina-hero > p.contato-ajuda { font-size: 14px; line-height: 1.5; margin-top: 16px; }
+.hero-trust { margin-top: 24px; padding-block: 16px; }
+@media (max-width: 640px) {
+  .portfolio-hero { padding-top: 28px; }
+  .portfolio-hero > p.hero-sub { font-size: 17px; line-height: 1.55; }
+  .pagina-hero h1 br { display: none; }
+  .pagina-hero > p:not(.eyebrow):not(.hero-actions):not(.contato-ajuda) { font-size: 17px; line-height: 1.55; }
+  .hero-trust { margin-top: 16px; padding-block: 8px; }
+}
+.hero.servicos-hero > p.contato-ajuda { font-size: 14px; line-height: 1.5; }
+.project-featured .case-feature:hover { transform: none; border-color: var(--teal); }
+.case-dual { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 8px; }
+.case-dual img { width: auto; max-width: 48%; height: 100%; object-fit: contain; }
+@media (max-width: 640px) {
+  /* O menu Contato está sempre visível no celular. Não sobreponha
+     um segundo botão flutuante ao texto ou aos controles. */
+  .whatsapp-flutuante { display: none; }
+}
+.services-overview-hero { max-width: 1040px; }
+.services-overview-hero h1 { font-size: clamp(40px, 5.7vw, 68px); line-height: 1.08; }
+.pagina-hero .contato-ajuda a { color: var(--teal); text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .services-overview-hero h1 { font-size: clamp(36px, 9.4vw, 48px); }
+  .services-overview-hero h1 br { display: none; }
+}

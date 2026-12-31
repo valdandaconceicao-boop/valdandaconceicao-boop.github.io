@@ -130,6 +130,7 @@
       mostrarAviso("Carregando o vídeo…");
       var promessa = video.play();
       if (promessa && promessa.catch) promessa.catch(function () {
+        if (video !== videos[atual]) return;
         capa.hidden = false;
         delete video.dataset.iniciado;
         mostrarAviso("Não foi possível tocar agora. Toque no play para tentar de novo.");
@@ -138,9 +139,12 @@
 
     function preparar(video) {
       // Carrega só o vídeo escolhido; os demais ficam na capa.
-      if (!video.src && video.dataset.src) {
+      if (!video.getAttribute("src") && video.dataset.src) {
         video.src = video.dataset.src;
         video.preload = "metadata";
+        video.load();
+      } else if (video.error) {
+        // Se a conexão voltou, o botão permite tentar o carregamento outra vez.
         video.load();
       }
     }
@@ -169,7 +173,11 @@
       if (gh) { var url = videos[atual].dataset.github; gh.hidden = !url; if (url) gh.href = url; }
       // Não carrega nem toca sozinho: mostra a capa-prévia e
       // quem decide assistir é a pessoa, clicando no play.
-      if (capaImg) capaImg.src = videos[atual].getAttribute("poster") || "";
+      var poster = videos[atual].getAttribute("poster") || videos[atual].dataset.poster || "";
+      if (poster) {
+        videos[atual].setAttribute("poster", poster);
+        if (capaImg) capaImg.src = poster;
+      }
       mostrarAviso("");
       capa.setAttribute("aria-label", "Assistir: " + (videos[atual].dataset.legenda || "vídeo"));
       capa.hidden = !!videos[atual].dataset.iniciado;
@@ -208,7 +216,7 @@
 (function () {
   "use strict";
   var reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll(".projects, .diplomas").forEach(function (trilho) {
+  document.querySelectorAll(".projects:not([data-static-list]), .diplomas:not([data-static-list])").forEach(function (trilho) {
     var cartoes = Array.prototype.slice.call(trilho.children);
     if (cartoes.length < 2) return;
     trilho.classList.add("trilho");
@@ -323,14 +331,14 @@
   "use strict";
   var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduz || !("IntersectionObserver" in window)) return;
-  var alvos = document.querySelectorAll(".section > *, .pillar, .project, .diploma, .cert, .confianca-item");
+  var alvos = document.querySelectorAll(".section:not(.portfolio-projects):not(.portfolio-offer):not(.portfolio-about) > *, .pillar, .project:not(.case-feature):not([data-static-list] .project), .diploma, .cert, .confianca-item");
   alvos.forEach(function (el) { el.classList.add("revelar"); });
   var obs = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); } });
   }, { threshold: 0.12 });
   alvos.forEach(function (el) { obs.observe(el); });
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    document.querySelectorAll(".pillar, .project, .diploma, .cert").forEach(function (el) {
+    document.querySelectorAll(".pillar, .project:not([data-static-list] .project), .diploma, .cert").forEach(function (el) {
       el.classList.add("inclinar");
       el.addEventListener("mousemove", function (ev) {
         var r = el.getBoundingClientRect();
