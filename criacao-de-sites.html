@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261231">
+  <link rel="stylesheet" href="style.css?v=20261231-editorial">
   <link rel="canonical" href="https://valdandaconceicao-boop.github.io/criacao-de-sites.html">
   <!-- Dados estruturados: serviço + caminho da página + perguntas,
        para o Google entender a página sem adivinhar. -->
@@ -85,31 +85,35 @@
         <a href="index.html#sobre">Sobre</a>
         <a href="index.html#projetos">Projetos</a>
         <a href="servicos.html">Serviços</a>
-        <a class="nav-cta" href="#contato">Contato</a>
+        <a class="nav-cta" href="#contato">Orçamento</a>
       </nav>
     </div>
   </header>
 
   <main id="conteudo">
     <!-- Abertura: o serviço nomeado do jeito que o cliente procura. -->
-    <section class="hero servicos-hero pagina-hero">
-      <p class="eyebrow">Serviço · Criação de sites · Valdan França, desenvolvedor</p>
-      <h1>Criação de sites para<br> pequenos negócios</h1>
+    <section class="hero servicos-hero pagina-hero service-editorial-hero">
+      <div class="service-hero-content">
+      <h1>Criação de sites para pequenos negócios</h1>
       <p>Quando alguém busca seu serviço, encontre uma página que explique o que você faz, mostre seu trabalho e facilite o contato. Escolha uma landing page ou um site completo, conforme o tamanho do negócio.</p>
       <p class="hero-actions"><a class="btn btn-primary" href="https://wa.me/5511987301655?text=Ol%C3%A1%2C%20Valdan%21%20Vi%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20cria%C3%A7%C3%A3o%20de%20site.%0AMeu%20neg%C3%B3cio%3A%20%0AO%20que%20preciso%3A%20%0APrazo%20desejado%3A%20" target="_blank" rel="noopener noreferrer">Pedir orçamento pelo WhatsApp</a> <a class="btn btn-ghost" href="#escopo">Ver o que está incluído ↓</a></p>
-      <p class="contato-ajuda">O WhatsApp abre uma mensagem inicial que você pode revisar antes de enviar. Prefere e-mail? <a href="#contato">Veja o contato.</a> Nenhum dado é armazenado aqui.</p>
+      <p class="contato-ajuda">Conversa sem compromisso. <a href="#contato">Também atendo por e-mail.</a></p>
+    </div>
+      <figure class="service-preview service-preview-portrait">
+        <img src="assets/provas/cardapio-estudo.webp" alt="Estudo de uma interface de cardápio digital" width="316" height="684" decoding="async">
+        <figcaption>Recorte de um estudo de site para restaurante, sem vínculo comercial com o estabelecimento.</figcaption>
+      </figure>
     </section>
 
     <!-- Problema, entrega e prova: a ordem que o cliente lê. -->
     <section class="section pagina-servico" aria-labelledby="titulo-problema">
       <div class="section-head">
-        <p class="eyebrow">O problema</p>
-        <h2 id="titulo-problema">Impacto no negócio</h2>
+        <h2 id="titulo-problema">Seu site como ponto de contato</h2>
         <p class="lead">Muitas empresas dependem exclusivamente das redes sociais, espaços alugados e sujeitos a mudanças de regras, redução de alcance e indisponibilidade da conta.</p>
         <p class="lead">Um site com páginas úteis, rápidas e bem estruturadas ajuda os mecanismos de busca a compreender o que sua empresa oferece. A posição depende também da concorrência e não é garantida.</p>
         <p class="lead">O site próprio apresenta os serviços com clareza, fortalece a presença no Google e direciona o cliente ao WhatsApp. As redes sociais atraem atenção; o site organiza a informação e facilita o pedido. Os canais se complementam.</p>
       </div>
-      <aside class="service-fit"><p class="eyebrow">Este serviço é para você?</p><h3>Para prestadores de serviço, autônomos e pequenos negócios</h3><p>Uma landing page atende uma oferta específica; o site institucional organiza vários serviços, trabalhos e informações de contato. O orçamento considera páginas, material, integrações, domínio e hospedagem.</p><a class="project-link" href="index.html#projetos">Ver exemplos de projetos →</a></aside>
+      <aside class="service-fit"><h3>Para prestadores de serviço, autônomos e pequenos negócios</h3><p>Uma landing page atende uma oferta específica; o site institucional organiza vários serviços, trabalhos e informações de contato. O orçamento considera páginas, material, integrações, domínio e hospedagem.</p><a class="project-link" href="index.html#projetos">Ver exemplos de projetos →</a></aside>
       <h2 class="incluso-titulo" id="escopo">O que está incluído</h2>
       <ul class="incluso-lista">
         <li>Landing page (página única de oferta) ou site institucional completo, conforme o seu momento</li>
@@ -125,7 +129,7 @@
     <!-- Como funciona: os mesmos 3 passos da página de serviços. -->
     <section class="section section-alt servicos-passos" aria-labelledby="titulo-como">
       <h2 id="titulo-como">Como funciona</h2>
-      <ol>
+      <ol class="process-list">
         <li><strong>Conversa:</strong> descreva o problema com suas palavras. Projetos fora das áreas atendidas são informados já na conversa inicial.</li>
         <li><strong>Orçamento fechado:</strong> escopo, prazo e preço por escrito. Pagamento Pix, metade na entrada e metade na entrega, com recibo.</li>
         <li><strong>Entrega com prova:</strong> você avalia o resultado em funcionamento, aprova a entrega e recebe as orientações de uso e de solicitação de ajustes.</li>
@@ -146,7 +150,6 @@
 
     <section class="contact" id="contato" aria-labelledby="titulo-contato">
       <div class="contact-inner">
-        <p class="eyebrow eyebrow-light">Contato</p>
         <h2 id="titulo-contato">Vamos conversar sobre criação de site?</h2>
         <p class="contact-sub">Descreva o que você precisa. Resposta direta e orçamento gratuito.</p>
         <p class="contact-confianca">Este site não possui formulário de coleta de dados: o contato é direto, sem intermediários, e nenhuma informação é armazenada aqui.</p>
@@ -167,7 +170,7 @@
     <p>© <span id="year">2026</span> Valdan Conceição França · São Paulo, SP · <a href="servicos.html">Serviços</a></p>
   </footer>
 
-  <script src="script.js?v=20261231" defer></script>
+  <script src="script.js?v=20261231-editorial" defer></script>
 <a class="whatsapp-flutuante" href="https://wa.me/5511987301655?text=Ol%C3%A1%2C%20Valdan%21%20Vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20gratuito." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></a>
 </body>
 </html>
