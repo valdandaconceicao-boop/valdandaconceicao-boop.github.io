@@ -1965,3 +1965,179 @@ p, li { overflow-wrap: break-word; }
   .portfolio-hero .hero-actions { align-items: stretch; justify-content: stretch; grid-template-columns: minmax(0,1fr); width: 100%; }
   .portfolio-hero .hero-actions .btn { width: 100%; max-width: none; }
 }
+
+/* === 27. ALINHAMENTO COMUM, TABLET E PROJETOS PRIORITÁRIOS ===
+   As mesmas coordenadas de colunas servem todas as linhas de conteúdo;
+   a ação não depende mais do tamanho do próprio texto. Não forçamos
+   alturas de parágrafos: somente as áreas visuais equivalentes usam
+   a mesma proporção. Formações e tecnologias são listas editoriais. */
+:root {
+  --common-gap: 28px;
+  --common-cols: minmax(0, .85fr) minmax(0, 1.15fr);
+}
+.section { padding-block: 44px; }
+.section-head { margin-bottom: 20px; }
+.portfolio-hero { padding-top: 34px; padding-bottom: 22px; }
+.portfolio-hero h1 { font-size: clamp(40px,4.8vw,57px); max-width: 900px; }
+.portfolio-hero .hero-sub { max-width: 760px; }
+.portfolio-projects { padding-top: 22px; }
+.project-featured {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px var(--common-gap); align-items: start;
+}
+.project-featured .case-lead {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--common-gap); padding: 20px 0 22px; align-items: center;
+}
+.case-lead .case-content, .case-support .case-content { padding: 0; }
+.project-featured .case-support { display: flex; flex-direction: column; gap: 14px; padding-bottom: 12px; }
+.case-support .case-figure { order: 0; width: 100%; }
+.case-support .case-content { order: 1; width: 100%; }
+.case-feature .case-media {
+  width: 100%; aspect-ratio: 16 / 10; padding: 10px; display: flex;
+  align-items: center; justify-content: center; background: var(--editorial-soft);
+}
+.case-phone-pair { gap: 13px; }
+.case-media.case-phone-pair img {
+  display: block; width: auto; height: 100%; max-width: 45%; max-height: 100%;
+  margin: 0; object-fit: contain; border-radius: 6px;
+}
+.case-media.case-landscape img {
+  display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 6px;
+}
+.case-feature .case-meta { line-height: 1.4; margin-bottom: 4px; }
+.case-support h3 { margin: 7px 0 10px; font-size: 28px; }
+.case-support .case-headline { font-size: 17.5px; margin-bottom: 8px; }
+.case-support .project-links { margin-top: 10px; }
+.case-feature .case-figure figcaption { margin: 6px 0 0; }
+.more-projects { margin-top: 10px; }
+.portfolio-offer { padding-top: 38px; }
+.offer-row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 235px);
+  gap: var(--common-gap); align-items: center; padding: 17px 0;
+}
+.offer-row > .offer-copy { min-width: 0; }
+.offer-copy h3 { margin-bottom: 5px; }
+.offer-copy p { max-width: 78ch; }
+.offer-copy .offer-delivery {
+  display: block; font-size: 14.5px; color: var(--teal); margin-top: 5px; font-weight: 600;
+}
+.offer-row > .offer-link { grid-column: 2; grid-row: 1; justify-self: start; width: 100%; }
+.portfolio-about { grid-template-columns: var(--common-cols); gap: var(--common-gap); align-items: center; }
+.about-copy { min-width: 0; }
+.about-portrait { max-width: 230px; margin: 0; justify-self: start; }
+#formacao { max-width: var(--editorial-width); margin-inline: auto; }
+#formacao .section-head, #formacao .skills { max-width: 100%; margin-inline: 0; }
+#formacao .diplomas {
+  display: grid; grid-template-columns: 1fr; justify-content: stretch; gap: 0;
+  margin: 0; max-width: 100%; border-top: 1px solid var(--editorial-border);
+}
+#formacao .diploma {
+  display: grid; grid-template-columns: var(--common-cols); gap: var(--common-gap);
+  align-items: start; border: 0; border-bottom: 1px solid var(--editorial-border); padding: 16px 0;
+  margin: 0; background: transparent; border-radius: 0; min-height: 0; text-align: left;
+}
+.diploma-main, .diploma-detail { min-width: 0; }
+#formacao .diploma h3 { color: var(--teal-deep); font-size: 20px; line-height: 1.3; margin: 0 0 5px; }
+#formacao .diploma-org { font-size: 14px; margin: 0 0 3px; color: var(--ink-faint); line-height: 1.5; }
+#formacao .diploma-meta {
+  display: block; background: transparent; border: 0; border-radius: 0; padding: 0;
+  margin: 0; font-family: var(--font); font-size: 13px; color: var(--ink-faint); height: auto; text-transform: none; letter-spacing: 0;
+}
+#formacao .diploma-detail p { margin: 0; color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
+#formacao .skills { margin-top: 28px; }
+#formacao .skills-title { margin: 0 0 14px; font-size: 23px; color: var(--ink); }
+#formacao .skills-grid {
+  grid-template-columns: 1fr; gap: 0; align-items: start; justify-items: stretch;
+  border-top: 1px solid var(--editorial-border);
+}
+#formacao .skill-group {
+  display: grid; grid-template-columns: minmax(0,.28fr) minmax(0,.72fr); gap: var(--common-gap); align-items: start;
+  justify-content: stretch; padding: 13px 0; border-bottom: 1px solid var(--editorial-border);
+  margin: 0; text-align: left; min-width: 0;
+}
+#formacao .skill-group h4 {
+  color: var(--teal-deep); font-size: 16px; font-family: var(--font);
+  text-transform: none; letter-spacing: 0; font-weight: 600; margin: 0; line-height: 1.5;
+}
+#formacao .skill-group .chips { margin: 0; font-size: 15px; justify-content: flex-start; }
+#formacao .skill-group .chips li { font-size: 15px; line-height: 1.6; }
+.servicos-passos .process-list { max-width: none; }
+.process-list li { display: grid; grid-template-columns: var(--common-cols); align-items: start; gap: var(--common-gap); padding: 13px 0; }
+.process-list strong { color: var(--teal-deep); }
+.pagina-servico { max-width: var(--editorial-width); }
+.pagina-servico .section-head { max-width: 760px; }
+.pagina-servico .service-fit, .pagina-servico .incluso-lista, .pagina-servico .prova-servico { max-width: 850px; }
+.servicos-grid .servico {
+  grid-template-columns: var(--common-cols); align-items: start; gap: var(--common-gap); padding: 18px 0;
+}
+.servicos-grid .servico h3 { grid-column: 1; grid-row: 1; margin: 0; line-height: 1.3; }
+.service-description { grid-column: 2; grid-row: 1; min-width: 0; }
+.service-description p { margin: 0 0 10px; line-height: 1.6; }
+.service-description p:last-child { margin-bottom: 0; }
+.servicos-faq {
+  display: grid; grid-template-columns: var(--common-cols); gap: 0 var(--common-gap);
+  max-width: var(--editorial-width); align-items: start;
+}
+.servicos-faq h2 { grid-column: 1 / -1; margin-bottom: 18px; }
+.servicos-faq h3, .servicos-faq p { border-top: 1px solid var(--editorial-border); padding: 15px 0; margin: 0; }
+.servicos-faq h3 { font-size: 18px; grid-column: 1; color: var(--teal-deep); line-height: 1.35; }
+.servicos-faq p { font-size: 16px; grid-column: 2; color: var(--ink-soft); }
+.contact { padding: 42px 28px; text-align: left; }
+.contact-inner {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--common-gap);
+  max-width: calc(var(--editorial-width) - 56px); margin: 0 auto; align-items: center; text-align: left;
+}
+.contact-copy, .contact-options { min-width: 0; }
+.contact .contact-sub, .contact .contact-confianca { margin: 12px 0; max-width: 68ch; }
+.contact .contact-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 0; justify-content: stretch; }
+.contact .contact-actions .btn { width: 100%; min-height: 48px; line-height: 1.4; padding-inline: 12px; text-align: center; }
+.contact .contact-actions > a:last-child:nth-child(odd) { grid-column: 1/-1; }
+.contact .contact-links { margin: 12px 0 0; justify-content: flex-start; gap: 12px; }
+@media (max-width: 1024px) and (min-width: 769px) {
+  :root { --common-gap: 24px; }
+  .offer-row { grid-template-columns: minmax(0,1fr) 190px; }
+}
+@media (max-width: 900px) {
+  .section { padding-block: 36px; }
+  .contact { padding-inline: 24px; }
+}
+@media (max-width: 768px) {
+  :root { --common-gap: 18px; --common-cols: minmax(0,.8fr) minmax(0,1.2fr); }
+  .project-featured { grid-template-columns: 1fr; gap: 16px; }
+  .project-featured .case-lead { grid-column: 1; grid-template-columns: 1fr; gap: 14px; padding-block: 14px; }
+  .case-lead .case-figure { grid-row: 1; }
+  .case-feature .case-media { max-width: 100%; aspect-ratio: 16 / 10; }
+  .case-support { border-top: 1px solid var(--editorial-border); padding-top: 16px; }
+  .offer-row { grid-template-columns: minmax(0,1fr) 168px; gap: 18px; }
+  .offer-row .offer-link { font-size: 14px; }
+  .service-editorial-hero { grid-template-columns: 1fr; padding-block: 32px; }
+  .service-preview-wide { max-width: 540px; margin: 0; }
+  .service-preview-portrait { max-width: 330px; margin-inline: 0; }
+  .contact-inner { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 640px) {
+  .section { padding-block: 30px; }
+  .portfolio-hero { padding: 26px 20px 16px; }
+  .portfolio-hero h1 { font-size: clamp(32px,8.8vw,40px); }
+  .portfolio-hero > p.hero-sub { font-size: 16px; }
+  .portfolio-projects { padding-top: 18px; }
+  .case-feature .case-media { padding: 8px; }
+  .case-phone-pair { gap: 8px; }
+  .case-support h3 { font-size: 25px; }
+  .offer-row { grid-template-columns: 1fr; gap: 3px; padding: 14px 0; }
+  .offer-row > .offer-link { grid-column: 1; grid-row: auto; }
+  .portfolio-about { grid-template-columns: 1fr; gap: 16px; }
+  #formacao .diploma, #formacao .skill-group { grid-template-columns: 1fr; gap: 8px; padding: 12px 0; }
+  #formacao .skills { margin-top: 24px; }
+  .process-list li { grid-template-columns: 1fr; gap: 4px; }
+  .servicos-grid .servico { grid-template-columns: 1fr; gap: 8px; }
+  .service-description { grid-column: 1; grid-row: 2; }
+  .servicos-faq { grid-template-columns: 1fr; }
+  .servicos-faq h3 { grid-column: 1; padding: 13px 0 5px; }
+  .servicos-faq p { grid-column: 1; border: 0; padding: 0 0 13px; }
+  .contact { padding: 34px 20px; }
+  .contact .contact-actions { grid-template-columns: 1fr; gap: 8px; }
+  .contact .contact-actions > a { grid-column: 1; }
+  .contact .contact-links { justify-content: flex-start; }
+}
